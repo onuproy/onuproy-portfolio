@@ -142,7 +142,7 @@ h1.eyebrow{line-height:1.3;letter-spacing:0}
 .card-body .lbl{font-size:10px;letter-spacing:.09em;font-weight:600;color:var(--muted);text-transform:uppercase}
 .card-body .ttl{font-size:14px;font-weight:600;margin-top:5px;line-height:1.25}
 .swap{transition:opacity .35s,transform .45s var(--ease)}
-.swap.out{opacity:0;transform:translateY(6px)}
+.swap.is-out{opacity:0;transform:translateY(6px)}
 .card-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between}
 .bars{display:flex;gap:4px;align-items:center}
 .bars i{height:3px;width:5px;border-radius:3px;background:rgba(0,0,0,.18);transition:width .5s var(--ease),background .4s}
@@ -1041,8 +1041,8 @@ footer a:hover{color:var(--ink)}
   const lbl = document.getElementById('cLbl'), ttl = document.getElementById('cTtl'), bars = [...document.querySelectorAll('#bars i')], icon = document.getElementById('tileIcon');
   function go(d){
     si = (si + d + slides.length) % slides.length;
-    [lbl,ttl].forEach(el=>el.classList.add('out')); icon.style.transform='scale(.6) rotate(-20deg)'; icon.style.opacity=0;
-    setTimeout(()=>{ lbl.textContent=slides[si][0]; ttl.textContent=slides[si][1]; [lbl,ttl].forEach(el=>el.classList.remove('out')); icon.style.transform=''; icon.style.opacity=1; },300);
+    [lbl,ttl].forEach(el=>el.classList.add('is-out')); icon.style.transform='scale(.6) rotate(-20deg)'; icon.style.opacity=0;
+    setTimeout(()=>{ lbl.textContent=slides[si][0]; ttl.textContent=slides[si][1]; [lbl,ttl].forEach(el=>el.classList.remove('is-out')); icon.style.transform=''; icon.style.opacity=1; },300);
     bars.forEach((b,i)=>b.classList.toggle('on',i===si));
     restart();
   }
