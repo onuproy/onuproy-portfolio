@@ -28,3 +28,18 @@ open(p, 'w', encoding='utf-8').write(s); print('ok', p)
 s = open(p, encoding='utf-8').read()
 s = s.replace('.stat{opacity:.25;transition:opacity 1s var(--ease)}', '.stat{opacity:1}')
 open(p, 'w', encoding='utf-8').write(s)
+# 6 Speed Index / LCP for 100 on mobile:
+#   no blur-in on the hero (it kept the first screen changing for ~2 s),
+#   reveal demo starts on first interaction or after 6 s idle,
+#   phones get the 800/1200 portrait via 100vw sizes.
+s = open(p, encoding='utf-8').read()
+s = s.replace('<header class="hero loading" id="hero">', '<header class="hero" id="hero">', 1)
+s = s.replace("const onImg = () => { layout(); setTimeout(startDemo, 1500); };",
+              "const onImg = () => { layout(); let go = false; const kick = () => { if (go) return; go = true; setTimeout(startDemo, 400); };"
+              " ['pointerdown','touchstart','scroll','keydown'].forEach(e => addEventListener(e, kick, {once:true, passive:true})); setTimeout(kick, 6000); };", 1)
+s = s.replace('(max-width:900px) 132vw, min(62vw, 920px)', '(max-width:900px) 100vw, min(62vw, 920px)')
+open(p, 'w', encoding='utf-8').write(s)
+# 7 no font preload: on slow 4G it competed with the hero image (font-display:swap keeps text visible)
+s = open(p, encoding='utf-8').read()
+s = re.sub(r'<link rel="preload" href="[^"]*fonts/inter-latin\.woff2" as="font" type="font/woff2" crossorigin>\n', '', s)
+open(p, 'w', encoding='utf-8').write(s)
