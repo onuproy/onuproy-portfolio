@@ -1,0 +1,105 @@
+<?php
+/**
+ * Plugin Name: Onup Portfolio Home
+ * Description: Serves the portfolio on the front page of onuproy.dev. Text, projects, numbers and links are editable with ACF on the front page (Pages > Home). Keep active: it also serves the Search Console verification file.
+ * Version: 2.0.0
+ * Author: Onup Roy
+ */
+if ( ! defined( 'ABSPATH' ) ) { exit; }
+
+// Front page: render the portfolio template with ACF values (defaults = current content).
+function onup_portfolio_render() {
+	$tpl    = file_get_contents( __DIR__ . '/template.html' );
+	$fields = json_decode( file_get_contents( __DIR__ . '/fields.json' ), true );
+	$pid    = (int) get_option( 'page_on_front' );
+	$vals   = array();
+	foreach ( $fields as $key => $f ) {
+		$v = ( $pid && function_exists( 'get_field' ) ) ? get_field( 'onup_' . $key, $pid ) : null;
+		if ( is_array( $v ) ) { $v = $v['url'] ?? ''; }
+		$v = is_scalar( $v ) ? trim( (string) $v ) : '';
+		$vals[ $key ] = ( '' === $v ) ? (string) $f['default'] : $v;
+	}
+	$html = preg_replace_callback( '/\{\{(\w+)(?::(\w+))?\}\}/', function ( $m ) use ( $vals ) {
+		$v = $vals[ $m[1] ] ?? '';
+		switch ( $m[2] ?? '' ) {
+			case 'attr':     return esc_attr( $v );
+			case 'url':      return ( 0 === strpos( $v, '%%ASSETS%%' ) ) ? $v : esc_url( $v );
+			case 'host':     return esc_html( preg_replace( '/^www\./', '', (string) wp_parse_url( $v, PHP_URL_HOST ) ) );
+			case 'json':     return substr( wp_json_encode( $v, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ), 1, -1 );
+			case 'jsonmail': return substr( wp_json_encode( 'mailto:' . $v, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ), 1, -1 );
+			default:         return esc_html( $v );
+		}
+	}, $tpl );
+	return str_replace( '%%ASSETS%%', plugins_url( 'assets/', __FILE__ ), $html );
+}
+
+add_action( 'template_redirect', function () {
+	if ( is_admin() || ! ( is_front_page() || is_home() ) || is_paged() ) { return; }
+	status_header( 200 );
+	header( 'Content-Type: text/html; charset=utf-8' );
+	echo onup_portfolio_render(); // phpcs:ignore -- template escapes every value above.
+	exit;
+}, 0 );
+
+// ACF fields on the front page (free ACF is enough). Empty field = current content.
+add_action( 'acf/include_fields', function () {
+	if ( ! function_exists( 'acf_add_local_field_group' ) ) { return; }
+	$fields = json_decode( file_get_contents( __DIR__ . '/fields.json' ), true );
+	$out = array(); $tab = null;
+	foreach ( $fields as $key => $f ) {
+		if ( $f['tab'] !== $tab ) {
+			$tab   = $f['tab'];
+			$out[] = array( 'key' => 'field_onup_tab_' . sanitize_key( $tab ), 'label' => $tab, 'name' => '', 'type' => 'tab', 'placement' => 'top' );
+		}
+		$def = array( 'key' => 'field_onup_' . $key, 'label' => $f['label'], 'name' => 'onup_' . $key, 'type' => $f['type'] );
+		if ( 'image' === $f['type'] ) {
+			$def['return_format'] = 'url'; $def['preview_size'] = 'medium';
+		} else {
+			$def['default_value'] = $f['default'];
+		}
+		if ( 'textarea' === $f['type'] ) { $def['rows'] = 3; $def['new_lines'] = ''; }
+		$out[] = $def;
+	}
+	acf_add_local_field_group( array(
+		'key'      => 'group_onup_portfolio',
+		'title'    => 'Portfolio content',
+		'fields'   => $out,
+		'location' => array( array( array( 'param' => 'page_type', 'operator' => '==', 'value' => 'front_page' ) ) ),
+		'position' => 'acf_after_title',
+		'style'    => 'default',
+		'hide_on_screen' => array( 'the_content' ),
+	) );
+} );
+
+// Our own one-URL sitemap at /sitemap.xml instead of the WordPress one.
+add_filter( 'wp_sitemaps_enabled', '__return_false' );
+add_action( 'parse_request', function () {
+	$path = trim( (string) parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
+	if ( 'sitemap.xml' !== $path ) { return; }
+	header( 'Content-Type: application/xml; charset=utf-8' );
+	readfile( __DIR__ . '/sitemap.xml' );
+	exit;
+}, 0 );
+add_filter( 'redirect_canonical', function ( $url ) {
+	return ( false !== strpos( $_SERVER['REQUEST_URI'] ?? '', 'sitemap.xml' ) ) ? false : $url;
+} );
+
+// robots.txt: point crawlers to the sitemap.
+add_filter( 'robots_txt', function ( $out ) {
+	return rtrim( $out ) . "\nSitemap: " . home_url( '/sitemap.xml' ) . "\n";
+}, 99 );
+
+// Google Search Console HTML-file verification for onuproy.dev (exact file only).
+add_action( 'parse_request', function () {
+	$path = trim( (string) parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
+	if ( 'google44739dd78815fe28.html' !== $path ) { return; }
+	header( 'Content-Type: text/html; charset=utf-8' );
+	echo 'google-site-verification: ' . $path;
+	exit;
+}, 0 );
+
+// Keep leftover WordPress pages (archives, author, search) out of Google.
+add_filter( 'wp_robots', function ( $robots ) {
+	if ( ! is_front_page() && ! is_home() ) { $robots['noindex'] = true; $robots['follow'] = true; }
+	return $robots;
+} );

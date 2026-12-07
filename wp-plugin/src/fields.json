@@ -1,0 +1,368 @@
+{
+ "seo_title": {
+  "label": "Page title (Google + share)",
+  "type": "text",
+  "default": "Onup Roy | WordPress Developer in Dhaka, Bangladesh",
+  "tab": "SEO"
+ },
+ "seo_desc": {
+  "label": "Meta description",
+  "type": "textarea",
+  "default": "Hire Onup Roy, a WordPress developer in Dhaka, Bangladesh. 7+ years and 420+ websites: custom themes, WooCommerce shops, Elementor sites and speed optimization.",
+  "tab": "SEO"
+ },
+ "hero_h1": {
+  "label": "Small top line (this is the H1, keep keywords)",
+  "type": "text",
+  "default": "WordPress Developer in Dhaka, Bangladesh · WooCommerce & Elementor",
+  "tab": "Hero"
+ },
+ "hero_headline": {
+  "label": "Big headline",
+  "type": "text",
+  "default": "420+ websites. One obsession: clean, fast code.",
+  "tab": "Hero"
+ },
+ "hero_rating": {
+  "label": "Rating line",
+  "type": "text",
+  "default": "4.9 rating from 145 Fiverr reviews",
+  "tab": "Hero"
+ },
+ "case1_title": {
+  "label": "Name",
+  "type": "text",
+  "default": "Handball Diddeleng",
+  "tab": "Project 1"
+ },
+ "case1_cat": {
+  "label": "Type line",
+  "type": "text",
+  "default": "Sports club website and shop · WordPress",
+  "tab": "Project 1"
+ },
+ "case1_desc": {
+  "label": "Description",
+  "type": "textarea",
+  "default": "The official site of a Luxembourg handball club: team pages, training times, match schedule and results, membership sign-up, sponsors and a WooCommerce fan shop.",
+  "tab": "Project 1"
+ },
+ "case1_url": {
+  "label": "Website URL",
+  "type": "url",
+  "default": "https://hbd.lu/",
+  "tab": "Project 1"
+ },
+ "case1_image": {
+  "label": "Screenshot (wide, about 1600x700). Leave empty for the current one",
+  "type": "image",
+  "default": "%%ASSETS%%case-hbd.webp",
+  "tab": "Project 1"
+ },
+ "case2_title": {
+  "label": "Name",
+  "type": "text",
+  "default": "Lux-Immo",
+  "tab": "Project 2"
+ },
+ "case2_cat": {
+  "label": "Type line",
+  "type": "text",
+  "default": "Real estate agency · Custom WordPress theme",
+  "tab": "Project 2"
+ },
+ "case2_desc": {
+  "label": "Description",
+  "type": "textarea",
+  "default": "A property site for a real estate agency in Esch-Belval. Houses, apartments and rentals by category, a rental application form and clear fee pages in French, German and Luxembourgish.",
+  "tab": "Project 2"
+ },
+ "case2_url": {
+  "label": "Website URL",
+  "type": "url",
+  "default": "https://lux-immo.lu/",
+  "tab": "Project 2"
+ },
+ "case2_image": {
+  "label": "Screenshot (wide, about 1600x700). Leave empty for the current one",
+  "type": "image",
+  "default": "%%ASSETS%%case-lux-immo.webp",
+  "tab": "Project 2"
+ },
+ "case3_title": {
+  "label": "Name",
+  "type": "text",
+  "default": "Max Kremer Photography",
+  "tab": "Project 3"
+ },
+ "case3_cat": {
+  "label": "Type line",
+  "type": "text",
+  "default": "Photo and video studio · WordPress & WooCommerce",
+  "tab": "Project 3"
+ },
+ "case3_desc": {
+  "label": "Description",
+  "type": "textarea",
+  "default": "A portfolio site for a Luxembourg photographer, with a works gallery, appointment booking and gift cards that customers can buy online.",
+  "tab": "Project 3"
+ },
+ "case3_url": {
+  "label": "Website URL",
+  "type": "url",
+  "default": "https://maxkremer.lu/",
+  "tab": "Project 3"
+ },
+ "case3_image": {
+  "label": "Screenshot (wide, about 1600x700). Leave empty for the current one",
+  "type": "image",
+  "default": "%%ASSETS%%case-maxkremer.webp",
+  "tab": "Project 3"
+ },
+ "case4_title": {
+  "label": "Name",
+  "type": "text",
+  "default": "Foto Box",
+  "tab": "Project 4"
+ },
+ "case4_cat": {
+  "label": "Type line",
+  "type": "text",
+  "default": "Photo booth rental · WordPress",
+  "tab": "Project 4"
+ },
+ "case4_desc": {
+  "label": "Description",
+  "type": "textarea",
+  "default": "A rental site for a photo booth business: booths, props, backdrops and personalised prints, with product categories and a clear booking call to action.",
+  "tab": "Project 4"
+ },
+ "case4_url": {
+  "label": "Website URL",
+  "type": "url",
+  "default": "https://foto-box.lu/",
+  "tab": "Project 4"
+ },
+ "case4_image": {
+  "label": "Screenshot (wide, about 1600x700). Leave empty for the current one",
+  "type": "image",
+  "default": "%%ASSETS%%case-foto-box.webp",
+  "tab": "Project 4"
+ },
+ "svc1_title": {
+  "label": "Service 1 title",
+  "type": "text",
+  "default": "WordPress themes",
+  "tab": "Services"
+ },
+ "svc1_text": {
+  "label": "Service 1 text",
+  "type": "text",
+  "default": "Custom themes built from your design, fast and easy to edit.",
+  "tab": "Services"
+ },
+ "svc2_title": {
+  "label": "Service 2 title",
+  "type": "text",
+  "default": "E-commerce shops",
+  "tab": "Services"
+ },
+ "svc2_text": {
+  "label": "Service 2 text",
+  "type": "text",
+  "default": "WooCommerce stores with clean product pages and a smooth checkout.",
+  "tab": "Services"
+ },
+ "svc3_title": {
+  "label": "Service 3 title",
+  "type": "text",
+  "default": "Speed optimization",
+  "tab": "Services"
+ },
+ "svc3_text": {
+  "label": "Service 3 text",
+  "type": "text",
+  "default": "Better Core Web Vitals and faster load times on any WordPress site.",
+  "tab": "Services"
+ },
+ "svc4_title": {
+  "label": "Service 4 title",
+  "type": "text",
+  "default": "Elementor & WPBakery",
+  "tab": "Services"
+ },
+ "svc4_text": {
+  "label": "Service 4 text",
+  "type": "text",
+  "default": "Custom widgets and full site builds, including Divi.",
+  "tab": "Services"
+ },
+ "svc5_title": {
+  "label": "Service 5 title",
+  "type": "text",
+  "default": "Webflow websites",
+  "tab": "Services"
+ },
+ "svc5_text": {
+  "label": "Service 5 text",
+  "type": "text",
+  "default": "Responsive Webflow sites with tidy, reusable components.",
+  "tab": "Services"
+ },
+ "svc6_title": {
+  "label": "Service 6 title",
+  "type": "text",
+  "default": "React & Next.js",
+  "tab": "Services"
+ },
+ "svc6_text": {
+  "label": "Service 6 text",
+  "type": "text",
+  "default": "Front ends with React, REST APIs and headless CMS setups.",
+  "tab": "Services"
+ },
+ "stat1_number": {
+  "label": "Number 1",
+  "type": "number",
+  "default": "7",
+  "tab": "Numbers"
+ },
+ "stat1_suffix": {
+  "label": "Number 1 suffix (like +)",
+  "type": "text",
+  "default": "+",
+  "tab": "Numbers"
+ },
+ "stat1_label": {
+  "label": "Number 1 label",
+  "type": "text",
+  "default": "Years with WordPress",
+  "tab": "Numbers"
+ },
+ "stat2_number": {
+  "label": "Number 2",
+  "type": "number",
+  "default": "420",
+  "tab": "Numbers"
+ },
+ "stat2_suffix": {
+  "label": "Number 2 suffix (like +)",
+  "type": "text",
+  "default": "+",
+  "tab": "Numbers"
+ },
+ "stat2_label": {
+  "label": "Number 2 label",
+  "type": "text",
+  "default": "Websites built",
+  "tab": "Numbers"
+ },
+ "stat3_number": {
+  "label": "Number 3",
+  "type": "number",
+  "default": "145",
+  "tab": "Numbers"
+ },
+ "stat3_suffix": {
+  "label": "Number 3 suffix (like +)",
+  "type": "text",
+  "default": "",
+  "tab": "Numbers"
+ },
+ "stat3_label": {
+  "label": "Number 3 label",
+  "type": "text",
+  "default": "Fiverr reviews",
+  "tab": "Numbers"
+ },
+ "stat4_number": {
+  "label": "Number 4",
+  "type": "number",
+  "default": "13",
+  "tab": "Numbers"
+ },
+ "stat4_suffix": {
+  "label": "Number 4 suffix (like +)",
+  "type": "text",
+  "default": "",
+  "tab": "Numbers"
+ },
+ "stat4_label": {
+  "label": "Number 4 label",
+  "type": "text",
+  "default": "Sites for Luxembourg clients",
+  "tab": "Numbers"
+ },
+ "review_quote": {
+  "label": "Quote (first part)",
+  "type": "text",
+  "default": "Perfect job everytime.",
+  "tab": "Review"
+ },
+ "review_quote_hl": {
+  "label": "Quote (colored part)",
+  "type": "text",
+  "default": "Real pro in CSS.",
+  "tab": "Review"
+ },
+ "review_author": {
+  "label": "Who and where",
+  "type": "text",
+  "default": "myteam, Malaysia, 5 stars. One of 145 reviews on Fiverr, with a 4.9 average rating.",
+  "tab": "Review"
+ },
+ "cta_text": {
+  "label": "Bottom call to action text",
+  "type": "text",
+  "default": "Need a new WordPress site, a WooCommerce shop or a faster one? Send me a message.",
+  "tab": "Contact"
+ },
+ "email": {
+  "label": "Email",
+  "type": "email",
+  "default": "anupme01@gmail.com",
+  "tab": "Contact"
+ },
+ "phone": {
+  "label": "Phone (international, no spaces)",
+  "type": "text",
+  "default": "+8801738654752",
+  "tab": "Contact"
+ },
+ "phone_display": {
+  "label": "Phone (as shown)",
+  "type": "text",
+  "default": "+880 1738-654752",
+  "tab": "Contact"
+ },
+ "linkedin": {
+  "label": "LinkedIn URL",
+  "type": "url",
+  "default": "https://www.linkedin.com/in/onuproy/",
+  "tab": "Contact"
+ },
+ "github": {
+  "label": "GitHub URL",
+  "type": "url",
+  "default": "https://github.com/onuproy",
+  "tab": "Contact"
+ },
+ "fiverr": {
+  "label": "Fiverr URL",
+  "type": "url",
+  "default": "https://www.fiverr.com/onuproy",
+  "tab": "Contact"
+ },
+ "facebook": {
+  "label": "Facebook URL",
+  "type": "url",
+  "default": "https://www.facebook.com/onuproy0",
+  "tab": "Contact"
+ },
+ "x": {
+  "label": "X (Twitter) URL",
+  "type": "url",
+  "default": "https://x.com/onuproy",
+  "tab": "Contact"
+ }
+}

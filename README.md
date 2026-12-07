@@ -13,4 +13,4 @@ Static HTML. No build step needed to deploy.
 Scripts used to generate the page: `build.py` (from the template), then `fix_seo.py` and `fix_cases.py` (SEO, accessibility, performance and case study screenshots). `shot.mjs` takes test screenshots with Playwright.
 
 ## WordPress (onuproy.dev)
-`wp-plugin/onup-portfolio-home.zip` is a small plugin that shows this page on the WordPress front page (URLs set to onuproy.dev). Deactivate it to get the normal WordPress front page back.
+`wp-plugin/onup-portfolio-home.zip` is a small plugin that shows this page on the WordPress front page (URLs set to onuproy.dev). Since 2.0 the text, projects, numbers and links are ACF fields on the front page (Pages > Home in WP Admin). An empty field shows the current content. Keep the plugin active: it also serves the Search Console verification file. `wp-plugin/src/` is the plugin code without images; `tools/acfify.py` turns index.html into the plugin template and fields.json.
