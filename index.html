@@ -563,6 +563,14 @@ footer a:hover{color:var(--ink)}
   .hero.loading .stage{filter:none;opacity:1;transform:none}
 }
 
+
+/* sticky top nav */
+.navwrap{position:fixed;top:0;left:0;right:0;z-index:45;padding:0 var(--gutter);transition:background .35s,box-shadow .35s,backdrop-filter .35s}
+.navwrap .nav{transition:height .35s var(--ease)}
+.navwrap.stuck{background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);box-shadow:0 1px 0 rgba(0,0,0,.07)}
+.navwrap.stuck .nav{height:64px}
+.navwrap.stuck .pill-glass{background:rgba(0,0,0,.05)}
+.hero-ui{padding-top:84px}
 </style>
 </head>
 <body>
@@ -592,15 +600,8 @@ footer a:hover{color:var(--ink)}
 </svg>
 
 <!-- ═════════ HERO ═════════ -->
-<header class="hero" id="hero">
-  <div class="stage">
-    <div class="portrait" id="portrait"><picture><source srcset="assets/me-800.webp 800w, assets/me-1200.webp 1200w, assets/me.webp 1600w" sizes="(max-width:900px) 100vw, min(62vw, 920px)" type="image/webp"><img id="me" src="assets/me.png" width="1600" height="1600" fetchpriority="high" decoding="async" alt="Onup Roy, senior WordPress developer"></picture></div>
-    <canvas id="reveal" aria-hidden="true"></canvas>
-    <div class="wordmark" aria-hidden="true">ONUP ROY</div>
-  </div>
-
-  <div class="hero-ui">
-    <div class="nav">
+<div class="navwrap">
+    <div class="nav sticky" id="topnav">
       <a class="brand" href="#hero" aria-label="Onup Roy, home"><svg><use href="#logo"/></svg></a>
       <nav class="links">
         <a href="#work">Work</a><a href="#prologue">About</a><a href="#ch-2018">Story</a><a href="#services">Services</a><a href="#learn">Reviews</a><a href="#contact">Contact</a>
@@ -610,7 +611,15 @@ footer a:hover{color:var(--ink)}
         <button class="pill-glass menu-btn" id="openMenu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 16 16"><path d="M2 4.5h12M2 8h12M2 11.5h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>MENU</button>
       </div>
     </div>
+</div>
+<header class="hero" id="hero">
+  <div class="stage">
+    <div class="portrait" id="portrait"><picture><source srcset="assets/me-800.webp 800w, assets/me-1200.webp 1200w, assets/me.webp 1600w" sizes="(max-width:900px) 100vw, min(62vw, 920px)" type="image/webp"><img id="me" src="assets/me.png" width="1600" height="1600" fetchpriority="high" decoding="async" alt="Onup Roy, senior WordPress developer"></picture></div>
+    <canvas id="reveal" aria-hidden="true"></canvas>
+    <div class="wordmark" aria-hidden="true">ONUP ROY</div>
+  </div>
 
+  <div class="hero-ui">
     <div class="hero-copy">
       <h1 class="eyebrow"><i class="dot"></i>Senior WordPress Developer · Custom Themes, WooCommerce &amp; Elementor</h1>
       <p class="headline">420+ websites. One obsession: clean, fast code.</p>
@@ -1620,5 +1629,6 @@ footer a:hover{color:var(--ink)}
 })();
 </script>
 <!--/email_off-->
+<script>(()=>{const w=document.querySelector('.navwrap');let t=0;const f=()=>{const on=scrollY>40;if(on!==t){t=on;w.classList.toggle('stuck',on)}};addEventListener('scroll',f,{passive:true});f()})()</script>
 </body>
 </html>
