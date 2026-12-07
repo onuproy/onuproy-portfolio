@@ -27,12 +27,12 @@
 <meta name="twitter:description" content="Senior WordPress developer with 7+ years and 420+ websites. Custom themes, WooCommerce stores, Elementor builds and speed optimization for fast, high-converting sites.">
 <meta name="twitter:image" content="https://onuproy.pro.bd/assets/og-image.jpg">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preload" as="image" href="assets/me.webp" type="image/webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/me-1200.webp" imagesrcset="assets/me-800.webp 800w, assets/me-1200.webp 1200w, assets/me.webp 1600w" imagesizes="(max-width:900px) 132vw, min(62vw, 920px)" type="image/webp" fetchpriority="high">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://onuproy.pro.bd/#person", "name": "Onup Chandra Roy", "alternateName": "Onup Roy", "jobTitle": "Senior WordPress Developer", "url": "https://onuproy.pro.bd/", "image": "https://onuproy.pro.bd/assets/og-image.jpg", "email": "mailto:anupme01@gmail.com", "telephone": "+8801738654752", "address": {"@type": "PostalAddress", "addressLocality": "Dhaka", "addressCountry": "BD"}, "knowsAbout": ["WordPress", "WooCommerce", "Elementor", "WPBakery", "Webflow", "React", "Next.js", "Website speed optimization"], "sameAs": ["https://www.linkedin.com/in/onuproy/", "https://github.com/onuproy", "https://www.fiverr.com/onuproy", "https://www.facebook.com/onuproy0", "https://x.com/onuproy"]}, {"@type": "WebSite", "@id": "https://onuproy.pro.bd/#website", "url": "https://onuproy.pro.bd/", "name": "Onup Roy", "publisher": {"@id": "https://onuproy.pro.bd/#person"}, "inLanguage": "en"}]}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:"Inter";font-style:normal;font-weight:400 700;font-display:swap;src:url("assets/fonts/inter-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 :root{
   --ink:#0b0b0c;
   --ink-2:#3a3a3d;
@@ -188,7 +188,7 @@ section{position:relative}
 .foot-note{display:flex;gap:14px;align-items:flex-start;font-size:14px;color:var(--ink-2);max-width:260px;line-height:1.45}
 .foot-note svg{flex:0 0 22px;width:22px;height:22px;margin-top:-2px}
 .scrub{font-size:clamp(24px,2.35vw,34px);font-weight:500;letter-spacing:-.022em;line-height:1.38}
-.scrub .w{transition:opacity .25s,color .25s;opacity:.16}
+.scrub .w{transition:opacity .25s,color .25s;opacity:.48}
 .socials{margin-top:58px;padding-top:30px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-end}
 .socials .t{font-size:14px;color:var(--muted);margin-bottom:14px}
 .soc{display:flex;gap:8px}
@@ -409,7 +409,7 @@ section{position:relative}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-top:80px}
 .stat b{display:block;font-size:clamp(48px,5.6vw,80px);font-weight:600;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
 .stat span{display:block;margin-top:12px;color:#8e8e93;font-size:15px}
-.stat{opacity:.25;transition:opacity 1s var(--ease)}
+.stat{opacity:1}
 .stat.in{opacity:1}
 .numbers .glow{position:absolute;right:-180px;top:-200px;width:560px;height:560px;border-radius:50%;filter:blur(60px);opacity:.4;
   background:conic-gradient(from 90deg,var(--pink),var(--violet),var(--blue),var(--cyan),var(--pink));animation:spin 18s linear infinite}
@@ -565,6 +565,7 @@ footer a:hover{color:var(--ink)}
 </style>
 </head>
 <body>
+<!--email_off-->
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="logo" viewBox="0 0 1132 1132"><path d="M566 96A470 470 0 1 1 566 1036A470 470 0 1 1 566 96ZM566 266A300 300 0 1 0 566 866A300 300 0 1 0 566 266ZM802 72H952L330 1060H180Z"/></symbol>
@@ -592,7 +593,7 @@ footer a:hover{color:var(--ink)}
 <!-- ═════════ HERO ═════════ -->
 <header class="hero loading" id="hero">
   <div class="stage">
-    <div class="portrait" id="portrait"><picture><source srcset="assets/me.webp" type="image/webp"><img id="me" src="assets/me.png" width="1600" height="1600" fetchpriority="high" decoding="async" alt="Onup Roy, senior WordPress developer"></picture></div>
+    <div class="portrait" id="portrait"><picture><source srcset="assets/me-800.webp 800w, assets/me-1200.webp 1200w, assets/me.webp 1600w" sizes="(max-width:900px) 132vw, min(62vw, 920px)" type="image/webp"><img id="me" src="assets/me.png" width="1600" height="1600" fetchpriority="high" decoding="async" alt="Onup Roy, senior WordPress developer"></picture></div>
     <canvas id="reveal" aria-hidden="true"></canvas>
     <div class="wordmark" aria-hidden="true">ONUP ROY</div>
   </div>
@@ -1388,7 +1389,7 @@ footer a:hover{color:var(--ink)}
     const r = scrub.getBoundingClientRect(), vh = innerHeight;
     const p = Math.min(1, Math.max(0, (vh*.85 - r.top) / (r.height + vh*.35)));
     const lit = p * words.length * 1.1;
-    words.forEach((w,i)=> w.style.opacity = Math.max(.16, Math.min(1, lit - i)));
+    words.forEach((w,i)=> w.style.opacity = Math.max(.48, Math.min(1, lit - i)));
   }
   addEventListener('scroll', onScroll, {passive:true}); onScroll();
 
@@ -1617,5 +1618,6 @@ footer a:hover{color:var(--ink)}
 
 })();
 </script>
+<!--/email_off-->
 </body>
 </html>
