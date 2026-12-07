@@ -11,3 +11,6 @@ Static HTML. No build step needed to deploy.
 
 ## tools/
 Scripts used to generate the page: `build.py` (from the template), then `fix_seo.py` and `fix_cases.py` (SEO, accessibility, performance and case study screenshots). `shot.mjs` takes test screenshots with Playwright.
+
+## WordPress (onuproy.dev)
+`wp-plugin/onup-portfolio-home.zip` is a small plugin that shows this page on the WordPress front page (URLs set to onuproy.dev). Deactivate it to get the normal WordPress front page back.
