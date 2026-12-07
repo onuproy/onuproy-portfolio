@@ -43,3 +43,11 @@ open(p, 'w', encoding='utf-8').write(s)
 s = open(p, encoding='utf-8').read()
 s = re.sub(r'<link rel="preload" href="[^"]*fonts/inter-latin\.woff2" as="font" type="font/woff2" crossorigin>\n', '', s)
 open(p, 'w', encoding='utf-8').write(s)
+# 8 tiny blurred placeholder of the portrait (inline, ~1 KB) so the first screen looks complete sooner (Speed Index)
+LQIP = open('/tmp/lqip.txt').read().strip() if __import__('os').path.exists('/tmp/lqip.txt') else None
+s = open(p, encoding='utf-8').read()
+if LQIP and '.portrait::before' not in s:
+    s = s.replace('.portrait img{', '.portrait::before{content:"";position:absolute;inset:0;background:url(data:image/webp;base64,' + LQIP + ') center/100% 100% no-repeat;filter:blur(14px);transition:opacity .6s}\n.portrait.ready::before{opacity:0}\n.portrait img{', 1)
+    s = s.replace("const ready = () => requestAnimationFrame(() => hero.classList.remove('loading'));",
+                  "const ready = () => requestAnimationFrame(() => { hero.classList.remove('loading'); document.getElementById('portrait').classList.add('ready'); });", 1)
+open(p, 'w', encoding='utf-8').write(s)

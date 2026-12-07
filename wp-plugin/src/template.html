@@ -75,6 +75,8 @@ h1.eyebrow{line-height:1.3;letter-spacing:0}
 }
 .wordmark,.hero-copy,.feature{will-change:transform}
 .portrait picture{display:block;width:100%;height:100%}
+.portrait::before{content:"";position:absolute;inset:0;background:url(data:image/webp;base64,UklGRswCAABXRUJQVlA4WAoAAAAQAAAAHwAAHwAAQUxQSEcBAAABkGttu2k73/znjFXana3qlHGVcS4g6OzeuQJXSWfbVpXKturDZM75f9FEcgURMQH4v41zTv6FxZ+mnqD3pj3rx0FqCeZ+IdnUH1JHTL8W/gjtPNNJTBWLvfxB0nMRXA2DDi81/hGPwtbp+Y1KMugtSA2IuafhD26FreKwip5UtvaFVDGm/9uoDDwsFnUdDtDTczM6OKkinUYd16D6vhGAMUVGAGyjJ8n7a4YDpsAA3afvjkpSI+mvDoFkCYade8109JE3bZZI32dkDAlSf7ABNsNhG9uV2V43wqUMur+JkfmBVyEpi6lUFkY+gEk5rFJf9hCZggsMJYH3YBKCwa3UEs9tcAmDXl80lgTOy4DgFr9rnrJpACRlTWMTCyPfWZgUgMHT9zHkLYFFrgGW0ecopxWgg53NmOO5GC7PYjI1b35ZA2PeugQAVlA4IF4BAACQBwCdASogACAAPtFcpU6oJKMiKAqpABoJQBkXCckawtUuwWTVmjdnqvqCC2vzkWMLesdkTfpldG+xopLoLBl3dPkO6IAA/v5I68xH6hBfWbmOwRZfyrQoMOaxzfzqI7u5xdNM4K/8EQw2J3TWwY4f53xj9ZEl6tyS2ufRtnTnVaSQ6ddd97OwwTQYeiTwXEBmDQzZBB2FWIna97NzP7S/yX4MNWIWn0aLO33GkrW/yauvx97AsvH+b0Aumo+37ueHg32yZ7kbUADqEEv73ffvHcXq9r9OOyixEZufNtbL9/NwfYhL91S99PLRnCiyOqb6DQ2ZmQIrBdIwhsmNI+i2ITZf8JcXeiuNv6m2Tkd36zhZ7KJH9SblL0dkxe1LtjA47LbJil7uvVzSpyl/v4/NQ1byVW7JVTOOrMc5yjqtjG1ZkzWolJ9Sb8SOtRNk0vw1xccK3SK22E2fPAAAAA==) center/100% 100% no-repeat;filter:blur(14px);transition:opacity .6s}
+.portrait.ready::before{opacity:0}
 .portrait img{width:100%;height:100%;display:block;filter:contrast(1.06) brightness(.96);user-select:none;-webkit-user-drag:none}
 #reveal{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
 .wordmark{
@@ -1005,7 +1007,7 @@ footer a:hover{color:var(--ink)}
   /* ───────── intro blur ───────── */
   const hero = document.getElementById('hero');
   const img = document.getElementById('me');
-  const ready = () => requestAnimationFrame(() => hero.classList.remove('loading'));
+  const ready = () => requestAnimationFrame(() => { hero.classList.remove('loading'); document.getElementById('portrait').classList.add('ready'); });
   img.complete ? ready() : img.addEventListener('load', ready);
 
   /* ───────── clock ───────── */
