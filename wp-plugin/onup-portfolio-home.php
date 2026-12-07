@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Onup Portfolio Home
  * Description: Serves the static portfolio page on the front page of onuproy.dev. Deactivate to get the normal WordPress front page back.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Author: Onup Roy
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
@@ -37,3 +37,18 @@ add_filter( 'redirect_canonical', function ( $url ) {
 add_filter( 'robots_txt', function ( $out ) {
 	return rtrim( $out ) . "\nSitemap: " . home_url( '/sitemap.xml' ) . "\n";
 }, 99 );
+
+// Google Search Console HTML-file verification: answer /googleXXXX.html.
+add_action( 'parse_request', function () {
+	$path = trim( (string) parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
+	if ( ! preg_match( '/^google[0-9a-f]{8,32}\.html$/', $path ) ) { return; }
+	header( 'Content-Type: text/html; charset=utf-8' );
+	echo 'google-site-verification: ' . $path;
+	exit;
+}, 0 );
+
+// Keep leftover WordPress pages (archives, author, search) out of Google.
+add_filter( 'wp_robots', function ( $robots ) {
+	if ( ! is_front_page() && ! is_home() ) { $robots['noindex'] = true; $robots['follow'] = true; }
+	return $robots;
+} );
