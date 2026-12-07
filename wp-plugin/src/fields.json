@@ -2,19 +2,19 @@
  "seo_title": {
   "label": "Page title (Google + share)",
   "type": "text",
-  "default": "Onup Roy | WordPress Developer in Dhaka, Bangladesh",
+  "default": "Onup Roy | WordPress Developer for Fast, High-Converting Websites",
   "tab": "SEO"
  },
  "seo_desc": {
   "label": "Meta description",
   "type": "textarea",
-  "default": "Hire Onup Roy, a WordPress developer in Dhaka, Bangladesh. 7+ years and 420+ websites: custom themes, WooCommerce shops, Elementor sites and speed optimization.",
+  "default": "Senior WordPress developer with 7+ years and 420+ websites. Custom themes, WooCommerce stores, Elementor builds and speed optimization for fast, high-converting sites.",
   "tab": "SEO"
  },
  "hero_h1": {
   "label": "Small top line (this is the H1, keep keywords)",
   "type": "text",
-  "default": "WordPress Developer in Dhaka, Bangladesh · WooCommerce & Elementor",
+  "default": "Senior WordPress Developer · Custom Themes, WooCommerce & Elementor",
   "tab": "Hero"
  },
  "hero_headline": {

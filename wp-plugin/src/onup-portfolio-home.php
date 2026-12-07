@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Onup Portfolio Home
  * Description: Serves the portfolio on the front page of onuproy.dev. Text, projects, numbers and links are editable with ACF on the front page (Pages > Home). Keep active: it also serves the Search Console verification file.
- * Version: 2.0.2
+ * Version: 2.1.0
  * Author: Onup Roy
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
@@ -108,3 +108,12 @@ add_filter( 'wp_robots', function ( $robots ) {
 add_filter( 'use_block_editor_for_post', function ( $use, $post ) {
 	return ( $post && (int) $post->ID === (int) get_option( 'page_on_front' ) ) ? false : $use;
 }, 10, 2 );
+
+// Real /favicon.ico in the site root (the server answers .ico files before WordPress runs).
+add_action( 'admin_init', function () {
+	$dest = ABSPATH . 'favicon.ico';
+	$src  = __DIR__ . '/assets/favicon.ico';
+	if ( is_readable( $src ) && ( ! file_exists( $dest ) || md5_file( $dest ) !== md5_file( $src ) ) && is_writable( ABSPATH ) ) {
+		@copy( $src, $dest );
+	}
+} );
