@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://onuproy.pro.bd/sitemap.xml
