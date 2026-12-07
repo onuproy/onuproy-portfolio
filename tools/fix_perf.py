@@ -51,3 +51,6 @@ if LQIP and '.portrait::before' not in s:
     s = s.replace("const ready = () => requestAnimationFrame(() => hero.classList.remove('loading'));",
                   "const ready = () => requestAnimationFrame(() => { hero.classList.remove('loading'); document.getElementById('portrait').classList.add('ready'); });", 1)
 open(p, 'w', encoding='utf-8').write(s)
+# 9 Figma-panel field labels: .45 -> .7 opacity (contrast on desktop)
+s = open(p, encoding='utf-8').read().replace('.craft .fld em{font-style:normal;opacity:.45;', '.craft .fld em{font-style:normal;opacity:.7;')
+open(p, 'w', encoding='utf-8').write(s)
