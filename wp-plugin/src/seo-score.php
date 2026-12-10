@@ -27,7 +27,11 @@ function onup_seo_capture( $fn ) {
 }
 
 function onup_seo_has( $hay, $kw ) {
-	$norm = function ( $s ) { return trim( preg_replace( '/[^a-z0-9]+/', ' ', strtolower( html_entity_decode( (string) $s, ENT_QUOTES, 'UTF-8' ) ) ) ); };
+	// Small words are ignored, like Google does: "speed up elementor website" matches "speed up an Elementor website".
+	$norm = function ( $s ) {
+		$s = ' ' . preg_replace( '/[^a-z0-9]+/', ' ', strtolower( html_entity_decode( (string) $s, ENT_QUOTES, 'UTF-8' ) ) ) . ' ';
+		return trim( preg_replace( '/\s+/', ' ', preg_replace( '/ (a|an|the|your|my|our|to|of|for|in|on|is|and) /', ' ', preg_replace( '/ (a|an|the|your|my|our|to|of|for|in|on|is|and) /', ' ', $s ) ) ) );
+	};
 	$kw   = $norm( $kw );
 	return '' !== $kw && false !== strpos( ' ' . $norm( $hay ) . ' ', ' ' . $kw . ' ' );
 }
