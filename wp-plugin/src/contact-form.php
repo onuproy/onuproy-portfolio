@@ -95,7 +95,7 @@ add_filter( 'manage_onup_message_posts_columns', function () {
 		'onup_need'  => 'Needs',
 		'onup_budget'=> 'Budget',
 		'onup_mail'  => 'Email sent',
-		'date'       => 'Received',
+		'onup_date'  => 'Received',
 	);
 } );
 
@@ -110,6 +110,9 @@ add_action( 'manage_onup_message_posts_custom_column', function ( $col, $id ) {
 			break;
 		case 'onup_budget':
 			echo esc_html( get_post_meta( $id, '_onup_budget', true ) ?: '–' );
+			break;
+		case 'onup_date':
+			echo esc_html( get_the_date( 'j M Y', $id ) ) . '<br><span class="description">' . esc_html( get_the_time( 'g:i a', $id ) ) . '</span>';
 			break;
 		case 'onup_mail':
 			echo get_post_meta( $id, '_onup_mailed', true ) ? 'Yes' : '<span style="color:#b32d2e">No, read it here</span>';
@@ -200,6 +203,8 @@ add_action( 'before_delete_post', function ( $id ) {
 	$file = basename( (string) get_post_meta( $id, '_onup_file', true ) );
 	if ( $file ) { @unlink( onup_ct_dir() . '/' . $file ); }
 } );
+
+require_once __DIR__ . '/contact-admin.php';
 
 /* ---------- form endpoint: POST /wp-json/onup/v1/contact ---------- */
 
@@ -302,7 +307,8 @@ function onup_ct_submit( WP_REST_Request $req ) {
 	foreach ( $meta as $k => $v ) { update_post_meta( $id, '_onup_' . $k, $v ); }
 
 	// 2) Email it to me. Reply-To is the sender, so "Reply" in the mail app goes to them.
-	$to    = onup_ct_field( 'contact_to' );
+	$to    = onup_ct_opt( 'to' );
+	$to    = is_email( $to ) ? $to : onup_ct_field( 'contact_to' );
 	$to    = is_email( $to ) ? $to : onup_ct_field( 'email' );
 	$to    = is_email( $to ) ? $to : get_option( 'admin_email' );
 	$clean = function ( $s ) { return trim( str_replace( array( "\r", "\n", '"', '<', '>' ), ' ', $s ) ); };
