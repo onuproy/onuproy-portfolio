@@ -28,8 +28,11 @@ add_action( 'phpmailer_init', function ( $m ) {
 	$m->SMTPSecure = in_array( $o['secure'], array( 'tls', 'ssl' ), true ) ? $o['secure'] : '';
 	$m->Timeout    = 15;
 	$from = is_email( $o['from'] ) ? $o['from'] : ( is_email( $o['user'] ) ? $o['user'] : '' );
-	if ( $from ) { $m->setFrom( $from, $o['from_name'] ?: 'Onup Roy Website', false ); }
-} );
+	if ( $from ) {
+		$m->setFrom( $from, $o['from_name'] ?: 'Onup Roy Website', false );
+		$m->Sender = $from; // envelope sender, so no "via" another server
+	}
+}, PHP_INT_MAX ); // run last, so no other plugin can switch it back to the server's mail()
 
 // Nicer sender name for form emails even without SMTP.
 add_filter( 'wp_mail_from_name', function ( $name ) {
@@ -139,9 +142,14 @@ add_action( 'admin_post_onup_ct_save', function () {
 		$cb  = function ( $e ) use ( &$err ) { $err = $e->get_error_message(); };
 		add_action( 'wp_mail_failed', $cb );
 		$to  = is_email( $new['to'] ) ? $new['to'] : ( is_email( onup_ct_field( 'email' ) ) ? onup_ct_field( 'email' ) : get_option( 'admin_email' ) );
-		$ok  = wp_mail( $to, 'Test email from onuproy.dev', "This is a test from WP Admin > Messages > Settings.\n\nIf this is in your inbox, contact form emails will arrive there too." );
+		$how = '';
+		$spy = function ( $m ) use ( &$how ) { $how = $m->Mailer . ( 'smtp' === $m->Mailer ? ' via ' . $m->Host . ':' . $m->Port : '' ) . ', from ' . $m->From; };
+		add_action( 'phpmailer_init', $spy, PHP_INT_MAX );
+		$ok  = wp_mail( $to, 'Test email from onuproy.dev (' . gmdate( 'H:i:s' ) . ')', "This is a test from WP Admin > Messages > Settings.\n\nIf this is in your inbox, contact form emails will arrive there too." );
+		remove_action( 'phpmailer_init', $spy, PHP_INT_MAX );
 		remove_action( 'wp_mail_failed', $cb );
-		set_transient( 'onup_ct_test_' . get_current_user_id(), $ok ? 'Test email sent to ' . $to . '. Check the inbox (and spam, the first time).' : 'Test email failed: ' . ( $err ?: 'unknown error' ), 120 );
+		$err .= $how ? ' [sent with: ' . $how . ']' : '';
+		set_transient( 'onup_ct_test_' . get_current_user_id(), $ok ? 'Test email sent to ' . $to . '. Check the inbox (and spam, the first time).' . $err : 'Test email failed: ' . ( $err ?: 'unknown error' ), 120 );
 		$msg = $ok ? 'test_ok' : 'test_fail';
 	}
 	wp_safe_redirect( admin_url( 'edit.php?post_type=onup_message&page=onup-messages-settings&msg=' . $msg ) );
