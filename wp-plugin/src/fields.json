@@ -441,7 +441,7 @@
   "tab": "Contact page",
   "label": "SEO description",
   "type": "textarea",
-  "default": "Send Onup Roy a short project brief for a WordPress site, WooCommerce shop, Elementor build or speed fix. You get a personal reply with a clear plan and price."
+  "default": "Send Onup Roy a short project brief for a website, WordPress or WooCommerce store, React or Laravel web app, or a speed fix. You get a personal reply with a clear plan and price."
  },
  "contact_eyebrow": {
   "tab": "Contact page",
@@ -459,7 +459,7 @@
   "tab": "Contact page",
   "label": "Intro text",
   "type": "textarea",
-  "default": "A new website, a WooCommerce shop or a fix for a slow site. Fill in the short brief and I will reply with questions, a plan and a price."
+  "default": "A new website, an online store, a web app or a fix for your current site. Fill in the short brief and I will reply with questions, a plan and a price."
  },
  "contact_reply": {
   "tab": "Contact page",
@@ -471,13 +471,13 @@
   "tab": "Contact page",
   "label": "\"What do you need?\" options (one per line)",
   "type": "textarea",
-  "default": "New WordPress website\nWooCommerce shop\nDesign to WordPress\nElementor build\nSpeed optimization\nFix or update my site\nSomething else"
+  "default": "New website\nWordPress website\nOnline store (WooCommerce)\nWeb app (React, Laravel...)\nDesign to website (Figma, XD)\nSpeed up or fix my site\nSomething else"
  },
  "contact_budgets": {
   "tab": "Contact page",
   "label": "Budget options (one per line)",
   "type": "textarea",
-  "default": "Under $500\n$500 to $1,500\n$1,500 to $3,000\n$3,000+\nNot sure yet"
+  "default": "Under $100\n$100 to $300\n$300 to $1,000\n$1,000 to $3,000\n$3,000+\nNot sure yet"
  },
  "contact_timelines": {
   "tab": "Contact page",
