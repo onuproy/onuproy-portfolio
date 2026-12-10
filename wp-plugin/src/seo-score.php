@@ -59,7 +59,7 @@ function onup_seo_analyze( $html, $o ) {
 	if ( ! $main ) { $main = $one( '//body' ); }
 	$text  = $main ? trim( preg_replace( '/\s+/', ' ', $main->textContent ) ) : '';
 	$words = str_word_count( $text );
-	$first = implode( ' ', array_slice( preg_split( '/\s+/', $h1 . ' ' . $text ), 0, 100 ) );
+	$first = implode( ' ', array_slice( preg_split( '/\s+/', $text ), 0, 100 ) );
 
 	// Headings must not skip a level (h2 → h4).
 	$order = true; $last = 1;
@@ -99,7 +99,7 @@ function onup_seo_analyze( $html, $o ) {
 		array( 5,  $order, 'Headings in order (no skipped levels)' ),
 		array( 5,  0 === $noalt, 'Every image has alt text' . ( $imgs->length ? ' (' . ( $imgs->length - $noalt ) . ' of ' . $imgs->length . ')' : '' ) ),
 		array( 5,  '' !== $canon && untrailingslashit( (string) wp_parse_url( $canon, PHP_URL_PATH ) ) === untrailingslashit( $path ), 'Canonical URL points to this page' ),
-		array( 5,  '' !== $robot && 0 === strpos( $robot, 'index' ), 'Google may index it (robots: ' . ( $robot ?: 'none' ) . ')' ),
+		array( 5,  ! preg_match( '/\b(noindex|none)\b/', $robot ), 'Google may index it (robots: ' . ( $robot ?: 'not set' ) . ')' ),
 		array( 5,  '' !== $og, 'Share image (og:image) is set' ),
 		array( 5,  $words >= $o['min_words'], 'At least ' . number_format( $o['min_words'] ) . ' words (' . number_format( $words ) . ')' ),
 		array( 3,  $in >= 1, 'Links to another page on this site (' . $in . ')' ),
