@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Onup Portfolio Home
  * Description: Serves the portfolio on the front page of onuproy.dev. Text, projects, numbers and links are editable with ACF on the front page (Pages > Home). Keep active: it also serves the Search Console verification file.
- * Version: 2.7.1
+ * Version: 2.8.0
  * Author: Onup Roy
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
@@ -21,6 +21,17 @@ function onup_portfolio_render( $file = 'template.html' ) {
 	}
 	$html = preg_replace_callback( '/\{\{(\w+)(?::(\w+))?\}\}/', function ( $m ) use ( $vals ) {
 		$v = $vals[ $m[1] ] ?? '';
+		// check_<name> / radio_<name>: one selectable chip per non-empty line (contact form).
+		if ( preg_match( '/^(check|radio)_(\w+)$/', $m[2] ?? '', $c ) ) {
+			$out = '';
+			foreach ( preg_split( '/\r\n|\r|\n/', $v ) as $line ) {
+				$line = trim( $line );
+				if ( '' === $line ) { continue; }
+				$name = 'check' === $c[1] ? $c[2] . '[]' : $c[2];
+				$out .= '<label class="ct-chip' . ( 'check' === $c[1] ? ' ck' : '' ) . '"><input type="' . ( 'check' === $c[1] ? 'checkbox' : 'radio' ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( $line ) . '"><span>' . esc_html( $line ) . '</span></label>';
+			}
+			return $out;
+		}
 		switch ( $m[2] ?? '' ) {
 			case 'attr':     return esc_attr( $v );
 			case 'url':      return ( 0 === strpos( $v, '%%ASSETS%%' ) ) ? $v : esc_url( $v );
@@ -39,7 +50,7 @@ function onup_portfolio_render( $file = 'template.html' ) {
 			default:         return esc_html( $v );
 		}
 	}, $tpl );
-	return str_replace( '%%ASSETS%%', plugins_url( 'assets/', __FILE__ ), $html );
+	return str_replace( array( '%%ASSETS%%', '%%REST%%' ), array( plugins_url( 'assets/', __FILE__ ), esc_url( rest_url( 'onup/v1/contact' ) ) ), $html );
 }
 
 add_action( 'template_redirect', function () {
@@ -96,24 +107,28 @@ add_action( 'acf/include_fields', function () {
 	) );
 } );
 
-// Book-a-call page at /book-a-call/ (served by the plugin, no WP page needed; text is in the "Book a call" tab on Pages > Home).
+// Extra pages served by the plugin (no WP page needed; text is in the "Book a call" and "Contact page" tabs on Pages > Home).
 add_action( 'parse_request', function () {
-	$path = trim( (string) parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
-	if ( 'book-a-call' !== strtolower( $path ) ) { return; }
+	$pages = array( 'book-a-call' => 'book.html', 'contact' => 'contact.html' );
+	$path  = strtolower( trim( (string) parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' ) );
+	if ( ! isset( $pages[ $path ] ) ) { return; }
 	$uri  = (string) ( $_SERVER['REQUEST_URI'] ?? '' );
-	$want = home_url( '/book-a-call/' );
+	$want = home_url( '/' . $path . '/' );
 	$host = strtolower( preg_replace( '/:\d+$/', '', (string) ( $_SERVER['HTTP_HOST'] ?? '' ) ) );
-	// One URL only: https://onuproy.dev/book-a-call/ (adds the slash, drops www, keeps the query string).
-	if ( '/book-a-call/' !== (string) parse_url( $uri, PHP_URL_PATH ) || strtolower( (string) wp_parse_url( $want, PHP_URL_HOST ) ) !== $host ) {
+	// One URL only: https://onuproy.dev/<page>/ (adds the slash, drops www, keeps the query string).
+	if ( '/' . $path . '/' !== (string) parse_url( $uri, PHP_URL_PATH ) || strtolower( (string) wp_parse_url( $want, PHP_URL_HOST ) ) !== $host ) {
 		$q = (string) parse_url( $uri, PHP_URL_QUERY );
 		wp_redirect( $want . ( '' !== $q ? '?' . $q : '' ), 301 );
 		exit;
 	}
 	status_header( 200 );
 	header( 'Content-Type: text/html; charset=utf-8' );
-	echo onup_portfolio_render( 'book.html' ); // phpcs:ignore -- template escapes every value.
+	echo onup_portfolio_render( $pages[ $path ] ); // phpcs:ignore -- template escapes every value.
 	exit;
 }, 0 );
+
+// Contact form: messages, mail and admin screens.
+require_once __DIR__ . '/contact-form.php';
 
 // Our own sitemap at /sitemap.xml instead of the WordPress one.
 add_filter( 'wp_sitemaps_enabled', '__return_false' );

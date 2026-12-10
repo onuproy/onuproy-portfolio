@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{contact_seo_title}}</title>
+<meta name="description" content="{{contact_seo_desc:attr}}">
+<link rel="icon" href="%%ASSETS%%favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="%%ASSETS%%logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="%%ASSETS%%apple-touch-icon.png">
+<link rel="canonical" href="https://onuproy.dev/contact/">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Onup Chandra Roy">
+<meta name="theme-color" content="#0b0b0c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Onup Roy">
+<meta property="og:title" content="{{contact_seo_title:attr}}">
+<meta property="og:description" content="{{contact_seo_desc:attr}}">
+<meta property="og:url" content="https://onuproy.dev/contact/">
+<meta property="og:image" content="%%ASSETS%%og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@onuproy">
+<meta name="twitter:title" content="{{contact_seo_title:attr}}">
+<meta name="twitter:description" content="{{contact_seo_desc:attr}}">
+<meta name="twitter:image" content="%%ASSETS%%og-image.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ContactPage", "@id": "https://onuproy.dev/contact/#webpage", "url": "https://onuproy.dev/contact/", "name": "{{contact_seo_title:json}}", "description": "{{contact_seo_desc:json}}", "inLanguage": "en", "isPartOf": {"@id": "https://onuproy.dev/#website"}, "about": {"@id": "https://onuproy.dev/#person"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://onuproy.dev/"}, {"@type": "ListItem", "position": 2, "name": "Contact", "item": "https://onuproy.dev/contact/"}]}}, {"@type": "Person", "@id": "https://onuproy.dev/#person", "name": "Onup Chandra Roy", "url": "https://onuproy.dev/", "email": "{{email:json}}"}, {"@type": "WebSite", "@id": "https://onuproy.dev/#website", "url": "https://onuproy.dev/", "name": "Onup Roy"}]}</script>
+<style>
+
+@font-face{font-family:"Inter";font-style:normal;font-weight:400 700;font-display:swap;src:url("%%ASSETS%%fonts/inter-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{
+  --ink:#0b0b0c;--ink-2:#3a3a3d;--muted:#6e6e73;--line:rgba(0,0,0,.09);--paper:#fff;--soft:#f4f4f5;
+  --gutter:clamp(16px,3.2vw,44px);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Helvetica Neue",Arial,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --grad:linear-gradient(90deg,#00c2ff 0%,#2d9bff 38%,#4f63ff 70%,#7b4dff 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{background:var(--paper);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+svg{display:block}
+:focus-visible{outline:2px solid #2d9bff;outline-offset:3px;border-radius:6px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--ink-2)}
+.eyebrow .dot{width:5px;height:5px;border-radius:50%;background:var(--muted);display:inline-block}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wrap{padding:0 var(--gutter);max-width:1440px;margin:0 auto}
+
+/* nav */
+.navwrap{position:fixed;top:0;left:0;right:0;z-index:45;padding:0 var(--gutter);background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);box-shadow:0 1px 0 rgba(0,0,0,.07)}
+.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:64px;max-width:1440px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px;letter-spacing:-.01em;justify-self:start}
+.brand svg{width:26px;height:26px;fill:var(--ink)}
+.links{display:flex;gap:30px;font-size:15px;color:var(--ink-2)}
+.links a{position:relative;padding:6px 0;transition:color .2s}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+.links a:hover{color:var(--ink)}
+.links a:hover::after{transform:scaleX(1);transform-origin:left}
+.bk-home{justify-self:end;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;background:rgba(0,0,0,.05);font-size:13px;font-weight:600;letter-spacing:.02em;transition:background .3s}
+.bk-home:hover{background:rgba(0,0,0,.1)}
+.bk-home svg{width:14px;height:14px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:14px;height:52px;border-radius:999px;font-size:15px;font-weight:500;transition:transform .5s var(--ease),background .3s,box-shadow .4s}
+.btn svg{width:16px;height:16px}
+.btn-dark{background:var(--ink);color:#fff;padding:0 6px 0 24px}
+.btn-dark .arr{width:40px;height:40px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;transition:transform .5s var(--ease)}
+.btn-dark:hover .arr{transform:rotate(-45deg)}
+.btn-dark:hover{box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
+.btn-line{padding:0 22px;border:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.btn-line:hover{box-shadow:0 10px 30px -12px rgba(0,0,0,.25)}
+.btn-wa .bk-wa-ico{width:20px;height:20px;color:#25d366}
+
+
+/* contact hero */
+.ct-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,720px);gap:clamp(40px,6vw,96px);padding:132px 0 40px;align-items:start}
+.ct-side{position:sticky;top:100px}
+.ct-title{font-size:clamp(42px,5.4vw,80px);letter-spacing:-.045em;line-height:.98;font-weight:600;margin-top:22px}
+.ct-lede{margin-top:22px;font-size:18px;line-height:1.55;color:var(--ink-2);max-width:500px}
+.ct-avail{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--ink-2)}
+.ct-pulse{position:relative;width:8px;height:8px;border-radius:50%;background:#22c55e}
+.ct-pulse::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #22c55e;opacity:0;animation:ct-ping 2.2s var(--ease) infinite}
+@keyframes ct-ping{0%{transform:scale(.4);opacity:.7}100%{transform:scale(1.4);opacity:0}}
+
+.ct-clock{margin-top:34px;display:flex;align-items:center;gap:16px;padding:16px 18px;border:1px solid var(--line);border-radius:20px;max-width:500px;background:#fff}
+.ct-clock-face{flex:0 0 48px;height:48px;border-radius:50%;background:var(--soft);position:relative;box-shadow:inset 0 0 0 1px var(--line)}
+.ct-clock-face::before{content:"";position:absolute;inset:5px;border-radius:50%;background:repeating-conic-gradient(from -1deg,rgba(0,0,0,.28) 0 2deg,transparent 2deg 90deg);-webkit-mask:radial-gradient(circle,transparent 15px,#000 15.5px);mask:radial-gradient(circle,transparent 15px,#000 15.5px)}
+.ct-clock-face i{position:absolute;left:50%;bottom:50%;width:2px;margin-left:-1px;border-radius:2px;background:var(--ink);transform-origin:50% 100%}
+.ct-clock-face .h{height:13px}
+.ct-clock-face .m{height:18px;background:var(--ink-2)}
+.ct-clock-face::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--grad)}
+.ct-clock b{display:block;font-size:15px;font-weight:600;letter-spacing:-.01em}
+.ct-clock span{display:block;margin-top:3px;font-size:13.5px;color:var(--muted);line-height:1.4}
+.ct-clock .ct-state{color:#15803d}
+.ct-clock.is-off .ct-state{color:var(--muted)}
+
+.ct-ways{margin-top:14px;display:grid;gap:10px;max-width:500px}
+.ct-way{position:relative;display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:18px;background:#fff;transition:box-shadow .4s var(--ease),transform .4s var(--ease)}
+a.ct-way:hover,.ct-way:has(a:hover){box-shadow:0 14px 34px -18px rgba(20,20,60,.4);transform:translateY(-1px)}
+.ct-way-ico{flex:0 0 40px;height:40px;border-radius:12px;background:var(--soft);display:grid;place-items:center}
+.ct-way-ico svg{width:18px;height:18px}
+.ct-way-ico.wa{color:#1da851}
+.ct-way-txt{flex:1;min-width:0}
+.ct-way-txt b{display:block;font-size:15px;font-weight:600;letter-spacing:-.01em}
+.ct-way-txt span{display:block;margin-top:2px;font-size:13.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ct-way-txt a::before{content:"";position:absolute;inset:0;border-radius:18px}
+.ct-way .go{flex:0 0 32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--ink-2);transition:transform .4s var(--ease)}
+.ct-way .go svg{width:14px;height:14px}
+a.ct-way:hover .go{transform:translateX(3px)}
+.ct-copy{position:relative;z-index:2;flex:0 0 auto;height:32px;padding:0 12px;border-radius:999px;background:var(--soft);font-size:12.5px;font-weight:600;transition:background .3s}
+.ct-copy:hover{background:rgba(0,0,0,.1)}
+.ct-copy.is-done{background:#dcfce7;color:#15803d}
+.ct-social{margin-top:22px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)}
+.ct-social span{margin-right:6px}
+.ct-social a{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink-2);transition:background .3s,color .3s,border-color .3s}
+.ct-social a:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.ct-social svg{width:16px;height:16px}
+
+/* form card */
+.ct-card{scroll-margin-top:84px;border:1px solid var(--line);border-radius:28px;background:#fff;box-shadow:0 30px 80px -40px rgba(20,20,60,.35);overflow:hidden}
+.ct-card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:22px 28px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ct-card-head h2{font-size:20px;font-weight:600;letter-spacing:-.02em}
+.ct-card-head p{font-size:13px;color:var(--muted)}
+.ct-form{padding:8px 28px 28px}
+.ct-q{border:0;padding:22px 0 0}
+.ct-q legend{float:left;width:100%}
+.ct-q legend+*{clear:both}
+.ct-q legend,.ct-label{display:flex;align-items:baseline;gap:8px;font-size:15px;font-weight:600;letter-spacing:-.01em;margin-bottom:12px}
+.ct-q legend em,.ct-label em{font-style:normal;font-weight:500;font-size:12.5px;color:var(--muted)}
+.ct-n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--soft);font-size:12px;font-weight:600;color:var(--ink-2);flex:0 0 22px;align-self:center}
+.ct-chips{display:flex;flex-wrap:wrap;gap:8px}
+.ct-chip{position:relative}
+.ct-chip input{position:absolute;opacity:0;width:1px;height:1px}
+.ct-chip span{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 16px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--ink-2);cursor:pointer;user-select:none;transition:background .25s,color .25s,border-color .25s,box-shadow .25s}
+.ct-chip span:hover{border-color:rgba(0,0,0,.25);color:var(--ink)}
+.ct-chip input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 8px 20px -10px rgba(0,0,0,.6)}
+.ct-chip input:focus-visible+span{outline:2px solid #2d9bff;outline-offset:2px}
+.ct-chip.ck input:checked+span::before{content:"";width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+.ct-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ct-f{padding-top:22px}
+.ct-f input,.ct-f textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fafafb;border:1px solid var(--line);border-radius:14px;padding:13px 15px;transition:border-color .25s,background .25s,box-shadow .25s;-webkit-appearance:none;appearance:none}
+.ct-f textarea{min-height:140px;resize:vertical;line-height:1.5}
+.ct-f input::placeholder,.ct-f textarea::placeholder{color:#8a8a90}
+.ct-f input:hover,.ct-f textarea:hover{border-color:rgba(0,0,0,.2)}
+.ct-f input:focus,.ct-f textarea:focus{outline:0;background:#fff;border-color:#2d9bff;box-shadow:0 0 0 4px rgba(45,155,255,.15)}
+.ct-f [aria-invalid="true"]{border-color:#dc2626;background:#fff7f7}
+.ct-err{display:none;margin-top:7px;font-size:13px;color:#b91c1c}
+.ct-f.has-err .ct-err,.ct-q.has-err .ct-err{display:block}
+.ct-count{float:right;font-weight:500;font-size:12px;color:var(--muted)}
+.ct-drop{position:relative;margin-top:0;display:flex;align-items:center;gap:14px;padding:16px;border:1.5px dashed rgba(0,0,0,.18);border-radius:16px;background:#fafafb;cursor:pointer;transition:border-color .25s,background .25s}
+.ct-drop:hover,.ct-drop.is-over{border-color:#2d9bff;background:#f3f8ff}
+.ct-drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.ct-drop-ico{flex:0 0 40px;height:40px;border-radius:12px;background:#fff;border:1px solid var(--line);display:grid;place-items:center}
+.ct-drop-ico svg{width:18px;height:18px}
+.ct-drop b{display:block;font-size:14px;font-weight:600}
+.ct-drop small{display:block;margin-top:2px;font-size:12.5px;color:var(--muted)}
+.ct-file{display:none;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.ct-file.is-on{display:flex}
+.ct-file svg{width:18px;height:18px;flex:0 0 18px;color:#2d9bff}
+.ct-file span{flex:1;min-width:0;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ct-file small{color:var(--muted);font-size:12.5px;white-space:nowrap}
+.ct-file button{flex:0 0 32px;height:32px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:18px;line-height:1}
+.ct-file button:hover{background:rgba(0,0,0,.1)}
+.ct-hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.ct-send{margin-top:26px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.ct-send .btn{border:0}
+.ct-send .btn[disabled]{opacity:.7;cursor:progress}
+.ct-send .btn.is-busy .arr svg{animation:ct-spin .9s linear infinite}
+@keyframes ct-spin{to{transform:rotate(360deg)}}
+.ct-send p{font-size:13px;color:var(--muted);line-height:1.45;max-width:300px}
+.ct-alert{display:none;margin-top:18px;padding:14px 16px;border-radius:14px;background:#fef2f2;color:#991b1b;font-size:14px;line-height:1.5}
+.ct-alert.is-on{display:block}
+.ct-alert a{text-decoration:underline;text-underline-offset:3px}
+
+.ct-done{display:none;padding:56px 32px 60px;text-align:center}
+.ct-card.is-sent .ct-form{display:none}
+.ct-card.is-sent .ct-done{display:block}
+#sent:target .ct-form{display:none}
+#sent:target .ct-done{display:block}
+.ct-tick{width:72px;height:72px;margin:0 auto;border-radius:50%;background:var(--grad);display:grid;place-items:center;box-shadow:0 18px 40px -16px rgba(45,155,255,.8)}
+.ct-tick svg{width:32px;height:32px;stroke-dasharray:30;stroke-dashoffset:30}
+.ct-card.is-sent .ct-tick svg{animation:ct-draw .7s .15s var(--ease) forwards}
+#sent:target .ct-tick svg{stroke-dashoffset:0}
+@keyframes ct-draw{to{stroke-dashoffset:0}}
+.ct-done h3{margin-top:26px;font-size:28px;font-weight:600;letter-spacing:-.03em}
+.ct-done p{margin:12px auto 28px;max-width:440px;color:var(--ink-2);line-height:1.55}
+.ct-done-btns{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.ct-done-btns .btn-line{height:52px}
+
+/* sections */
+.bk-sec{padding:110px 0 0}
+.bk-h2{font-size:clamp(32px,3.6vw,52px);letter-spacing:-.035em;font-weight:600;line-height:1.05;margin-top:20px;max-width:760px}
+.bk-steps{list-style:none;margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:bk}
+.bk-steps li{border:1px solid var(--line);border-radius:24px;padding:30px 28px 32px;counter-increment:bk;background:#fff}
+.bk-steps li::before{content:"0" counter(bk);display:block;font-size:14px;font-weight:600;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bk-steps h3{margin-top:40px;font-size:22px;font-weight:600;letter-spacing:-.02em}
+.bk-steps p{margin-top:10px;color:var(--ink-2);line-height:1.5;font-size:15.5px}
+
+.bk-quote{margin-top:110px;border-radius:32px;background:#0b0b0c;color:#fff;padding:clamp(40px,6vw,90px);position:relative;overflow:hidden}
+.bk-quote svg.bk-quote-logo{position:absolute;right:-60px;bottom:-60px;width:300px;height:300px;fill:url(#gradLogo);opacity:.18}
+.bk-quote blockquote{font-size:clamp(28px,3.6vw,54px);letter-spacing:-.035em;line-height:1.1;font-weight:600;max-width:900px;position:relative}
+.bk-quote p{margin-top:26px;color:#b8b8c0;font-size:15px;position:relative}
+.bk-quote a{text-decoration:underline;text-underline-offset:3px}
+
+.bk-work{margin-top:48px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.bk-work a{display:block}
+.bk-work .bk-shot{display:block;aspect-ratio:4/3;border-radius:20px;overflow:hidden;background:var(--soft);border:1px solid var(--line)}
+.bk-work img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform 1s var(--ease)}
+.bk-work a:hover img{transform:scale(1.04)}
+.bk-work b{display:block;margin-top:14px;font-size:17px;font-weight:600;letter-spacing:-.02em}
+.bk-work span{display:block;margin-top:4px;font-size:13.5px;color:var(--muted)}
+
+.bk-faq{margin-top:40px;border-top:1px solid var(--line);max-width:900px}
+.bk-faq details{border-bottom:1px solid var(--line)}
+.bk-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 4px;font-size:clamp(18px,1.8vw,22px);font-weight:600;letter-spacing:-.02em}
+.bk-faq summary::-webkit-details-marker{display:none}
+.bk-faq summary i{flex:0 0 36px;height:36px;border-radius:50%;background:var(--soft);position:relative;transition:transform .4s var(--ease),background .3s}
+.bk-faq summary i::before,.bk-faq summary i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.6px;background:currentColor;transform:translate(-50%,-50%)}
+.bk-faq summary i::after{transform:translate(-50%,-50%) rotate(90deg)}
+.bk-faq details[open] summary i{transform:rotate(45deg);background:var(--ink);color:#fff}
+.bk-faq details p{padding:0 4px 24px;color:var(--ink-2);line-height:1.6;max-width:720px}
+
+.bk-end{padding:130px 0 100px;text-align:center}
+.bk-end h2{font-size:clamp(44px,7vw,110px);letter-spacing:-.05em;line-height:.95;font-weight:600}
+.bk-end p{margin:24px auto 34px;max-width:520px;color:var(--ink-2);font-size:17px;line-height:1.5}
+footer{border-top:1px solid var(--line);padding:34px 0 40px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+footer nav{display:flex;gap:10px 22px;flex-wrap:wrap}
+footer nav a{display:inline-block;padding:12px 0}
+footer a:hover{color:var(--ink)}
+
+
+.ct-mini{margin-top:56px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:28px 32px;border-radius:24px;background:var(--soft)}
+.ct-mini h3{font-size:22px;font-weight:600;letter-spacing:-.02em}
+.ct-mini p{margin-top:6px;color:var(--ink-2);font-size:15px}
+
+@media (max-width:1199px){
+  .ct-hero{grid-template-columns:1fr;padding-top:110px;gap:44px}
+  .ct-side{position:static;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 56px;align-items:start}
+  .ct-side-a{grid-row:span 3}
+  .ct-clock{margin-top:0}
+  .ct-ways{margin-top:0}
+  .ct-social{margin-top:2px;grid-column:2}
+}
+@media (max-width:900px){
+  .links{display:none}
+  .nav{grid-template-columns:1fr auto}
+  .ct-side{display:block}
+  .ct-clock{margin-top:30px}
+  .ct-ways{margin-top:14px}
+  .ct-social{margin-top:22px}
+  .ct-clock,.ct-ways{max-width:none}
+  .bk-steps{grid-template-columns:1fr}
+  .bk-steps h3{margin-top:22px}
+}
+@media (max-width:560px){
+  .ct-hero{padding-top:96px;gap:36px}
+  .ct-lede{font-size:16.5px}
+  .ct-card{border-radius:22px;margin:0 calc(var(--gutter) * -.5)}
+  .ct-card-head{padding:18px}
+  .ct-form{padding:4px 18px 22px}
+  .ct-grid{grid-template-columns:1fr;gap:0}
+  .ct-chip span{min-height:40px;padding:0 14px;font-size:13.5px}
+  .ct-send .btn{width:100%;justify-content:space-between}
+  .ct-send p{max-width:none}
+  .ct-done{padding:44px 20px}
+  .ct-mini{padding:24px 20px}
+  .ct-mini .btn{width:100%;justify-content:space-between}
+  .bk-sec{padding-top:80px}
+  .bk-quote{margin-top:80px;border-radius:24px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ct-tick svg{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<!--email_off-->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 1132 1132"><path d="M566 96A470 470 0 1 1 566 1036A470 470 0 1 1 566 96ZM566 266A300 300 0 1 0 566 866A300 300 0 1 0 566 266ZM802 72H952L330 1060H180Z"/></symbol>
+  <symbol id="so-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></g></symbol>
+  <symbol id="so-fiverr" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="currentColor" opacity=".18"/><text x="12" y="16.6" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="12.5" fill="currentColor">fi</text></symbol>
+  <symbol id="arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="arrow-l" viewBox="0 0 16 16"><path d="M13 8H3M7 4 3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="arrow-ur" viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <linearGradient id="gradLogo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00c2ff"/><stop offset=".45" stop-color="#2d9bff"/><stop offset="1" stop-color="#7b4dff"/></linearGradient>
+  <symbol id="so-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2Zm5.81 14.06c-.24.68-1.43 1.33-1.97 1.38-.5.05-.98.24-3.32-.69-2.82-1.11-4.6-4-4.74-4.18-.14-.19-1.13-1.5-1.13-2.87 0-1.36.71-2.03.97-2.31.25-.28.55-.35.73-.35l.53.01c.17 0 .4-.06.62.48.24.56.8 1.94.87 2.08.07.14.12.3.02.49-.09.19-.14.3-.28.47-.14.16-.29.37-.42.49-.14.14-.28.29-.12.57.16.28.72 1.19 1.55 1.93 1.07.95 1.97 1.25 2.25 1.39.28.14.44.12.61-.07.16-.19.7-.82.89-1.1.19-.28.37-.23.63-.14.26.09 1.63.77 1.91.91.28.14.47.21.54.33.07.12.07.68-.17 1.36Z"/></symbol>
+</svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="so-fv" viewBox="0 0 24 24"><text x="12" y="18" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="17" fill="currentColor">fi</text></symbol>
+  <symbol id="so-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="so-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/></g></symbol>
+  <symbol id="so-clip" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m21 11.5-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.6-8.6a3.7 3.7 0 0 1 5.2 5.2l-8.6 8.6a1.8 1.8 0 0 1-2.6-2.6l7.9-7.9"/></symbol>
+  <symbol id="so-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0L7 9m5-5 5 5M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+  <symbol id="so-check" viewBox="0 0 24 24"><path fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="so-spin" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M8 2a6 6 0 1 1-6 6"/></symbol>
+  <symbol id="so-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></symbol>
+  <symbol id="so-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+  <symbol id="so-x" viewBox="0 0 24 24"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></symbol>
+  <symbol id="so-facebook" viewBox="0 0 24 24"><path fill="currentColor" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></symbol>
+</svg>
+
+<div class="navwrap">
+  <div class="nav">
+    <a class="brand" href="/" aria-label="Onup Roy, home"><svg><use href="#logo"/></svg></a>
+    <nav class="links" aria-label="Main">
+      <a href="/#work">Work</a><a href="/#services">Services</a><a href="/book-a-call/">Book a call</a><a href="/contact/" aria-current="page">Contact</a>
+    </nav>
+    <a class="bk-home" href="/"><svg><use href="#arrow-l"/></svg>HOME</a>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="ct-hero">
+    <div class="ct-side">
+      <div class="ct-side-a">
+        <span class="ct-avail"><i class="ct-pulse" aria-hidden="true"></i>{{contact_eyebrow}}</span>
+        <h1 class="ct-title">{{contact_title}}</h1>
+        <p class="ct-lede">{{contact_lede}}</p>
+      </div>
+
+      <div class="ct-clock" id="ctClock" data-tz="Asia/Dhaka" data-from="9" data-to="17">
+        <div class="ct-clock-face" aria-hidden="true"><i class="h"></i><i class="m"></i></div>
+        <div><b>My time: <time id="ctTime">Dhaka</time></b><span><span class="ct-state" id="ctState">{{contact_reply}}</span></span></div>
+      </div>
+
+      <div class="ct-ways">
+        <div class="ct-way">
+          <span class="ct-way-ico" aria-hidden="true"><svg><use href="#so-mail"/></svg></span>
+          <span class="ct-way-txt"><b><a href="mailto:{{email:attr}}">Email</a></b><span>{{email}}</span></span>
+          <button class="ct-copy" type="button" data-copy="{{email:attr}}" aria-label="Copy email address">Copy</button>
+        </div>
+        <a class="ct-way" href="https://wa.me/{{whatsapp:digits}}?text={{contact_wa_text:urlenc}}" target="_blank" rel="noopener">
+          <span class="ct-way-ico wa" aria-hidden="true"><svg><use href="#so-wa"/></svg></span>
+          <span class="ct-way-txt"><b>WhatsApp</b><span>{{phone_display}}</span></span>
+          <i class="go" aria-hidden="true"><svg><use href="#arrow-ur"/></svg></i>
+        </a>
+        <a class="ct-way" href="/book-a-call/">
+          <span class="ct-way-ico" aria-hidden="true"><svg><use href="#so-cal"/></svg></span>
+          <span class="ct-way-txt"><b>Book a call</b><span>Free {{book_length}} video call</span></span>
+          <i class="go" aria-hidden="true"><svg><use href="#arrow"/></svg></i>
+        </a>
+      </div>
+
+      <div class="ct-social">
+        <span>Find me on</span>
+        <a href="{{linkedin:url}}" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#so-linkedin"/></svg></a>
+        <a href="{{github:url}}" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#so-github"/></svg></a>
+        <a href="{{fiverr:url}}" target="_blank" rel="noopener" aria-label="Fiverr"><svg><use href="#so-fv"/></svg></a>
+        <a href="{{x:url}}" target="_blank" rel="noopener" aria-label="X"><svg><use href="#so-x"/></svg></a>
+        <a href="{{facebook:url}}" target="_blank" rel="noopener" aria-label="Facebook"><svg><use href="#so-facebook"/></svg></a>
+      </div>
+    </div>
+
+    <div class="ct-card" id="sent">
+      <div class="ct-card-head">
+        <h2>Project brief</h2>
+        <p>Takes about 2 minutes</p>
+      </div>
+      <form class="ct-form" id="ctForm" action="%%REST%%" method="post" enctype="multipart/form-data" novalidate>
+        <fieldset class="ct-q" id="qType">
+          <legend><i class="ct-n">1</i>What do you need? <em>Pick one or more</em></legend>
+          <div class="ct-chips">{{contact_types:check_type}}</div>
+          <p class="ct-err">Pick at least one option.</p>
+        </fieldset>
+        <fieldset class="ct-q">
+          <legend><i class="ct-n">2</i>Budget <em>Optional</em></legend>
+          <div class="ct-chips">{{contact_budgets:radio_budget}}</div>
+        </fieldset>
+        <fieldset class="ct-q">
+          <legend><i class="ct-n">3</i>When do you need it? <em>Optional</em></legend>
+          <div class="ct-chips">{{contact_timelines:radio_timeline}}</div>
+        </fieldset>
+
+        <div class="ct-q" style="padding-top:26px"><p class="ct-label"><i class="ct-n">4</i>About you and the project</p></div>
+        <div class="ct-grid">
+          <div class="ct-f" style="padding-top:0">
+            <label class="sr-only" for="ctName">Your name</label>
+            <input id="ctName" name="name" type="text" autocomplete="name" placeholder="Your name" maxlength="100" required>
+            <p class="ct-err">Please add your name.</p>
+          </div>
+          <div class="ct-f" style="padding-top:0">
+            <label class="sr-only" for="ctEmail">Email address</label>
+            <input id="ctEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Email address" maxlength="150" required>
+            <p class="ct-err">Please add a valid email address.</p>
+          </div>
+        </div>
+        <div class="ct-f" style="padding-top:14px">
+          <label class="sr-only" for="ctLink">Website or design link</label>
+          <input id="ctLink" name="link" type="text" inputmode="url" autocomplete="url" placeholder="Website or design link (optional)" maxlength="500">
+        </div>
+        <div class="ct-f" style="padding-top:14px">
+          <label class="sr-only" for="ctMsg">Project details</label>
+          <textarea id="ctMsg" name="message" placeholder="Tell me about the project: what the site must do, pages you need, sites you like..." maxlength="5000" required></textarea>
+          <p class="ct-err">Please write a few words about the project (20 characters or more).</p>
+        </div>
+        <div class="ct-f" style="padding-top:14px">
+          <label class="ct-drop" id="ctDrop">
+            <span class="ct-drop-ico" aria-hidden="true"><svg><use href="#so-up"/></svg></span>
+            <span><b>Attach a file <em style="font-style:normal;font-weight:500;color:var(--muted)">Optional</em></b><small>Drop it here or click. PDF, image, DOC or ZIP, up to 10 MB.</small></span>
+            <input id="ctFile" name="file" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,.gif,.doc,.docx,.txt,.zip">
+          </label>
+          <div class="ct-file" id="ctFileRow"><svg><use href="#so-clip"/></svg><span id="ctFileName"></span><small id="ctFileSize"></small><button type="button" id="ctFileDel" aria-label="Remove file">×</button></div>
+          <p class="ct-err" id="ctFileErr"></p>
+        </div>
+        <div class="ct-hp" aria-hidden="true"><label for="ctWeb">Leave this empty</label><input id="ctWeb" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+
+        <div class="ct-send">
+          <button class="btn btn-dark" type="submit" id="ctBtn"><span id="ctBtnTxt">Send message</span> <span class="arr"><svg><use href="#arrow-ur"/></svg></span></button>
+          <p>Your details only go to me. No newsletter, no spam.</p>
+        </div>
+        <div class="ct-alert" id="ctAlert" role="alert"></div>
+      </form>
+
+      <div class="ct-done" aria-live="polite">
+        <div class="ct-tick" aria-hidden="true"><svg><use href="#so-check"/></svg></div>
+        <h3 id="ctDoneTitle" tabindex="-1">Thanks, message received.</h3>
+        <p id="ctDoneText">{{contact_success}}</p>
+        <div class="ct-done-btns">
+          <a class="btn btn-dark" href="/book-a-call/">Book a free call <span class="arr"><svg><use href="#arrow-ur"/></svg></span></a>
+          <a class="btn btn-line" href="/">Back to home</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bk-sec">
+    <span class="eyebrow"><i class="dot"></i>What happens next</span>
+    <h2 class="bk-h2">From message to plan in three steps.</h2>
+    <ol class="bk-steps">
+      <li><h3>I read your brief</h3><p>I go through your message and your site or design. You get a personal reply, not an auto-reply.</p></li>
+      <li><h3>We fill the gaps</h3><p>If something is not clear, I ask a few short questions by email, or we talk on a quick call.</p></li>
+      <li><h3>You get a clear plan</h3><p>You get the price, the timeline and exactly what is included, before any work starts.</p></li>
+    </ol>
+    <div class="ct-mini">
+      <div><h3>Rather talk it through?</h3><p>Pick a time for a free {{book_length}} video call.</p></div>
+      <a class="btn btn-dark" href="/book-a-call/">Book a call <span class="arr"><svg><use href="#arrow-ur"/></svg></span></a>
+    </div>
+  </section>
+
+  <section class="bk-quote">
+    <svg class="bk-quote-logo" aria-hidden="true"><use href="#logo"/></svg>
+    <blockquote>“{{review_quote}} <span class="grad-text">{{review_quote_hl}}</span>”</blockquote>
+    <p>{{review_author}} <a href="{{fiverr:url}}" target="_blank" rel="noopener">Read the reviews on Fiverr</a></p>
+  </section>
+
+  <section class="bk-sec">
+    <span class="eyebrow"><i class="dot"></i>Questions</span>
+    <h2 class="bk-h2">Good to know.</h2>
+    <div class="bk-faq">
+      <details><summary>How fast do you reply?<i aria-hidden="true"></i></summary><p>{{contact_reply}} If your message comes in at night my time, you will have an answer the next morning.</p></details>
+      <details><summary>Do you work with clients in other countries?<i aria-hidden="true"></i></summary><p>Yes. Most of my clients are outside Bangladesh, for example in Luxembourg. We work by email, WhatsApp and video calls, so the distance is no problem.</p></details>
+      <details><summary>Can you build from my Figma or XD design?<i aria-hidden="true"></i></summary><p>Yes. Send the design link in the form. I turn it into a fast WordPress site that you can edit yourself.</p></details>
+      <details><summary>What should I write in the message?<i aria-hidden="true"></i></summary><p>The basics are enough: what the site is for, the pages or features you need, your current site if you have one, and a few sites you like.</p></details>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Onup Chandra Roy · WordPress &amp; front-end developer</span>
+    <nav><a href="/">Home</a><a href="/#work">Work</a><a href="/#services">Services</a><a href="/book-a-call/">Book a call</a><a href="{{fiverr:url}}" target="_blank" rel="noopener">Fiverr</a></nav>
+  </footer>
+</main>
+
+<script>
+(() => {
+  /* local time + working hours */
+  const ck = document.getElementById('ctClock');
+  const tz = ck.dataset.tz, from = +ck.dataset.from, to = +ck.dataset.to;
+  const reply = document.getElementById('ctState').textContent;
+  const hh = ck.querySelector('.h'), mm = ck.querySelector('.m');
+  function tick() {
+    let p;
+    try { p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: 'numeric', minute: 'numeric', weekday: 'short', hourCycle: 'h23' }).formatToParts(new Date()).map(x => [x.type, x.value])); } catch (e) { return; }
+    const h = +p.hour, m = +p.minute, wd = p.weekday;
+    const on = !/Sat|Sun/.test(wd) && h >= from && h < to;
+    document.getElementById('ctTime').textContent = new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', minute: '2-digit' }).format(new Date()) + ' in Dhaka';
+    document.getElementById('ctState').textContent = on ? 'Working now. ' + reply : 'Outside work hours. ' + reply;
+    ck.classList.toggle('is-off', !on);
+    hh.style.transform = 'rotate(' + ((h % 12) * 30 + m / 2) + 'deg)';
+    mm.style.transform = 'rotate(' + (m * 6) + 'deg)';
+  }
+  tick(); setInterval(tick, 20000);
+
+  /* copy email */
+  document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+    const v = b.dataset.copy;
+    let ok = false;
+    try { await navigator.clipboard.writeText(v); ok = true; } catch (e) {
+      const t = document.createElement('textarea'); t.value = v; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select();
+      try { ok = document.execCommand('copy'); } catch (e2) {} t.remove();
+    }
+    if (!ok) { location.href = 'mailto:' + v; return; }
+    b.textContent = 'Copied'; b.classList.add('is-done');
+    clearTimeout(b._t); b._t = setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('is-done'); }, 1800);
+  }));
+
+  /* form */
+  const f = document.getElementById('ctForm'), card = document.getElementById('sent');
+  const fileIn = document.getElementById('ctFile'), drop = document.getElementById('ctDrop'), row = document.getElementById('ctFileRow');
+  const fileErr = document.getElementById('ctFileErr'), alertBox = document.getElementById('ctAlert');
+  const btn = document.getElementById('ctBtn'), btnTxt = document.getElementById('ctBtnTxt');
+  const msg = document.getElementById('ctMsg');
+  const MAX = 10 * 1024 * 1024, OK = /\.(pdf|png|jpe?g|webp|gif|docx?|txt|zip)$/i;
+  const t0 = Date.now();
+  let file = null;
+
+  const fmt = n => n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
+  function setFile(fl) {
+    fileErr.parentElement.classList.remove('has-err');
+    if (fl && (!OK.test(fl.name) || fl.size > MAX)) {
+      fileErr.textContent = fl.size > MAX ? 'This file is larger than 10 MB. Please add a link to it instead.' : 'This file type is not allowed. Use PDF, an image, DOC, TXT or ZIP.';
+      fileErr.parentElement.classList.add('has-err'); fl = null;
+    }
+    file = fl || null; fileIn.value = '';
+    row.classList.toggle('is-on', !!file); drop.style.display = file ? 'none' : '';
+    if (file) { document.getElementById('ctFileName').textContent = file.name; document.getElementById('ctFileSize').textContent = fmt(file.size); }
+  }
+  fileIn.addEventListener('change', () => setFile(fileIn.files[0]));
+  document.getElementById('ctFileDel').addEventListener('click', () => { setFile(null); fileIn.focus(); });
+  ['dragenter', 'dragover'].forEach(e => drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.add('is-over'); }));
+  ['dragleave', 'drop'].forEach(e => drop.addEventListener(e, () => drop.classList.remove('is-over')));
+  drop.addEventListener('drop', ev => { ev.preventDefault(); if (ev.dataTransfer.files[0]) setFile(ev.dataTransfer.files[0]); });
+
+  function mark(el, bad) {
+    const box = el.closest('.ct-f, .ct-q');
+    box.classList.toggle('has-err', bad);
+    if (el.matches('input, textarea')) el.setAttribute('aria-invalid', bad ? 'true' : 'false');
+  }
+  const checks = {
+    ctName: el => el.value.trim().length >= 2,
+    ctEmail: el => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value.trim()),
+    ctMsg: el => el.value.trim().length >= 20
+  };
+  Object.keys(checks).forEach(id => {
+    const el = document.getElementById(id);
+    el.addEventListener('blur', () => { if (el.value.trim()) mark(el, !checks[id](el)); });
+    el.addEventListener('input', () => { if (el.closest('.has-err')) mark(el, !checks[id](el)); });
+  });
+  document.getElementById('qType').addEventListener('change', e => mark(e.target, !f.querySelector('[name="type[]"]:checked')));
+
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    alertBox.classList.remove('is-on');
+    let first = null;
+    const typeOk = !!f.querySelector('[name="type[]"]:checked');
+    mark(document.getElementById('qType'), !typeOk);
+    if (!typeOk) first = f.querySelector('[name="type[]"]');
+    Object.keys(checks).forEach(id => { const el = document.getElementById(id), bad = !checks[id](el); mark(el, bad); if (bad && !first) first = el; });
+    if (first) { first.focus({ preventScroll: true }); first.closest('.ct-f, .ct-q').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+
+    const data = new FormData(f);
+    data.delete('file'); if (file) data.append('file', file, file.name);
+    data.append('t', String(Date.now() - t0));
+    btn.disabled = true; btn.classList.add('is-busy'); btnTxt.textContent = 'Sending...';
+    btn.querySelector('.arr use').setAttribute('href', '#so-spin');
+    try {
+      const r = await fetch(f.action, { method: 'POST', body: data, headers: { 'X-Onup-Ajax': '1', 'Accept': 'application/json' } });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.ok) throw new Error(j.message || 'Something went wrong.');
+      const name = (data.get('name') || '').toString().trim().split(/\s+/)[0];
+      document.getElementById('ctDoneTitle').textContent = 'Thanks' + (name ? ', ' + name : '') + '. Message received.';
+      card.classList.add('is-sent');
+      card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.getElementById('ctDoneTitle').focus({ preventScroll: true });
+    } catch (err) {
+      const body = encodeURIComponent('Name: ' + data.get('name') + '\nNeed: ' + data.getAll('type[]').join(', ') + '\n\n' + data.get('message'));
+      alertBox.innerHTML = '';
+      alertBox.append(document.createTextNode(err.message + ' Your text is still here. Try again, or '));
+      const a = document.createElement('a'); a.href = 'mailto:' + document.querySelector('[data-copy]').dataset.copy + '?subject=' + encodeURIComponent('Project brief') + '&body=' + body; a.textContent = 'send it by email';
+      alertBox.append(a, document.createTextNode('.'));
+      alertBox.classList.add('is-on');
+    } finally {
+      btn.disabled = false; btn.classList.remove('is-busy'); btnTxt.textContent = 'Send message';
+      btn.querySelector('.arr use').setAttribute('href', '#arrow-ur');
+    }
+  });
+})();
+</script>
+<!--/email_off-->
+</body>
+</html>

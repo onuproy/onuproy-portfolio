@@ -430,5 +430,77 @@
   "label": "Email subject",
   "type": "text",
   "default": "Free call about my website"
+ },
+ "contact_seo_title": {
+  "tab": "Contact page",
+  "label": "SEO title",
+  "type": "text",
+  "default": "Contact Onup Roy | WordPress Developer for Hire"
+ },
+ "contact_seo_desc": {
+  "tab": "Contact page",
+  "label": "SEO description",
+  "type": "textarea",
+  "default": "Send Onup Roy a short project brief for a WordPress site, WooCommerce shop, Elementor build or speed fix. You get a personal reply with a clear plan and price."
+ },
+ "contact_eyebrow": {
+  "tab": "Contact page",
+  "label": "Small line above the title",
+  "type": "text",
+  "default": "Open for new projects"
+ },
+ "contact_title": {
+  "tab": "Contact page",
+  "label": "Title",
+  "type": "text",
+  "default": "Tell me about your project."
+ },
+ "contact_lede": {
+  "tab": "Contact page",
+  "label": "Intro text",
+  "type": "textarea",
+  "default": "A new website, a WooCommerce shop or a fix for a slow site. Fill in the short brief and I will reply with questions, a plan and a price."
+ },
+ "contact_reply": {
+  "tab": "Contact page",
+  "label": "Reply time (shown next to the clock and in the FAQ)",
+  "type": "text",
+  "default": "I reply within 24 hours on working days."
+ },
+ "contact_types": {
+  "tab": "Contact page",
+  "label": "\"What do you need?\" options (one per line)",
+  "type": "textarea",
+  "default": "New WordPress website\nWooCommerce shop\nDesign to WordPress\nElementor build\nSpeed optimization\nFix or update my site\nSomething else"
+ },
+ "contact_budgets": {
+  "tab": "Contact page",
+  "label": "Budget options (one per line)",
+  "type": "textarea",
+  "default": "Under $500\n$500 to $1,500\n$1,500 to $3,000\n$3,000+\nNot sure yet"
+ },
+ "contact_timelines": {
+  "tab": "Contact page",
+  "label": "Timeline options (one per line)",
+  "type": "textarea",
+  "default": "As soon as possible\nWithin a month\n1 to 3 months\nNo fixed date"
+ },
+ "contact_success": {
+  "tab": "Contact page",
+  "label": "Text after a message is sent",
+  "type": "textarea",
+  "default": "I will read your brief and reply by email within 24 hours on working days. Want to talk sooner? Book a free call."
+ },
+ "contact_wa_text": {
+  "tab": "Contact page",
+  "label": "WhatsApp first message",
+  "type": "text",
+  "default": "Hi Onup, I have a project I would like to talk about."
+ },
+ "contact_to": {
+  "tab": "Contact page",
+  "label": "Send form messages to (empty = Contact email)",
+  "type": "email",
+  "default": ""
  }
 }
