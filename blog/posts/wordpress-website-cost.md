@@ -42,7 +42,7 @@ If your text and photos are ready, the project moves faster and costs less. If t
 WordPress itself is free. You pay for hosting, a domain and the work to build the site. Plan for these running costs too:
 
 - **Domain name:** usually $10 to $20 a year.
-- **Hosting:** roughly $3 to $30 a month for most business sites. Very cheap hosting is often the reason a well-built site feels slow. Check the renewal price too: many hosts charge two to three times more after the first term.
+- **Hosting:** roughly $3 to $30 a month for most business sites. Very cheap hosting is often the reason [a well-built site feels slow](/blog/why-is-my-wordpress-site-slow/). Check the renewal price too: many hosts charge two to three times more after the first term.
 - **SSL certificate:** free with most hosts today.
 - **Premium plugins or theme licences:** from $0 to a few hundred dollars a year, depending on what the site needs.
 - **Maintenance:** updates, backups and small fixes. You can do this yourself, or pay a developer roughly $25 to $200 a month.

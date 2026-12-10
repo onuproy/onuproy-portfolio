@@ -1,0 +1,179 @@
+<!-- wp:paragraph -->
+<p>Why is my WordPress site slow? Almost never because of WordPress itself. It is what was added on top of it: a heavy theme, too many plugins, oversized images and cheap hosting. Most slow sites can be fixed without a rebuild.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Below are the 12 causes I check on every speed job, grouped by where they live and listed in the order I check them. Start at the top, because the first few fixes usually give the biggest gains.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">First, measure your site</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Open <a href="https://pagespeed.web.dev/">PageSpeed Insights</a> and test your home page and one inner page on <strong>mobile</strong>. Write down these numbers:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Performance score:</strong> the overall grade out of 100.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>LCP (Largest Contentful Paint):</strong> how long the main content takes to appear. 2.5 seconds or less is good.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>CLS (Cumulative Layout Shift):</strong> how much the page jumps while it loads. Under 0.1 is good.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>INP (Interaction to Next Paint):</strong> how quickly the page reacts when someone taps or clicks. Under 200 milliseconds is good. You will see it in the "Discover what your real users are experiencing" section if your site has enough visitors.</li>
+<!-- /wp:list-item -->
+</ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Test again after each fix. That way you know what actually helped, and you can undo anything that did not.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Server and caching</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">1. Slow hosting</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>If your server takes more than about 0.6 seconds to answer (PageSpeed Insights flags this under "Document request latency"; you may also see it called TTFB), no plugin will save you. A $2-a-month shared plan is often the cause. Moving to a better plan or a better host is usually the single biggest win, and it helps every page at once. If your visitors are spread across countries, a CDN (many hosts include one) also serves files from a server close to each visitor.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">2. No page caching</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Without caching, WordPress builds every page from scratch for every visitor. A cache plugin, such as LiteSpeed Cache, WP Rocket or the one your host recommends, serves a ready-made copy instead. Use one cache plugin only. Two cache plugins fight each other and often make things worse.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">3. Old PHP and an outdated WordPress</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Newer PHP versions run WordPress noticeably faster than old ones. Ask your host to switch to the newest PHP version your plugins support, and keep WordPress, your theme and your plugins up to date.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Images and media</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">4. Oversized images</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A 4 MB photo from a phone, shown at 600 pixels wide, is the most common problem I find. Resize images before you upload them, save them as WebP, and make sure your theme serves smaller versions to phones. One page full of large photos can weigh more than the rest of the site together.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">5. Videos and sliders at the top of the page</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A hero slider or an autoplay video is often the heaviest thing on the page and the slowest to appear. A single strong image with a clear headline loads faster and, in my experience, usually converts better too.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Themes, plugins and scripts</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">6. Too many plugins, or the wrong ones</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The number of plugins matters less than what each one loads. One slider plugin can add more weight than ten small ones. Deactivate plugins one at a time on a staging copy and test again. Remove what you no longer use.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">7. A heavy theme or page builder</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Multi-purpose themes load code for features you never use, and page builders add extra HTML, CSS and JavaScript. You can make them faster, but a lighter setup starts faster. If you use Elementor, its own performance settings are the first place to look.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">8. Render-blocking CSS and JavaScript</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The browser has to download some files before it can show anything at all. Defer scripts that are not needed right away (heavy scripts also hurt INP, because they make the page slow to respond to taps), and load only the CSS each page actually uses. Most good cache plugins have settings for both. Test menus and forms after changing them.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">9. Google Fonts and icon fonts</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Every font family and weight is another download, often from another server. Host your fonts on your own site, use two weights or fewer, and swap icon fonts for small SVG icons.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">10. Third-party scripts</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Chat widgets, heatmaps, pop-ups, extra tracking pixels and embedded social feeds each load code from someone else's server. Keep the ones that bring in money, delay the rest until the visitor scrolls or taps, and remove anything nobody looks at.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Layout and database</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">11. Layout shift</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>If text jumps while the page loads, you have a CLS problem. Give every image and embed a width and height, reserve space for banners and ads, and make sure your web font does not change the size of your text when it loads.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">12. A bloated database</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Years of post revisions, spam comments, expired temporary data and tables left behind by old plugins slow down your admin and some pages. Clean them up with a trusted plugin, but only after a full backup.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What a fast WordPress site looks like</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>This site, onuproy.dev, runs on WordPress. It has a large photo at the top, scroll animations, a booking calendar and a contact form, and it scores 100 for Performance on both mobile and desktop in PageSpeed Insights. Most of the steps above are why: good caching, right-sized WebP images, a self-hosted font, no heavy page builder, and the booking calendar loading only after the visitor interacts.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>You do not need a perfect 100 to win more visitors. Moving a mobile score from the 30s into the 80s or 90s is already a big change for your visitors and for Google.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Is WordPress itself slow?</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>No. A clean WordPress install on decent hosting loads quickly. Sites get slow because of what is added on top: the theme, plugins, images and third-party scripts.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Fix it yourself or get help?</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Fixes 1 to 4 are the safest place to start, though you should check your forms and key pages after switching PHP versions. Fixes 5 to 12 can break a layout, a menu or a form if they are done wrong, so always work on a staging copy with a fresh backup.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>If you want a second pair of eyes, <a href="/book-a-call/">book a free call</a>. We will go through your PageSpeed report together, and I will tell you which three fixes will help your site the most. If you are also planning a new site, my guide to <a href="/blog/wordpress-website-cost/">WordPress website cost</a> explains what to budget.</p>
+<!-- /wp:paragraph -->
