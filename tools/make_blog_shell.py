@@ -35,6 +35,7 @@ out = f'''<!doctype html>
 </style>
 </head>
 <body>
+<!--email_off-->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   {icons}{grad}
 </svg>

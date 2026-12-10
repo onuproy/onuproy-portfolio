@@ -164,6 +164,7 @@ add_action( 'parse_request', function () {
 
 function onup_blog_404() {
 	global $wp_query;
+	add_filter( 'do_redirect_guess_404_permalink', '__return_false' );
 	if ( $wp_query ) { $wp_query->set_404(); }
 	status_header( 404 );
 	nocache_headers();
@@ -483,10 +484,10 @@ function onup_blog_feed() {
 	echo '<title>Onup Roy blog</title><link>' . esc_url( onup_blog_url() ) . '</link>';
 	echo '<atom:link href="' . esc_url( onup_blog_url( 'feed' ) ) . '" rel="self" type="application/rss+xml"/>';
 	echo '<description>' . esc_html( onup_portfolio_vals()['blog_seo_desc'] ) . '</description><language>en</language>';
-	if ( $posts ) { echo '<lastBuildDate>' . esc_html( mysql2date( 'r', $posts[0]->post_modified_gmt, false ) ) . '</lastBuildDate>'; }
+	if ( $posts ) { echo '<lastBuildDate>' . esc_html( gmdate( 'D, d M Y H:i:s', strtotime( $posts[0]->post_modified_gmt . ' UTC' ) ) ) . ' +0000</lastBuildDate>'; }
 	foreach ( $posts as $p ) {
 		echo '<item><title>' . esc_html( get_the_title( $p ) ) . '</title><link>' . esc_url( get_permalink( $p ) ) . '</link>';
-		echo '<guid isPermaLink="true">' . esc_url( get_permalink( $p ) ) . '</guid><pubDate>' . esc_html( mysql2date( 'r', $p->post_date_gmt, false ) ) . '</pubDate>';
+		echo '<guid isPermaLink="true">' . esc_url( get_permalink( $p ) ) . '</guid><pubDate>' . esc_html( gmdate( 'D, d M Y H:i:s', strtotime( $p->post_date_gmt . ' UTC' ) ) ) . ' +0000</pubDate>';
 		echo '<description>' . esc_html( onup_blog_desc( $p ) ) . '</description></item>';
 	}
 	echo '</channel></rss>';
