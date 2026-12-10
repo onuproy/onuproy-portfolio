@@ -249,8 +249,13 @@ footer a:hover{color:var(--ink)}
 @media (max-width:900px){
   .links{display:none}
   .nav{grid-template-columns:1fr auto}
-  .ct-side{display:block}
-  .ct-clock{margin-top:30px}
+  /* phones and small tablets: intro, then the form, then the other ways to reach me */
+  .ct-hero{display:flex;flex-direction:column;align-items:stretch;gap:0}
+  .ct-social{align-self:flex-start}
+  .ct-side{display:contents}
+  .ct-card{order:1;margin-top:34px;width:auto}
+  .ct-clock,.ct-ways,.ct-social{order:2}
+  .ct-clock{margin-top:40px}
   .ct-ways{margin-top:14px}
   .ct-social{margin-top:22px}
   .ct-clock,.ct-ways{max-width:none}
