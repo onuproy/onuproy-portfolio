@@ -74,7 +74,7 @@ footer a:hover{color:var(--ink)}
 .bl-cats a:hover{border-color:rgba(0,0,0,.25);color:var(--ink)}
 .bl-cats a[aria-current]{background:var(--ink);border-color:var(--ink);color:#fff}
 
-.bl-grid{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 22px;margin-top:56px}
+.bl-grid{scroll-margin-top:96px;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 22px;margin-top:56px}
 .bl-card{position:relative;display:flex;flex-direction:column}
 .bl-card .bl-img{display:block;aspect-ratio:1200/630;border-radius:20px;overflow:hidden;background:var(--soft);border:1px solid var(--line)}
 .bl-card img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
@@ -170,7 +170,7 @@ footer a:hover{color:var(--ink)}
 
 .ps-cta{margin:72px auto 0;max-width:1040px;border-radius:32px;background:#0b0b0c;color:#fff;padding:clamp(36px,5vw,72px);position:relative;overflow:hidden}
 .ps-cta svg.ps-cta-logo{position:absolute;right:-60px;bottom:-60px;width:280px;height:280px;fill:url(#gradLogo);opacity:.18}
-.ps-cta h2{position:relative;font-size:clamp(28px,3.4vw,48px);letter-spacing:-.035em;line-height:1.06;font-weight:600;max-width:720px}
+.ps-cta .ps-cta-h{position:relative;margin-top:0;color:#fff;font-size:clamp(28px,3.4vw,48px);letter-spacing:-.035em;line-height:1.06;font-weight:600;max-width:720px}
 .ps-cta p{position:relative;margin-top:18px;color:#c4c4cc;font-size:17px;line-height:1.5;max-width:560px}
 .ps-cta .btn{position:relative;margin-top:30px}
 .ps-cta .btn-dark{background:#fff;color:var(--ink)}
@@ -202,6 +202,19 @@ footer a:hover{color:var(--ink)}
   .ps-cta{border-radius:24px}
   .ps-cta .btn{width:100%;justify-content:space-between}
 }
+
+/* no-reload pages: skeleton cards while the next list loads */
+.bl-skel .bl-img,.bl-skel .sk{background:linear-gradient(90deg,#f0f0f2 0%,#f7f7f9 40%,#f0f0f2 80%) 0 0/300% 100%;animation:bl-shine 1.3s linear infinite}
+.bl-skel .bl-img{border-color:transparent}
+.bl-skel .sk{display:block;height:14px;border-radius:7px;margin-top:16px}
+.bl-skel .sk-s{width:40%;margin-top:20px}
+.bl-skel .sk-l{height:22px;width:92%}
+.bl-skel .sk-m{width:75%}
+.bl-skel:first-child:not(:only-child){grid-column:auto}
+@keyframes bl-shine{from{background-position:100% 0}to{background-position:-200% 0}}
+.bl-in>li{animation:bl-up .5s var(--ease) both}
+.bl-in>li:nth-child(2){animation-delay:.04s}.bl-in>li:nth-child(3){animation-delay:.08s}.bl-in>li:nth-child(4){animation-delay:.12s}.bl-in>li:nth-child(5){animation-delay:.16s}.bl-in>li:nth-child(n+6){animation-delay:.2s}
+@keyframes bl-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -214,22 +227,24 @@ footer a:hover{color:var(--ink)}
   <linearGradient id="gradLogo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00c2ff"/><stop offset=".45" stop-color="#2d9bff"/><stop offset="1" stop-color="#7b4dff"/></linearGradient>
 </svg>
 
-<div class="navwrap">
+<header class="navwrap">
   <div class="nav">
     <a class="brand" href="/" aria-label="Onup Roy, home"><svg><use href="#logo"/></svg></a>
     <nav class="links" aria-label="Main">
-      <a href="/#work">Work</a><a href="/#services">Services</a><a href="/blog/" aria-current="page">Blog</a><a href="/contact/">Contact</a>
+      <a href="/#work">Work</a><a href="/#services">Services</a><a href="/blog/" aria-current="true">Blog</a><a href="/contact/">Contact</a>
     </nav>
     <a class="bk-home" href="/book-a-call/">BOOK A CALL<svg><use href="#arrow"/></svg></a>
   </div>
-</div>
+</header>
 
 <main class="wrap">
 %%MAIN%%
+</main>
+<div class="wrap">
   <footer class="bl-foot">
     <span>© 2026 Onup Chandra Roy · WordPress &amp; front-end developer</span>
-    <nav><a href="/">Home</a><a href="/#work">Work</a><a href="/blog/">Blog</a><a href="/book-a-call/">Book a call</a><a href="/contact/">Contact</a><a href="{{fiverr:url}}" target="_blank" rel="noopener">Fiverr</a></nav>
+    <nav aria-label="Footer"><a href="/">Home</a><a href="/#work">Work</a><a href="/blog/">Blog</a><a href="/book-a-call/">Book a call</a><a href="/contact/">Contact</a><a href="{{fiverr:url}}" target="_blank" rel="noopener">Fiverr</a></nav>
   </footer>
-</main>
+</div>
 </body>
 </html>

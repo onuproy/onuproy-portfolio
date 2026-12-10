@@ -94,7 +94,11 @@ function onup_blog_head( $a ) {
 
 function onup_blog_ld_site() {
 	return array(
-		array( '@type' => 'Person', '@id' => home_url( '/#person' ), 'name' => 'Onup Chandra Roy', 'url' => home_url( '/' ) ),
+		array(
+			'@type' => 'Person', '@id' => home_url( '/#person' ), 'name' => 'Onup Chandra Roy', 'alternateName' => 'Onup Roy',
+			'jobTitle' => 'WordPress Developer', 'url' => home_url( '/' ), 'image' => plugins_url( 'assets/me-800.webp', __FILE__ ),
+			'sameAs' => array_values( array_filter( array_map( function ( $k ) { return onup_portfolio_vals()[ $k ] ?? ''; }, array( 'linkedin', 'github', 'fiverr', 'facebook', 'x' ) ) ) ),
+		),
 		array( '@type' => 'WebSite', '@id' => home_url( '/#website' ), 'url' => home_url( '/' ), 'name' => 'Onup Roy' ),
 	);
 }
@@ -225,13 +229,71 @@ function onup_blog_index( $slug, $page ) {
 	), onup_blog_ld_site() );
 
 	$head = onup_blog_head( array( 'title' => $title, 'desc' => $desc, 'url' => $url, 'ld' => $ld, 'extra' => $links ) );
-	$main = '<section class="bl-hero"><span class="eyebrow"><i class="dot"></i>' . ( $topic ? '<a href="' . esc_url( onup_blog_url() ) . '">Blog</a>' : 'Blog' ) . '</span>'
+	$main = '<div id="blView"><section class="bl-hero"><span class="eyebrow"><i class="dot"></i>' . ( $topic ? '<a href="' . esc_url( onup_blog_url() ) . '">Blog</a>' : 'Blog' ) . '</span>'
 		. '<h1 class="bl-title">' . esc_html( $name ) . ( $page > 1 ? ' <span class="sr-only">page ' . $page . '</span>' : '' ) . '</h1>'
 		. '<p class="bl-lede">' . esc_html( $intro ) . '</p>'
 		. '<nav class="bl-cats" aria-label="Topics">' . $chips . '</nav></section>'
-		. '<ul class="bl-grid">' . $cards . '</ul>' . $nav
-		. onup_blog_cta( 'book', false );
+		. '<ul class="bl-grid" id="blGrid">' . $cards . '</ul>' . $nav . '</div>'
+		. onup_blog_cta( 'book', false ) . onup_blog_list_js();
 	onup_blog_page( $head, $main );
+}
+
+// Pages and topics open without a page reload: skeleton cards show while the next list loads.
+// Links stay normal links, so Google and visitors without JavaScript still get real pages.
+function onup_blog_list_js() {
+	return <<<'JS'
+<script>
+(() => {
+  const view = document.getElementById('blView');
+  if (!view || !window.fetch || !window.DOMParser || !history.pushState) return;
+  const isList = u => u.origin === location.origin && /^\/blog\/(topic\/[a-z0-9-]+\/)?(page\/\d+\/)?$/.test(u.pathname);
+  let busy = null;
+  function skeleton(n) {
+    const g = document.getElementById('blGrid');
+    if (!g) return;
+    g.setAttribute('aria-busy', 'true');
+    g.innerHTML = Array.from({ length: n }, () => '<li class="bl-card bl-skel" aria-hidden="true"><span class="bl-img"></span><span class="sk sk-s"></span><span class="sk sk-l"></span><span class="sk sk-m"></span></li>').join('');
+  }
+  async function go(url, push, toGrid) {
+    if (busy) busy.abort();
+    busy = new AbortController();
+    const n = Math.max(3, Math.min(9, document.querySelectorAll('#blGrid > li').length || 6));
+    skeleton(n);
+    if (toGrid) document.getElementById('blGrid').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    try {
+      const r = await fetch(url, { signal: busy.signal, headers: { 'X-Requested-With': 'onup-blog' } });
+      if (!r.ok) throw 0;
+      const doc = new DOMParser().parseFromString(await r.text(), 'text/html');
+      const next = doc.getElementById('blView');
+      if (!next) throw 0;
+      view.replaceChildren(...next.childNodes);
+      document.title = doc.title;
+      ['link[rel=canonical]', 'meta[name=description]', 'meta[property="og:url"]', 'meta[property="og:title"]'].forEach(sel => {
+        const a = document.head.querySelector(sel), b = doc.head.querySelector(sel);
+        if (a && b) a.replaceWith(b.cloneNode(true));
+      });
+      if (push) history.pushState({ blog: 1 }, '', url);
+      const g = document.getElementById('blGrid');
+      if (g) { g.classList.add('bl-in'); const f = g.querySelector('a[href]:not([tabindex])'); if (f && toGrid) f.focus({ preventScroll: true }); }
+    } catch (e) {
+      if (e && e.name === 'AbortError') return;
+      location.href = url;
+    }
+  }
+  document.addEventListener('click', e => {
+    const a = e.target.closest('#blView .bl-pages a, #blView .bl-cats a');
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const u = new URL(a.href, location.href);
+    if (!isList(u)) return;
+    e.preventDefault();
+    if (u.href === location.href) return;
+    go(u.href, true, !!a.closest('.bl-pages'));
+  });
+  history.replaceState({ blog: 1 }, '');
+  addEventListener('popstate', e => { if (e.state && e.state.blog) go(location.href, false, false); });
+})();
+</script>
+JS;
 }
 
 // End-of-page call to action. $kind: book (free call) or quote (contact form).
@@ -242,9 +304,9 @@ function onup_blog_cta( $kind, $in_post = true ) {
 	$p = $q ? $v['blog_quote_text'] : $v['blog_cta_text'];
 	$b = $q ? $v['blog_quote_btn'] : $v['blog_cta_btn'];
 	$u = $q ? home_url( '/contact/' ) : home_url( '/book-a-call/' );
-	return '<section class="ps-cta"' . ( $in_post ? '' : ' style="margin-top:96px"' ) . '><svg class="ps-cta-logo" viewBox="0 0 1132 1132" aria-hidden="true"><use href="#logo"/></svg>'
-		. '<h2>' . esc_html( $t ) . '</h2><p>' . esc_html( $p ) . '</p>'
-		. '<a class="btn btn-dark" href="' . esc_url( $u ) . '">' . esc_html( $b ) . ' <span class="arr"><svg><use href="#arrow"/></svg></span></a></section>';
+	return '<aside class="ps-cta"' . ( $in_post ? '' : ' style="margin-top:96px"' ) . '><svg class="ps-cta-logo" viewBox="0 0 1132 1132" aria-hidden="true"><use href="#logo"/></svg>'
+		. '<p class="ps-cta-h">' . esc_html( $t ) . '</p><p>' . esc_html( $p ) . '</p>'
+		. '<a class="btn btn-dark" href="' . esc_url( $u ) . '">' . esc_html( $b ) . ' <span class="arr"><svg><use href="#arrow"/></svg></span></a></aside>';
 }
 
 /* ───────── single post ───────── */
@@ -376,7 +438,7 @@ function onup_blog_post( $post ) {
 			'articleSection' => $topic ? $topic->name : null,
 			'keywords' => onup_blog_meta( $post->ID, 'focus_kw' ) ?: null,
 			'author' => array( '@id' => home_url( '/#person' ) ), 'publisher' => array( '@id' => home_url( '/#person' ) ),
-			'isPartOf' => array( '@id' => onup_blog_url() . '#webpage' ),
+			'isPartOf' => array( '@type' => 'Blog', '@id' => onup_blog_url() . '#webpage', 'url' => onup_blog_url(), 'name' => onup_portfolio_vals()['blog_title'], 'isPartOf' => array( '@id' => home_url( '/#website' ) ) ),
 		),
 		onup_blog_crumbs_ld( $crumbs ),
 	), onup_blog_ld_site() );
@@ -391,19 +453,19 @@ function onup_blog_post( $post ) {
 	) );
 
 	$lede = trim( $post->post_excerpt );
-	$main = '<article class="ps">'
+	$main = '<article><header class="ps">'
 		. '<nav class="ps-crumbs" aria-label="Breadcrumb"><a href="' . esc_url( onup_blog_url() ) . '">Blog</a>' . ( $topic ? '<span aria-hidden="true">/</span><a href="' . esc_url( get_category_link( $topic ) ) . '">' . esc_html( $topic->name ) . '</a>' : '' ) . '</nav>'
 		. '<h1 class="ps-title">' . esc_html( get_the_title( $post ) ) . '</h1>'
 		. ( '' !== $lede ? '<p class="ps-lede">' . esc_html( $lede ) . '</p>' : '' )
-		. $meta . '</article>'
+		. $meta . '</header>'
 		. $cover
 		. '<div class="ps-body">' . $toc_html . '<div class="prose">' . $body . '</div>'
-		. '<div class="ps-author"><img src="%%ASSETS%%me-128.webp" width="64" height="64" loading="lazy" decoding="async" alt="Onup Roy"><div><b>Onup Roy</b><p>' . esc_html( $v['blog_author_bio'] ) . '</p></div></div>'
+		. '<div class="ps-author"><img src="%%ASSETS%%me-128.webp" width="64" height="64" loading="lazy" decoding="async" alt=""><div><b>Onup Roy</b><p>' . esc_html( $v['blog_author_bio'] ) . '</p></div></div>'
 		. '<p class="ps-share"><span>Share:</span>'
 		. '<a href="https://www.linkedin.com/sharing/share-offsite/?url=' . $share . '" target="_blank" rel="noopener">LinkedIn</a>'
 		. '<a href="https://x.com/intent/post?url=' . $share . '&amp;text=' . $st . '" target="_blank" rel="noopener">X</a>'
 		. '<a href="https://www.facebook.com/sharer/sharer.php?u=' . $share . '" target="_blank" rel="noopener">Facebook</a>'
-		. '<a href="mailto:?subject=' . $st . '&amp;body=' . $share . '">Email</a></p></div>'
+		. '<a href="mailto:?subject=' . $st . '&amp;body=' . $share . '">Email</a></p></div></article>'
 		. onup_blog_cta( $cta ) . $rel_html;
 	if ( $yt ) {
 		$main .= '<script>document.addEventListener("click",function(e){var b=e.target.closest(".yt");if(!b)return;var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+b.dataset.yt+"?autoplay=1";f.allow="autoplay; encrypted-media; picture-in-picture";f.allowFullscreen=true;f.title="Video";f.style.cssText="width:100%;aspect-ratio:16/9;height:auto";b.replaceWith(f)});</script>';
@@ -512,6 +574,7 @@ add_action( 'acf/include_fields', function () {
 		'key'      => 'group_onup_post_seo',
 		'title'    => 'SEO',
 		'position' => 'normal',
+		'show_in_rest' => 1,
 		'location' => array( array( array( 'param' => 'post_type', 'operator' => '==', 'value' => 'post' ) ) ),
 		'fields'   => array(
 			array( 'key' => 'field_onup_post_focus_kw', 'name' => 'onup_focus_kw', 'label' => 'Focus keyword', 'type' => 'text', 'instructions' => 'The search phrase this post is for, e.g. "wordpress website cost". Used for the checklist on the right.' ),
