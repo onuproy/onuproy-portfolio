@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Onup Portfolio Home
  * Description: Serves the portfolio on the front page of onuproy.dev. Text, projects, numbers and links are editable with ACF on the front page (Pages > Home). Keep active: it also serves the Search Console verification file.
- * Version: 2.5.0
+ * Version: 2.6.0
  * Author: Onup Roy
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
@@ -34,7 +34,23 @@ function onup_portfolio_render() {
 }
 
 add_action( 'template_redirect', function () {
-	if ( is_admin() || ! ( is_front_page() || is_home() ) || is_paged() ) { return; }
+	if ( is_admin() ) { return; }
+	// No blog here: send every RSS feed (old /feed/, /hello-world/feed/ ...) to the home page.
+	if ( is_feed() ) { wp_safe_redirect( home_url( '/' ), 301 ); exit; }
+	if ( ! ( is_front_page() || is_home() ) || is_paged() ) { return; }
+	// We exit before WordPress' own redirect_canonical runs, so do its job for the front page:
+	// www.onuproy.dev/... and /home/ go 301 to https://onuproy.dev/ (query string kept).
+	if ( ! is_preview() && ! is_customize_preview() ) {
+		$home = wp_parse_url( home_url( '/' ) );
+		$host = strtolower( preg_replace( '/:\d+$/', '', (string) ( $_SERVER['HTTP_HOST'] ?? '' ) ) );
+		$uri  = (string) ( $_SERVER['REQUEST_URI'] ?? '/' );
+		$path = (string) wp_parse_url( $uri, PHP_URL_PATH );
+		if ( $host !== strtolower( $home['host'] ) || ( $home['path'] ?? '/' ) !== $path ) {
+			$q = (string) wp_parse_url( $uri, PHP_URL_QUERY );
+			wp_redirect( home_url( '/' ) . ( '' !== $q ? '?' . $q : '' ), 301 );
+			exit;
+		}
+	}
 	status_header( 200 );
 	header( 'Content-Type: text/html; charset=utf-8' );
 	echo onup_portfolio_render(); // phpcs:ignore -- template escapes every value above.
