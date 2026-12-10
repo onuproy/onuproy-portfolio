@@ -14,3 +14,6 @@ Scripts used to generate the page: `build.py` (from the template), then `fix_seo
 
 ## WordPress (onuproy.dev)
 `wp-plugin/onup-portfolio-home.zip` is a small plugin that shows this page on the WordPress front page (URLs set to onuproy.dev). Since 2.0 the text, projects, numbers and links are ACF fields on the front page (Pages > Home in WP Admin). An empty field shows the current content. Keep the plugin active: it also serves the Search Console verification file. `wp-plugin/src/` is the plugin code without images; `tools/acfify.py` turns index.html into the plugin template and fields.json.
+
+### Book-a-call page (plugin 2.7.0)
+`https://onuproy.dev/book-a-call/` is served by the same plugin from `wp-plugin/src/book.html` (no WP page needed). Its text and the Cal.com link (`https://cal.com/onuproy/30min`) are in the "Book a call" ACF tab on Pages > Home. The Cal.com calendar loads after the first scroll, tap or key press (or after 5 seconds) to keep PageSpeed high. With an empty or broken link the page shows WhatsApp and email buttons instead.

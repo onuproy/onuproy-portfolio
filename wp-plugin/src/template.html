@@ -571,6 +571,13 @@ footer a:hover{color:var(--ink)}
 .navwrap.stuck .nav{height:64px}
 .navwrap.stuck .pill-glass{background:rgba(0,0,0,.05)}
 .hero-ui{padding-top:84px}
+/* book-a-call links (plugin 2.7.0) */
+.nav-book{background:var(--ink)!important;color:#fff;border-color:var(--ink)!important;font-weight:600;transition:transform .4s var(--ease),box-shadow .4s}
+.nav-book:hover{box-shadow:0 10px 24px -10px rgba(0,0,0,.6)}
+.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.cta-btns .cta-mail{padding:0 26px}
+@media (max-width:400px){.nav-book{padding:0 12px;font-size:12.5px}.nav-right{gap:6px}}
+@media (max-width:1600px){.navwrap .pill-glass.time{display:none}}
 </style>
 </head>
 <body>
@@ -585,6 +592,7 @@ footer a:hover{color:var(--ink)}
   <symbol id="fl-my" viewBox="0 0 30 30"><rect width="30" height="30" fill="#fff"/><path d="M0 2h30M0 6.3h30M0 10.6h30M0 14.9h30M0 19.2h30M0 23.5h30M0 27.8h30" stroke="#cc0001" stroke-width="2.15"/><rect width="16" height="16" fill="#010066"/><circle cx="7" cy="8" r="4.6" fill="#fc0"/><circle cx="8.4" cy="8" r="3.8" fill="#010066"/></symbol>
   <symbol id="so-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
   <symbol id="so-fiverr" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="currentColor" opacity=".18"/><text x="12" y="16.6" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="12.5" fill="currentColor">fi</text></symbol>
+  <symbol id="so-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/></g></symbol>
   <symbol id="so-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></g></symbol>
   <symbol id="so-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
   <symbol id="arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -607,6 +615,7 @@ footer a:hover{color:var(--ink)}
         <a href="#work">Work</a><a href="#prologue">About</a><a href="#ch-2018">Story</a><a href="#services">Services</a><a href="#learn">Reviews</a><a href="#contact">Contact</a>
       </nav>
       <div class="nav-right">
+        <a class="pill-glass nav-book" href="/book-a-call/">Book a call</a>
         <div class="pill-glass time"><span class="k">Dhaka</span><b id="clock">9:30pm</b><i class="sep"></i><b id="date">7 December, 2026</b></div>
         <button class="pill-glass menu-btn" id="openMenu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 16 16"><path d="M2 4.5h12M2 8h12M2 11.5h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>MENU</button>
       </div>
@@ -629,7 +638,7 @@ footer a:hover{color:var(--ink)}
       </div>
       <div class="ctas">
         <a class="btn btn-dark" href="#work">See my work <span class="arr"><svg><use href="#arrow"/></svg></span></a>
-        <a class="btn btn-ghost" href="{{fiverr:url}}" target="_blank" rel="noopener">Hire me on Fiverr</a>
+        <a class="btn btn-ghost" href="/book-a-call/">Book a free call</a>
       </div>
     </div>
   </div>
@@ -674,7 +683,7 @@ footer a:hover{color:var(--ink)}
     <button class="pill-glass menu-btn close" id="closeMenu">CLOSE</button>
   </div>
   <nav>
-    <a href="#prologue">About</a><a href="#ch-2018">Story</a><a href="#work">Work</a><a href="#services">Services</a><a href="#learn">Reviews</a><a href="#contact">Contact</a>
+    <a href="#prologue">About</a><a href="#ch-2018">Story</a><a href="#work">Work</a><a href="#services">Services</a><a href="#learn">Reviews</a><a href="#contact">Contact</a><a href="/book-a-call/">Book a call</a>
   </nav>
 </div>
 
@@ -986,6 +995,7 @@ footer a:hover{color:var(--ink)}
         <h2 class="h2">Find me here, or just say hello.</h2>
       </div>
       <div class="social-list">
+        <a class="srow rv" href="/book-a-call/"><i class="sico" aria-hidden="true"><i class="blob"></i><i class="glass"><svg><use href="#so-cal"/></svg></i></i><b>Book a call</b><span>Free 30-minute video call</span><i class="go"><svg><use href="#arrow"/></svg></i></a>
         <a class="srow rv" href="mailto:{{email:attr}}"><i class="sico" aria-hidden="true"><i class="blob"></i><i class="glass"><svg><use href="#so-mail"/></svg></i></i><b>Email</b><span>{{email}}</span><i class="go"><svg><use href="#arrow"/></svg></i></a>
         <a class="srow rv" href="tel:{{phone:attr}}"><i class="sico" aria-hidden="true"><i class="blob"></i><i class="glass"><svg><use href="#so-phone"/></svg></i></i><b>Phone</b><span>{{phone_display}}</span><i class="go"><svg><use href="#arrow"/></svg></i></a>
         <a class="srow rv" href="{{linkedin:url}}" target="_blank" rel="noopener"><i class="sico" aria-hidden="true"><i class="blob"></i><i class="glass"><svg><use href="#so-linkedin"/></svg></i></i><b>LinkedIn</b><span>in/onuproy</span><i class="go"><svg><use href="#arrow"/></svg></i></a>
@@ -999,12 +1009,12 @@ footer a:hover{color:var(--ink)}
     <section class="cta rv">
       <h2>Let’s build something<br><span class="grad-text">fast.</span></h2>
       <p>{{cta_text}}</p>
-      <a class="btn btn-dark" href="mailto:{{email:attr}}">Email me <span class="arr"><svg><use href="#arrow-ur"/></svg></span></a>
+      <div class="cta-btns"><a class="btn btn-dark" href="/book-a-call/">Book a free call <span class="arr"><svg><use href="#arrow-ur"/></svg></span></a><a class="btn btn-line cta-mail" href="mailto:{{email:attr}}">Email me</a></div>
     </section>
 
     <footer>
       <span>© 2026 Onup Chandra Roy · WordPress &amp; front-end developer, Dhaka</span>
-      <nav><a href="#work">Work</a><a href="#ch-2018">Story</a><a href="#services">Services</a><a href="{{fiverr:url}}" target="_blank" rel="noopener">Fiverr</a><a href="#hero">Back to top ↑</a></nav>
+      <nav><a href="#work">Work</a><a href="#ch-2018">Story</a><a href="#services">Services</a><a href="/book-a-call/">Book a call</a><a href="{{fiverr:url}}" target="_blank" rel="noopener">Fiverr</a><a href="#hero">Back to top ↑</a></nav>
     </footer>
   </div>
 </main>

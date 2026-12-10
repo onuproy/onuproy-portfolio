@@ -2,14 +2,14 @@
 /**
  * Plugin Name: Onup Portfolio Home
  * Description: Serves the portfolio on the front page of onuproy.dev. Text, projects, numbers and links are editable with ACF on the front page (Pages > Home). Keep active: it also serves the Search Console verification file.
- * Version: 2.6.0
+ * Version: 2.7.0
  * Author: Onup Roy
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-// Front page: render the portfolio template with ACF values (defaults = current content).
-function onup_portfolio_render() {
-	$tpl    = file_get_contents( __DIR__ . '/template.html' );
+// Render a template (front page or /book-a-call/) with ACF values from the front page (defaults = current content).
+function onup_portfolio_render( $file = 'template.html' ) {
+	$tpl    = file_get_contents( __DIR__ . '/' . $file );
 	$fields = json_decode( file_get_contents( __DIR__ . '/fields.json' ), true );
 	$pid    = (int) get_option( 'page_on_front' );
 	$vals   = array();
@@ -27,6 +27,15 @@ function onup_portfolio_render() {
 			case 'host':     return esc_html( preg_replace( '/^www\./', '', (string) wp_parse_url( $v, PHP_URL_HOST ) ) );
 			case 'json':     return substr( wp_json_encode( $v, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ), 1, -1 );
 			case 'jsonmail': return substr( wp_json_encode( 'mailto:' . $v, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ), 1, -1 );
+			case 'digits':   return preg_replace( '/\D+/', '', $v );
+			case 'urlenc':   return esc_attr( rawurlencode( $v ) );
+			case 'lines':    // One <li> per non-empty line.
+				$out = '';
+				foreach ( preg_split( '/\r\n|\r|\n/', $v ) as $line ) {
+					$line = trim( $line );
+					if ( '' !== $line ) { $out .= '<li>' . esc_html( $line ) . '</li>'; }
+				}
+				return $out;
 			default:         return esc_html( $v );
 		}
 	}, $tpl );
@@ -87,7 +96,26 @@ add_action( 'acf/include_fields', function () {
 	) );
 } );
 
-// Our own one-URL sitemap at /sitemap.xml instead of the WordPress one.
+// Book-a-call page at /book-a-call/ (served by the plugin, no WP page needed; text is in the "Book a call" tab on Pages > Home).
+add_action( 'parse_request', function () {
+	$path = trim( (string) parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
+	if ( 'book-a-call' !== strtolower( $path ) ) { return; }
+	$uri  = (string) ( $_SERVER['REQUEST_URI'] ?? '' );
+	$want = home_url( '/book-a-call/' );
+	$host = strtolower( preg_replace( '/:\d+$/', '', (string) ( $_SERVER['HTTP_HOST'] ?? '' ) ) );
+	// One URL only: https://onuproy.dev/book-a-call/ (adds the slash, drops www, keeps the query string).
+	if ( '/book-a-call/' !== (string) parse_url( $uri, PHP_URL_PATH ) || strtolower( (string) wp_parse_url( $want, PHP_URL_HOST ) ) !== $host ) {
+		$q = (string) parse_url( $uri, PHP_URL_QUERY );
+		wp_redirect( $want . ( '' !== $q ? '?' . $q : '' ), 301 );
+		exit;
+	}
+	status_header( 200 );
+	header( 'Content-Type: text/html; charset=utf-8' );
+	echo onup_portfolio_render( 'book.html' ); // phpcs:ignore -- template escapes every value.
+	exit;
+}, 0 );
+
+// Our own sitemap at /sitemap.xml instead of the WordPress one.
 add_filter( 'wp_sitemaps_enabled', '__return_false' );
 add_action( 'parse_request', function () {
 	$path = trim( (string) parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );

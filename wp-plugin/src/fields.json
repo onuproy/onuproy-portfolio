@@ -364,5 +364,71 @@
   "type": "url",
   "default": "https://x.com/onuproy",
   "tab": "Contact"
+ },
+ "book_link": {
+  "tab": "Book a call",
+  "label": "Booking link (Cal.com or Calendly)",
+  "type": "url",
+  "default": "https://cal.com/onuproy/30min"
+ },
+ "book_seo_title": {
+  "tab": "Book a call",
+  "label": "Page title (SEO)",
+  "type": "text",
+  "default": "Book a Free Call | Onup Roy, WordPress Developer"
+ },
+ "book_seo_desc": {
+  "tab": "Book a call",
+  "label": "Meta description",
+  "type": "textarea",
+  "default": "Book a free 30-minute video call with Onup Roy. Talk about your WordPress, WooCommerce or Elementor project and get honest advice, next steps and a quote."
+ },
+ "book_eyebrow": {
+  "tab": "Book a call",
+  "label": "Small label above the heading",
+  "type": "text",
+  "default": "Free 30-minute call"
+ },
+ "book_title": {
+  "tab": "Book a call",
+  "label": "Heading",
+  "type": "text",
+  "default": "Let’s talk about your website."
+ },
+ "book_lede": {
+  "tab": "Book a call",
+  "label": "Intro text",
+  "type": "textarea",
+  "default": "Book a free video call. Tell me about your project, your goals and your deadline. You get honest advice and a clear next step, with no obligation."
+ },
+ "book_points": {
+  "tab": "Book a call",
+  "label": "What we will cover (one point per line)",
+  "type": "textarea",
+  "default": "Your goals, your audience and what the site must do\nA quick look at your current site: speed, design and SEO basics\nThe right setup for you: WordPress, WooCommerce, Elementor or custom code\nTimeline, budget and next steps"
+ },
+ "book_length": {
+  "tab": "Book a call",
+  "label": "Call length label",
+  "type": "text",
+  "default": "30 min"
+ },
+ "whatsapp": {
+  "tab": "Book a call",
+  "label": "WhatsApp number (country code, digits only)",
+  "type": "text",
+  "default": "8801738654752"
+ },
+ "book_wa_text": {
+  "tab": "Book a call",
+  "label": "WhatsApp first message",
+  "type": "text",
+  "default": "Hi Onup, I would like to book a free call about my website."
+ },
+ "book_mail_subject": {
+  "tab": "Book a call",
+  "label": "Email subject",
+  "type": "text",
+  "default": "Free call about my website"
  }
 }

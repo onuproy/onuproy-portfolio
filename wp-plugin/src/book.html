@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{book_seo_title}}</title>
+<meta name="description" content="{{book_seo_desc:attr}}">
+<link rel="icon" href="%%ASSETS%%favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="%%ASSETS%%logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="%%ASSETS%%apple-touch-icon.png">
+<link rel="canonical" href="https://onuproy.dev/book-a-call/">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Onup Chandra Roy">
+<meta name="theme-color" content="#0b0b0c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Onup Roy">
+<meta property="og:title" content="{{book_seo_title:attr}}">
+<meta property="og:description" content="{{book_seo_desc:attr}}">
+<meta property="og:url" content="https://onuproy.dev/book-a-call/">
+<meta property="og:image" content="%%ASSETS%%og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@onuproy">
+<meta name="twitter:title" content="{{book_seo_title:attr}}">
+<meta name="twitter:description" content="{{book_seo_desc:attr}}">
+<meta name="twitter:image" content="%%ASSETS%%og-image.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://onuproy.dev/book-a-call/#webpage", "url": "https://onuproy.dev/book-a-call/", "name": "{{book_seo_title:json}}", "description": "{{book_seo_desc:json}}", "inLanguage": "en", "isPartOf": {"@id": "https://onuproy.dev/#website"}, "about": {"@id": "https://onuproy.dev/#person"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://onuproy.dev/"}, {"@type": "ListItem", "position": 2, "name": "Book a call", "item": "https://onuproy.dev/book-a-call/"}]}}, {"@type": "Person", "@id": "https://onuproy.dev/#person", "name": "Onup Chandra Roy", "url": "https://onuproy.dev/"}, {"@type": "WebSite", "@id": "https://onuproy.dev/#website", "url": "https://onuproy.dev/", "name": "Onup Roy"}]}</script>
+<style>
+@font-face{font-family:"Inter";font-style:normal;font-weight:400 700;font-display:swap;src:url("%%ASSETS%%fonts/inter-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{
+  --ink:#0b0b0c;--ink-2:#3a3a3d;--muted:#6e6e73;--line:rgba(0,0,0,.09);--paper:#fff;--soft:#f4f4f5;
+  --gutter:clamp(16px,3.2vw,44px);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Helvetica Neue",Arial,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --grad:linear-gradient(90deg,#00c2ff 0%,#2d9bff 38%,#4f63ff 70%,#7b4dff 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{background:var(--paper);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+svg{display:block}
+:focus-visible{outline:2px solid #2d9bff;outline-offset:3px;border-radius:6px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--ink-2)}
+.eyebrow .dot{width:5px;height:5px;border-radius:50%;background:var(--muted);display:inline-block}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wrap{padding:0 var(--gutter);max-width:1440px;margin:0 auto}
+
+/* nav */
+.navwrap{position:fixed;top:0;left:0;right:0;z-index:45;padding:0 var(--gutter);background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);box-shadow:0 1px 0 rgba(0,0,0,.07)}
+.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:64px;max-width:1440px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px;letter-spacing:-.01em;justify-self:start}
+.brand svg{width:26px;height:26px;fill:var(--ink)}
+.links{display:flex;gap:30px;font-size:15px;color:var(--ink-2)}
+.links a{position:relative;padding:6px 0;transition:color .2s}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+.links a:hover{color:var(--ink)}
+.links a:hover::after{transform:scaleX(1);transform-origin:left}
+.bk-home{justify-self:end;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;background:rgba(0,0,0,.05);font-size:13px;font-weight:600;letter-spacing:.02em;transition:background .3s}
+.bk-home:hover{background:rgba(0,0,0,.1)}
+.bk-home svg{width:14px;height:14px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:14px;height:52px;border-radius:999px;font-size:15px;font-weight:500;transition:transform .5s var(--ease),background .3s,box-shadow .4s}
+.btn svg{width:16px;height:16px}
+.btn-dark{background:var(--ink);color:#fff;padding:0 6px 0 24px}
+.btn-dark .arr{width:40px;height:40px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;transition:transform .5s var(--ease)}
+.btn-dark:hover .arr{transform:rotate(-45deg)}
+.btn-dark:hover{box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
+.btn-line{padding:0 22px;border:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.btn-line:hover{box-shadow:0 10px 30px -12px rgba(0,0,0,.25)}
+.btn-wa .bk-wa-ico{width:20px;height:20px;color:#25d366}
+
+/* hero + booking */
+.bk-hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px);padding:132px 0 40px;align-items:start}
+.bk-title{font-size:clamp(40px,5vw,72px);letter-spacing:-.045em;line-height:1;font-weight:600;margin-top:22px}
+.bk-lede{margin-top:22px;font-size:18px;line-height:1.55;color:var(--ink-2);max-width:520px}
+.bk-cover{margin-top:36px}
+.bk-cover h2{font-size:15px;font-weight:600;letter-spacing:-.01em}
+.bk-points{list-style:none;margin-top:14px;display:grid;gap:12px}
+.bk-points li{position:relative;padding-left:32px;font-size:16px;line-height:1.45;color:var(--ink-2)}
+.bk-points li::before{content:"";position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:var(--grad)}
+.bk-points li::after{content:"";position:absolute;left:7px;top:5px;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.bk-trust{margin-top:34px;display:flex;align-items:center;gap:12px;font-size:14px;color:var(--ink-2);flex-wrap:wrap}
+.bk-avatars{display:flex}
+.bk-avatars i{width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:var(--c);margin-left:-8px}
+.bk-avatars i:first-child{margin-left:0}
+.bk-stars{color:#f5a623;letter-spacing:1px;font-size:15px}
+.bk-facts{margin-top:18px;display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:16px 28px}
+.bk-facts div{display:flex;flex-direction:column;gap:2px}
+.bk-facts b{font-size:26px;font-weight:600;letter-spacing:-.03em}
+.bk-facts span{font-size:13px;color:var(--muted)}
+
+.bk-card{scroll-margin-top:84px;border:1px solid var(--line);border-radius:28px;background:#fff;box-shadow:0 30px 80px -40px rgba(20,20,60,.35);overflow:hidden}
+.bk-card-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 26px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.bk-card-head h2{font-size:20px;font-weight:600;letter-spacing:-.02em}
+.bk-meta{display:flex;gap:8px;flex-wrap:wrap}
+.bk-meta span{font-size:12.5px;font-weight:500;color:var(--ink-2);background:var(--soft);border-radius:999px;padding:6px 11px}
+.bk-cal{position:relative;min-height:640px}
+.bk-cal iframe{display:block;width:100%;height:700px;border:0}
+.bk-cal.is-cal iframe{height:auto}
+.bk-cal.is-ready{min-height:0}
+.bk-skel{position:absolute;inset:0;padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:26px;transition:opacity .4s}
+.bk-cal.is-ready .bk-skel{opacity:0;pointer-events:none}
+.bk-skel-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-content:start}
+.bk-skel-cal i,.bk-skel-times i,.bk-skel-bar{display:block;border-radius:10px;background:linear-gradient(90deg,#f1f1f4 25%,#e8e8ee 50%,#f1f1f4 75%);background-size:300% 100%;animation:bk-shimmer 1.6s linear infinite}
+.bk-skel-cal i{aspect-ratio:1}
+.bk-skel-bar{grid-column:1/-1;height:22px;width:50%;margin-bottom:10px}
+.bk-skel-times{display:grid;gap:10px;align-content:start}
+.bk-skel-times i{height:46px}
+.bk-skel-note{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:13px;color:var(--muted)}
+.bk-skel-note button{text-decoration:underline;text-underline-offset:3px;font-size:13px;color:var(--ink)}
+@keyframes bk-shimmer{to{background-position:-300% 0}}
+.bk-soon{display:none;padding:56px 32px;text-align:center}
+.bk-cal.is-empty{min-height:0}
+.bk-cal.is-empty .bk-skel{display:none}
+.bk-cal.is-empty .bk-soon{display:block}
+.bk-soon h3{font-size:24px;font-weight:600;letter-spacing:-.02em}
+.bk-soon p{margin:12px auto 26px;max-width:420px;color:var(--ink-2);line-height:1.5}
+.bk-soon .bk-alt-btns{justify-content:center}
+.bk-card.is-empty .bk-alt{display:none}
+.bk-alt{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 26px;border-top:1px solid var(--line);background:#fafafb;flex-wrap:wrap}
+.bk-alt p{font-size:14px;color:var(--ink-2)}
+.bk-alt-btns{display:flex;gap:10px;flex-wrap:wrap}
+.bk-alt-btns .btn{height:44px;font-size:14px;padding:0 18px;gap:10px;background:#fff}
+
+/* sections */
+.bk-sec{padding:110px 0 0}
+.bk-h2{font-size:clamp(32px,3.6vw,52px);letter-spacing:-.035em;font-weight:600;line-height:1.05;margin-top:20px;max-width:760px}
+.bk-steps{list-style:none;margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:bk}
+.bk-steps li{border:1px solid var(--line);border-radius:24px;padding:30px 28px 32px;counter-increment:bk;background:#fff}
+.bk-steps li::before{content:"0" counter(bk);display:block;font-size:14px;font-weight:600;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bk-steps h3{margin-top:40px;font-size:22px;font-weight:600;letter-spacing:-.02em}
+.bk-steps p{margin-top:10px;color:var(--ink-2);line-height:1.5;font-size:15.5px}
+
+.bk-quote{margin-top:110px;border-radius:32px;background:#0b0b0c;color:#fff;padding:clamp(40px,6vw,90px);position:relative;overflow:hidden}
+.bk-quote svg.bk-quote-logo{position:absolute;right:-60px;bottom:-60px;width:300px;height:300px;fill:url(#gradLogo);opacity:.18}
+.bk-quote blockquote{font-size:clamp(28px,3.6vw,54px);letter-spacing:-.035em;line-height:1.1;font-weight:600;max-width:900px;position:relative}
+.bk-quote p{margin-top:26px;color:#b8b8c0;font-size:15px;position:relative}
+.bk-quote a{text-decoration:underline;text-underline-offset:3px}
+
+.bk-work{margin-top:48px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.bk-work a{display:block}
+.bk-work .bk-shot{display:block;aspect-ratio:4/3;border-radius:20px;overflow:hidden;background:var(--soft);border:1px solid var(--line)}
+.bk-work img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform 1s var(--ease)}
+.bk-work a:hover img{transform:scale(1.04)}
+.bk-work b{display:block;margin-top:14px;font-size:17px;font-weight:600;letter-spacing:-.02em}
+.bk-work span{display:block;margin-top:4px;font-size:13.5px;color:var(--muted)}
+
+.bk-faq{margin-top:40px;border-top:1px solid var(--line);max-width:900px}
+.bk-faq details{border-bottom:1px solid var(--line)}
+.bk-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 4px;font-size:clamp(18px,1.8vw,22px);font-weight:600;letter-spacing:-.02em}
+.bk-faq summary::-webkit-details-marker{display:none}
+.bk-faq summary i{flex:0 0 36px;height:36px;border-radius:50%;background:var(--soft);position:relative;transition:transform .4s var(--ease),background .3s}
+.bk-faq summary i::before,.bk-faq summary i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.6px;background:currentColor;transform:translate(-50%,-50%)}
+.bk-faq summary i::after{transform:translate(-50%,-50%) rotate(90deg)}
+.bk-faq details[open] summary i{transform:rotate(45deg);background:var(--ink);color:#fff}
+.bk-faq details p{padding:0 4px 24px;color:var(--ink-2);line-height:1.6;max-width:720px}
+
+.bk-end{padding:130px 0 100px;text-align:center}
+.bk-end h2{font-size:clamp(44px,7vw,110px);letter-spacing:-.05em;line-height:.95;font-weight:600}
+.bk-end p{margin:24px auto 34px;max-width:520px;color:var(--ink-2);font-size:17px;line-height:1.5}
+footer{border-top:1px solid var(--line);padding:34px 0 40px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+footer nav{display:flex;gap:10px 22px;flex-wrap:wrap}
+footer nav a{display:inline-block;padding:12px 0}
+footer a:hover{color:var(--ink)}
+
+@media (max-width:1100px){
+  .bk-hero{grid-template-columns:1fr;padding-top:110px}
+  .bk-work{grid-template-columns:1fr 1fr}
+}
+@media (max-width:900px){
+  .links{display:none}
+  .nav{grid-template-columns:1fr auto}
+  .bk-steps{grid-template-columns:1fr}
+  .bk-steps h3{margin-top:22px}
+}
+@media (max-width:560px){
+  .bk-hero{padding-top:96px;gap:36px}
+  .bk-lede{font-size:16.5px}
+  .bk-card{border-radius:22px;margin:0 calc(var(--gutter) * -.5)}
+  .bk-card-head,.bk-alt{padding:18px}
+  .bk-skel{grid-template-columns:1fr;padding:18px}
+  .bk-skel-times{display:none}
+  .bk-cal{min-height:560px}
+  .bk-alt-btns,.bk-alt-btns .btn{width:100%;justify-content:center}
+  .bk-soon{padding:40px 20px}
+  .bk-work{gap:22px 12px}
+  .bk-work span{display:none}
+  .bk-facts{gap:12px 18px}
+  .bk-facts b{font-size:22px}
+  .bk-facts span{font-size:12px}
+  .bk-sec{padding-top:80px}
+  .bk-quote{margin-top:80px;border-radius:24px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<!--email_off-->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 1132 1132"><path d="M566 96A470 470 0 1 1 566 1036A470 470 0 1 1 566 96ZM566 266A300 300 0 1 0 566 866A300 300 0 1 0 566 266ZM802 72H952L330 1060H180Z"/></symbol>
+  <symbol id="so-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></g></symbol>
+  <symbol id="so-fiverr" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="currentColor" opacity=".18"/><text x="12" y="16.6" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="12.5" fill="currentColor">fi</text></symbol>
+  <symbol id="arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="arrow-l" viewBox="0 0 16 16"><path d="M13 8H3M7 4 3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="arrow-ur" viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <linearGradient id="gradLogo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00c2ff"/><stop offset=".45" stop-color="#2d9bff"/><stop offset="1" stop-color="#7b4dff"/></linearGradient>
+  <symbol id="so-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2Zm5.81 14.06c-.24.68-1.43 1.33-1.97 1.38-.5.05-.98.24-3.32-.69-2.82-1.11-4.6-4-4.74-4.18-.14-.19-1.13-1.5-1.13-2.87 0-1.36.71-2.03.97-2.31.25-.28.55-.35.73-.35l.53.01c.17 0 .4-.06.62.48.24.56.8 1.94.87 2.08.07.14.12.3.02.49-.09.19-.14.3-.28.47-.14.16-.29.37-.42.49-.14.14-.28.29-.12.57.16.28.72 1.19 1.55 1.93 1.07.95 1.97 1.25 2.25 1.39.28.14.44.12.61-.07.16-.19.7-.82.89-1.1.19-.28.37-.23.63-.14.26.09 1.63.77 1.91.91.28.14.47.21.54.33.07.12.07.68-.17 1.36Z"/></symbol>
+</svg>
+
+<div class="navwrap">
+  <div class="nav">
+    <a class="brand" href="/" aria-label="Onup Roy, home"><svg><use href="#logo"/></svg></a>
+    <nav class="links" aria-label="Main">
+      <a href="/#work">Work</a><a href="/#services">Services</a><a href="/#learn">Reviews</a><a href="/#contact">Contact</a>
+    </nav>
+    <a class="bk-home" href="/"><svg><use href="#arrow-l"/></svg>HOME</a>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="bk-hero">
+    <div class="bk-intro">
+      <span class="eyebrow"><i class="dot"></i>{{book_eyebrow}}</span>
+      <h1 class="bk-title">{{book_title}}</h1>
+      <p class="bk-lede">{{book_lede}}</p>
+      <div class="bk-cover">
+        <h2>What we will cover</h2>
+        <ul class="bk-points">{{book_points:lines}}</ul>
+      </div>
+      <div class="bk-trust">
+        <span class="bk-avatars" aria-hidden="true"><i style="--c:#00c2ff"></i><i style="--c:#2d9bff"></i><i style="--c:#4f63ff"></i><i style="--c:#7b4dff"></i></span>
+        <span class="bk-stars" aria-hidden="true">★★★★★</span>
+        <a href="{{fiverr:url}}" target="_blank" rel="noopener">{{hero_rating}}</a>
+      </div>
+      <div class="bk-facts">
+        <div><b>{{stat2_number}}{{stat2_suffix}}</b><span>{{stat2_label}}</span></div>
+        <div><b>{{stat1_number}}{{stat1_suffix}}</b><span>{{stat1_label}}</span></div>
+        <div><b>{{stat4_number}}{{stat4_suffix}}</b><span>{{stat4_label}}</span></div>
+      </div>
+    </div>
+
+    <div class="bk-card" id="book">
+      <div class="bk-card-head">
+        <h2>Pick a time</h2>
+        <div class="bk-meta"><span>{{book_length}}</span><span>Google Meet</span><span>Your time zone</span></div>
+      </div>
+      <div class="bk-cal" id="bkCal" data-link="{{book_link:attr}}">
+        <div class="bk-skel" aria-hidden="true">
+          <div class="bk-skel-cal"><i class="bk-skel-bar"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="bk-skel-times"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <p class="bk-skel-note" id="bkNote"><button type="button" id="bkLoad">Show available times</button></p>
+        <div class="bk-soon">
+          <h3>Online booking opens soon</h3>
+          <p>Send me a short message with your project and a few times that suit you. I will reply with a call link.</p>
+          <div class="bk-alt-btns">
+            <a class="btn btn-line btn-wa" href="https://wa.me/{{whatsapp:digits}}?text={{book_wa_text:urlenc}}" target="_blank" rel="noopener"><svg class="bk-wa-ico"><use href="#so-wa"/></svg>WhatsApp</a>
+            <a class="btn btn-line" href="mailto:{{email:attr}}?subject={{book_mail_subject:urlenc}}"><svg><use href="#so-mail"/></svg>Email</a>
+          </div>
+        </div>
+      </div>
+      <div class="bk-alt">
+        <p>Prefer to write first?</p>
+        <div class="bk-alt-btns">
+          <a class="btn btn-line btn-wa" href="https://wa.me/{{whatsapp:digits}}?text={{book_wa_text:urlenc}}" target="_blank" rel="noopener"><svg class="bk-wa-ico"><use href="#so-wa"/></svg>WhatsApp</a>
+          <a class="btn btn-line" href="mailto:{{email:attr}}?subject={{book_mail_subject:urlenc}}"><svg><use href="#so-mail"/></svg>Email me</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bk-sec">
+    <span class="eyebrow"><i class="dot"></i>How it works</span>
+    <h2 class="bk-h2">Three steps. No sales pitch.</h2>
+    <ol class="bk-steps">
+      <li><h3>Pick a time</h3><p>Choose a free slot in the calendar. It shows the times in your own time zone.</p></li>
+      <li><h3>Get the link</h3><p>You get a confirmation email with a Google Meet link and a calendar invite.</p></li>
+      <li><h3>Talk it through</h3><p>We talk about your project. After the call you get clear next steps and a quote.</p></li>
+    </ol>
+  </section>
+
+  <section class="bk-quote">
+    <svg class="bk-quote-logo" aria-hidden="true"><use href="#logo"/></svg>
+    <blockquote>“{{review_quote}} <span class="grad-text">{{review_quote_hl}}</span>”</blockquote>
+    <p>{{review_author}} <a href="{{fiverr:url}}" target="_blank" rel="noopener">Read the reviews on Fiverr</a></p>
+  </section>
+
+  <section class="bk-sec">
+    <span class="eyebrow"><i class="dot"></i>Recent work</span>
+    <h2 class="bk-h2">Websites I built for clients in Luxembourg.</h2>
+    <div class="bk-work">
+      <a href="{{case1_url:url}}" target="_blank" rel="noopener"><span class="bk-shot"><img src="{{case1_image:url}}" alt="{{case1_title:attr}} website" width="1568" height="698" loading="lazy" decoding="async"></span><b>{{case1_title}}</b><span>{{case1_cat}}</span></a>
+      <a href="{{case2_url:url}}" target="_blank" rel="noopener"><span class="bk-shot"><img src="{{case2_image:url}}" alt="{{case2_title:attr}} website" width="1568" height="698" loading="lazy" decoding="async"></span><b>{{case2_title}}</b><span>{{case2_cat}}</span></a>
+      <a href="{{case3_url:url}}" target="_blank" rel="noopener"><span class="bk-shot"><img src="{{case3_image:url}}" alt="{{case3_title:attr}} website" width="1568" height="698" loading="lazy" decoding="async"></span><b>{{case3_title}}</b><span>{{case3_cat}}</span></a>
+      <a href="{{case4_url:url}}" target="_blank" rel="noopener"><span class="bk-shot"><img src="{{case4_image:url}}" alt="{{case4_title:attr}} website" width="1568" height="698" loading="lazy" decoding="async"></span><b>{{case4_title}}</b><span>{{case4_cat}}</span></a>
+    </div>
+  </section>
+
+  <section class="bk-sec">
+    <span class="eyebrow"><i class="dot"></i>Questions</span>
+    <h2 class="bk-h2">Before you book.</h2>
+    <div class="bk-faq">
+      <details><summary>Is the call really free?<i aria-hidden="true"></i></summary><p>Yes. There is no cost and no obligation. If I am not the right developer for your project, I will tell you and point you in a better direction.</p></details>
+      <details><summary>What should I prepare?<i aria-hidden="true"></i></summary><p>Nothing is required. It helps if you have your current website, a few sites you like, and a rough idea of your budget and deadline.</p></details>
+      <details><summary>Which time zone are the times in?<i aria-hidden="true"></i></summary><p>The calendar shows every slot in your own time zone, so you do not need to convert anything. You get a reminder email before the call.</p></details>
+      <details><summary>I cannot find a time that works.<i aria-hidden="true"></i></summary><p>Send me a message on <a href="https://wa.me/{{whatsapp:digits}}" target="_blank" rel="noopener"><u>WhatsApp</u></a> or by <a href="mailto:{{email:attr}}"><u>email</u></a> and we will find a time together.</p></details>
+    </div>
+  </section>
+
+  <section class="bk-end">
+    <h2>Let’s build something<br><span class="grad-text">fast.</span></h2>
+    <p>{{cta_text}}</p>
+    <a class="btn btn-dark" href="#book">Pick a time <span class="arr"><svg><use href="#arrow-ur"/></svg></span></a>
+  </section>
+
+  <footer>
+    <span>© 2026 Onup Chandra Roy · WordPress &amp; front-end developer</span>
+    <nav><a href="/">Home</a><a href="/#work">Work</a><a href="/#services">Services</a><a href="{{fiverr:url}}" target="_blank" rel="noopener">Fiverr</a><a href="mailto:{{email:attr}}">Email</a></nav>
+  </footer>
+</main>
+
+<script>
+(() => {
+  const box = document.getElementById('bkCal');
+  const link = (box.dataset.link || '').trim();
+  let url;
+  try { url = link ? new URL(link) : null; } catch (e) { url = null; }
+  if (!url) { box.classList.add('is-empty'); box.closest('.bk-card').classList.add('is-empty'); document.getElementById('bkNote').remove(); return; }
+
+  const host = url.hostname.replace(/^www\./, '');
+  let started = false;
+  const done = () => { box.classList.add('is-ready'); const n = document.getElementById('bkNote'); if (n) n.remove(); };
+
+  function start() {
+    if (started) return; started = true;
+    off();
+    if (/(^|\.)cal\.com$/.test(host)) {
+      // Cal.com inline embed (official loader), month view, dark brand colour.
+      (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+      const slot = document.createElement('div'); slot.id = 'bkCalInline'; slot.style.width = '100%';
+      box.classList.add('is-cal'); box.appendChild(slot);
+      Cal('init', 'onupbook', { origin: 'https://cal.com' });
+      Cal.ns.onupbook('inline', { elementOrSelector: '#bkCalInline', calLink: url.pathname.replace(/^\/+|\/+$/g, ''), config: { layout: 'month_view', theme: 'light' } });
+      Cal.ns.onupbook('ui', { theme: 'light', hideEventTypeDetails: false, layout: 'month_view', cssVarsPerTheme: { light: { 'cal-brand': '#0b0b0c' } } });
+      Cal.ns.onupbook('on', { action: 'linkReady', callback: done });
+      setTimeout(done, 8000);
+    } else {
+      // Calendly or any other booking page: plain iframe.
+      if (/(^|\.)calendly\.com$/.test(host)) {
+        url.searchParams.set('embed_domain', location.hostname);
+        url.searchParams.set('embed_type', 'Inline');
+        url.searchParams.set('hide_gdpr_banner', '1');
+        url.searchParams.set('primary_color', '2d9bff');
+      }
+      const f = document.createElement('iframe');
+      f.src = url.href; f.title = 'Book a call with Onup Roy'; f.loading = 'eager';
+      f.addEventListener('load', done);
+      box.appendChild(f);
+    }
+  }
+  // Load the calendar after the first interaction (or after a few seconds) to keep the page fast.
+  const ev = ['pointerdown', 'keydown', 'touchstart', 'scroll', 'wheel'];
+  function off() { ev.forEach(e => removeEventListener(e, start)); }
+  ev.forEach(e => addEventListener(e, start, { passive: true, once: true }));
+  document.getElementById('bkLoad').addEventListener('click', start);
+  setTimeout(start, 5000);
+})();
+</script>
+<!--/email_off-->
+</body>
+</html>
