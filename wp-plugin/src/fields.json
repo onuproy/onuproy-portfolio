@@ -11,6 +11,12 @@
   "default": "Senior WordPress developer with 7+ years and 420+ websites. Custom themes, WooCommerce stores, Elementor builds and speed optimization for fast, high-converting sites.",
   "tab": "SEO"
  },
+ "seo_kw": {
+  "label": "Focus keyword (home page)",
+  "type": "text",
+  "default": "WordPress developer",
+  "tab": "SEO"
+ },
  "hero_h1": {
   "label": "Small top line (this is the H1, keep keywords)",
   "type": "text",
@@ -383,6 +389,12 @@
   "type": "textarea",
   "default": "Book a free 30-minute video call with Onup Roy. Talk about your WordPress, WooCommerce or Elementor project and get honest advice, next steps and a quote."
  },
+ "book_seo_kw": {
+  "tab": "Book a call",
+  "label": "Focus keyword (book a call page)",
+  "type": "text",
+  "default": "free call"
+ },
  "book_eyebrow": {
   "tab": "Book a call",
   "label": "Small label above the heading",
@@ -442,6 +454,12 @@
   "label": "SEO description",
   "type": "textarea",
   "default": "Send Onup Roy a short project brief for a website, WordPress or WooCommerce store, React or Laravel web app, or a speed fix. You get a personal reply with a clear plan and price."
+ },
+ "contact_seo_kw": {
+  "tab": "Contact page",
+  "label": "Focus keyword (contact page)",
+  "type": "text",
+  "default": "WordPress developer"
  },
  "contact_eyebrow": {
   "tab": "Contact page",
@@ -526,6 +544,12 @@
   "label": "Blog page description (Google + share)",
   "type": "textarea",
   "default": "Guides for business owners on WordPress, WooCommerce, PageSpeed and custom web development, with real numbers from 420+ client websites."
+ },
+ "blog_seo_kw": {
+  "tab": "Blog",
+  "label": "Focus keyword (blog page)",
+  "type": "text",
+  "default": "WordPress"
  },
  "blog_cta_title": {
   "tab": "Blog",

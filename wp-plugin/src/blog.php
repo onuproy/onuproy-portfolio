@@ -115,6 +115,7 @@ function onup_blog_crumbs_ld( $items ) {
 function onup_blog_page( $head, $main, $status = 200 ) {
 	$html = onup_portfolio_render( 'blog.html' );
 	$html = str_replace( array( '%%HEAD%%', '%%MAIN%%' ), array( $head, $main ), $html );
+	if ( ! empty( $GLOBALS['onup_seo_capture'] ) ) { throw new Onup_Seo_Capture( $html ); } // admin SEO score reads the page instead of sending it
 	status_header( $status );
 	header( 'Content-Type: text/html; charset=utf-8' );
 	echo $html; // phpcs:ignore -- every part is escaped where it is built.
@@ -589,7 +590,7 @@ add_action( 'acf/include_fields', function () {
 } );
 
 add_action( 'add_meta_boxes_post', function () {
-	add_meta_box( 'onup_seo_check', 'SEO checklist', 'onup_blog_checklist', 'post', 'side', 'high' );
+	add_meta_box( 'onup_seo_check', 'SEO score', 'onup_seo_post_box', 'post', 'side', 'high' );
 } );
 
 function onup_blog_checklist( $post ) {
