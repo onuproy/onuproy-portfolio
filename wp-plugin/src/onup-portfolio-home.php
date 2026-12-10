@@ -2,14 +2,16 @@
 /**
  * Plugin Name: Onup Portfolio Home
  * Description: Serves the portfolio on the front page of onuproy.dev. Text, projects, numbers and links are editable with ACF on the front page (Pages > Home). Keep active: it also serves the Search Console verification file.
- * Version: 2.9.1
+ * Version: 3.0.0
  * Author: Onup Roy
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 // Render a template (front page or /book-a-call/) with ACF values from the front page (defaults = current content).
-function onup_portfolio_render( $file = 'template.html' ) {
-	$tpl    = file_get_contents( __DIR__ . '/' . $file );
+// ACF values from the front page (empty field = default from fields.json).
+function onup_portfolio_vals() {
+	static $vals = null;
+	if ( null !== $vals ) { return $vals; }
 	$fields = json_decode( file_get_contents( __DIR__ . '/fields.json' ), true );
 	$pid    = (int) get_option( 'page_on_front' );
 	$vals   = array();
@@ -19,6 +21,14 @@ function onup_portfolio_render( $file = 'template.html' ) {
 		$v = is_scalar( $v ) ? trim( (string) $v ) : '';
 		$vals[ $key ] = ( '' === $v ) ? (string) $f['default'] : $v;
 	}
+	return $vals;
+}
+
+function onup_portfolio_render( $file = 'template.html' ) {
+	$tpl  = file_get_contents( __DIR__ . '/' . $file );
+	$vals = onup_portfolio_vals();
+	// "Blog" links in the nav and footer show once the first post is live.
+	$tpl  = str_replace( '<!--blognav-->', onup_blog_count() ? '<a href="/blog/">Blog</a>' : '', $tpl );
 	$html = preg_replace_callback( '/\{\{(\w+)(?::(\w+))?\}\}/', function ( $m ) use ( $vals ) {
 		$v = $vals[ $m[1] ] ?? '';
 		// check_<name> / radio_<name>: one selectable chip per non-empty line (contact form).
@@ -130,13 +140,17 @@ add_action( 'parse_request', function () {
 // Contact form: messages, mail and admin screens.
 require_once __DIR__ . '/contact-form.php';
 
+// Blog at /blog/ (index, topics, posts, RSS, SEO fields).
+require_once __DIR__ . '/blog.php';
+
 // Our own sitemap at /sitemap.xml instead of the WordPress one.
 add_filter( 'wp_sitemaps_enabled', '__return_false' );
 add_action( 'parse_request', function () {
 	$path = trim( (string) parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
 	if ( 'sitemap.xml' !== $path ) { return; }
 	header( 'Content-Type: application/xml; charset=utf-8' );
-	readfile( __DIR__ . '/sitemap.xml' );
+	// Static pages from sitemap.xml, then the blog, its topics and every post.
+	echo str_replace( '</urlset>', onup_blog_sitemap_urls() . '</urlset>', file_get_contents( __DIR__ . '/sitemap.xml' ) ); // phpcs:ignore
 	exit;
 }, 0 );
 add_filter( 'redirect_canonical', function ( $url ) {
@@ -157,9 +171,9 @@ add_action( 'parse_request', function () {
 	exit;
 }, 0 );
 
-// Keep leftover WordPress pages (archives, author, search) out of Google.
+// Keep leftover WordPress pages (search, etc.) out of Google. Blog posts print their own robots tag; this is a backstop.
 add_filter( 'wp_robots', function ( $robots ) {
-	if ( ! is_front_page() && ! is_home() ) { $robots['noindex'] = true; $robots['follow'] = true; }
+	if ( ! is_front_page() && ! is_home() && ! ( is_singular( 'post' ) && ! is_preview() ) ) { $robots['noindex'] = true; $robots['follow'] = true; }
 	return $robots;
 } );
 

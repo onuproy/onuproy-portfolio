@@ -502,5 +502,77 @@
   "label": "Send form messages to (empty = Contact email)",
   "type": "email",
   "default": ""
+ },
+ "blog_title": {
+  "tab": "Blog",
+  "label": "Blog heading",
+  "type": "text",
+  "default": "Notes on fast, high-converting websites"
+ },
+ "blog_intro": {
+  "tab": "Blog",
+  "label": "Blog intro",
+  "type": "textarea",
+  "default": "Practical guides on WordPress, WooCommerce, speed and hiring a developer. Written for business owners, with real numbers from client work."
+ },
+ "blog_seo_title": {
+  "tab": "Blog",
+  "label": "Blog page title (Google + share)",
+  "type": "text",
+  "default": "Blog: WordPress, Speed and Website Tips | Onup Roy"
+ },
+ "blog_seo_desc": {
+  "tab": "Blog",
+  "label": "Blog page description (Google + share)",
+  "type": "textarea",
+  "default": "Guides for business owners on WordPress, WooCommerce, PageSpeed and custom web development, with real numbers from 420+ client websites."
+ },
+ "blog_cta_title": {
+  "tab": "Blog",
+  "label": "End of post: call heading",
+  "type": "text",
+  "default": "Want a website this fast?"
+ },
+ "blog_cta_text": {
+  "tab": "Blog",
+  "label": "End of post: call text",
+  "type": "textarea",
+  "default": "Tell me what you need. The first call is free, and you get a clear plan and price within 24 hours on working days."
+ },
+ "blog_cta_btn": {
+  "tab": "Blog",
+  "label": "End of post: call button",
+  "type": "text",
+  "default": "Book a free call"
+ },
+ "blog_quote_title": {
+  "tab": "Blog",
+  "label": "End of post: quote heading",
+  "type": "text",
+  "default": "Need a price for your project?"
+ },
+ "blog_quote_text": {
+  "tab": "Blog",
+  "label": "End of post: quote text",
+  "type": "textarea",
+  "default": "Send a short brief. I reply with a fixed price and a timeline within 24 hours on working days."
+ },
+ "blog_quote_btn": {
+  "tab": "Blog",
+  "label": "End of post: quote button",
+  "type": "text",
+  "default": "Get a quote"
+ },
+ "blog_inline_cta": {
+  "tab": "Blog",
+  "label": "Mid-post call line (long posts)",
+  "type": "text",
+  "default": "Want me to look at your site? The first 30-minute call is free."
+ },
+ "blog_author_bio": {
+  "tab": "Blog",
+  "label": "Author box text",
+  "type": "textarea",
+  "default": "I build fast WordPress and custom websites for clients worldwide. 420+ sites shipped, rated 4.9 from 145 reviews on Fiverr."
  }
 }
