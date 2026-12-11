@@ -465,6 +465,7 @@ function onup_blog_post( $post ) {
 		. $meta . '</header>'
 		. $cover
 		. '<div class="ps-body">' . $toc_html . '<div class="prose">' . $body . '</div>'
+		. onup_blog_service_box( $post, $topic )
 		. '<div class="ps-author"><img src="%%ASSETS%%me-128.webp" width="64" height="64" loading="lazy" decoding="async" alt=""><div><b>Onup Roy</b><p>' . esc_html( $v['blog_author_bio'] ) . '</p></div></div>'
 		. '<p class="ps-share"><span>Share:</span>'
 		. '<a href="https://www.linkedin.com/sharing/share-offsite/?url=' . $share . '" target="_blank" rel="noopener">LinkedIn</a>'
@@ -477,6 +478,22 @@ function onup_blog_post( $post ) {
 	}
 	wp_reset_postdata();
 	onup_blog_page( $head, onup_blog_assets( $main ) );
+}
+
+// "Need help with this?" box linking the post to the matching service page.
+function onup_blog_service_box( $post, $topic ) {
+	if ( ! function_exists( 'onup_services_all' ) ) { return ''; }
+	$by_post  = array(
+		'laravel-vs-wordpress' => 'laravel-developer', 'headless-wordpress-react' => 'react-nextjs-developer', 'woocommerce-vs-shopify' => 'shopify-developer',
+		'migrate-website-to-wordpress' => 'cms-developer', 'wordpress-vs-custom-website' => 'laravel-developer', 'hire-freelance-wordpress-developer-or-agency' => 'web-developer-bangladesh',
+		'wordpress-website-cost' => 'wordpress-developer', 'wordpress-maintenance-cost' => 'wordpress-developer', 'high-converting-website' => 'wordpress-developer',
+	);
+	$by_topic = array( 'wordpress' => 'wordpress-developer', 'woocommerce' => 'woocommerce-developer', 'web-performance' => 'website-speed-optimization', 'custom-development' => 'react-nextjs-developer', 'hiring-a-developer' => 'wordpress-developer' );
+	$slug = $by_post[ $post->post_name ] ?? ( $topic ? ( $by_topic[ $topic->slug ] ?? '' ) : '' );
+	$all  = onup_services_all();
+	if ( ! isset( $all[ $slug ] ) ) { return ''; }
+	$s = $all[ $slug ];
+	return '<aside class="ps-svc"><p class="ps-svc-k">Need help with this?</p><p><a href="' . esc_url( onup_services_url( $slug ) ) . '">' . esc_html( $s['name'] ) . '</a>: ' . esc_html( $s['short'] ) . '</p></aside>';
 }
 
 /* ───────── RSS: /blog/feed/ ───────── */
