@@ -115,6 +115,7 @@ function onup_blog_crumbs_ld( $items ) {
 function onup_blog_page( $head, $main, $status = 200 ) {
 	$html = onup_portfolio_render( 'blog.html' );
 	$html = str_replace( array( '%%HEAD%%', '%%MAIN%%' ), array( $head, $main ), $html );
+	if ( ! empty( $GLOBALS['onup_seo_capture'] ) ) { throw new Onup_Seo_Capture( $html ); } // admin SEO score reads the page instead of sending it
 	status_header( $status );
 	header( 'Content-Type: text/html; charset=utf-8' );
 	echo $html; // phpcs:ignore -- every part is escaped where it is built.
@@ -222,11 +223,11 @@ function onup_blog_index( $slug, $page ) {
 	if ( $topic ) { $crumbs[] = array( $topic->name, onup_blog_url( 'topic/' . $slug ) ); }
 	$ld = array_merge( array(
 		array(
-			'@type' => $topic ? 'CollectionPage' : 'Blog', '@id' => $url . '#webpage', 'url' => $url, 'name' => $title, 'description' => $desc,
+			'@type' => $topic ? 'CollectionPage' : 'Blog', '@id' => $url . '#webpage', 'url' => $url, 'name' => $name, 'description' => $desc,
 			'inLanguage' => 'en', 'isPartOf' => array( '@id' => home_url( '/#website' ) ), 'author' => array( '@id' => home_url( '/#person' ) ),
-			'breadcrumb' => onup_blog_crumbs_ld( $crumbs ),
 			'mainEntity' => array( '@type' => 'ItemList', 'itemListElement' => $items ),
 		),
+		onup_blog_crumbs_ld( $crumbs ),
 	), onup_blog_ld_site() );
 
 	$head = onup_blog_head( array( 'title' => $title, 'desc' => $desc, 'url' => $url, 'ld' => $ld, 'extra' => $links ) );
@@ -275,7 +276,7 @@ function onup_blog_list_js() {
       });
       if (push) history.pushState({ blog: 1 }, '', url);
       const g = document.getElementById('blGrid');
-      if (g) { g.classList.add('bl-in'); const f = g.querySelector('a[href]:not([tabindex])'); if (f && toGrid) f.focus({ preventScroll: true }); }
+      if (g) { g.classList.add('bl-in'); const f = g.querySelector('a[href]:not([tabindex])'); if (f && toGrid) f.focus({ preventScroll: true }); } if (!toGrid) { const c = view.querySelector('.bl-cats [aria-current]'); if (c) c.focus({ preventScroll: true }); }
     } catch (e) {
       if (e && e.name === 'AbortError') return;
       location.href = url;
@@ -589,7 +590,7 @@ add_action( 'acf/include_fields', function () {
 } );
 
 add_action( 'add_meta_boxes_post', function () {
-	add_meta_box( 'onup_seo_check', 'SEO checklist', 'onup_blog_checklist', 'post', 'side', 'high' );
+	add_meta_box( 'onup_seo_check', 'SEO score', 'onup_seo_post_box', 'post', 'side', 'high' );
 } );
 
 function onup_blog_checklist( $post ) {

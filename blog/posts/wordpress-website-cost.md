@@ -39,10 +39,10 @@ If your text and photos are ready, the project moves faster and costs less. If t
 
 ## The costs people forget
 
-WordPress itself is free. You pay for hosting, a domain and the work to build the site. Plan for these running costs too:
+[WordPress](https://wordpress.org/) itself is free and open source, so there is no licence fee for the software. You pay for hosting, a domain and the work to build the site. Plan for these running costs too:
 
 - **Domain name:** usually $10 to $20 a year.
-- **Hosting:** roughly $3 to $30 a month for most business sites. Very cheap hosting is often the reason a well-built site feels slow. Check the renewal price too: many hosts charge two to three times more after the first term.
+- **Hosting:** roughly $3 to $30 a month for most business sites. Very cheap hosting is often the reason [a well-built site feels slow](/blog/why-is-my-wordpress-site-slow/). Check the renewal price too: many hosts charge two to three times more after the first term.
 - **SSL certificate:** free with most hosts today.
 - **Premium plugins or theme licences:** from $0 to a few hundred dollars a year, depending on what the site needs.
 - **Maintenance:** updates, backups and small fixes. You can do this yourself, or pay a developer roughly $25 to $200 a month.
@@ -60,7 +60,7 @@ The most expensive website is the one you have to build twice. These three steps
 2. **Ask for a fixed price and a written scope.** You should know exactly what is included before work starts.
 3. **Ask how fast the finished site will load, and how it will be tested.** A developer who names a clear target, such as a load time under 2.5 seconds on mobile, has done this before.
 
-A cheap site that is slow, breaks after an update or brings in no leads will cost you more within a year than a well-built one.
+A cheap site that is slow, breaks after an update or brings in no leads will cost you more within a year than a well-built one. Fixing it later usually means paying for the same pages a second time.
 
 ## Quick answers
 

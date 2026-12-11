@@ -2,13 +2,19 @@
  "seo_title": {
   "label": "Page title (Google + share)",
   "type": "text",
-  "default": "Onup Roy | WordPress Developer for Fast, High-Converting Websites",
+  "default": "Onup Roy, WordPress Developer: Fast, High-Converting Sites",
   "tab": "SEO"
  },
  "seo_desc": {
   "label": "Meta description",
   "type": "textarea",
-  "default": "Senior WordPress developer with 7+ years and 420+ websites. Custom themes, WooCommerce stores, Elementor builds and speed optimization for fast, high-converting sites.",
+  "default": "WordPress developer with 7+ years and 420+ websites built. Custom themes, WooCommerce stores, Elementor and speed work for fast, high-converting sites.",
+  "tab": "SEO"
+ },
+ "seo_kw": {
+  "label": "Focus keyword (home page)",
+  "type": "text",
+  "default": "WordPress developer",
   "tab": "SEO"
  },
  "hero_h1": {
@@ -375,31 +381,37 @@
   "tab": "Book a call",
   "label": "Page title (SEO)",
   "type": "text",
-  "default": "Book a Free Call | Onup Roy, WordPress Developer"
+  "default": "Free Website Consultation | Onup Roy, WordPress Developer"
  },
  "book_seo_desc": {
   "tab": "Book a call",
   "label": "Meta description",
   "type": "textarea",
-  "default": "Book a free 30-minute video call with Onup Roy. Talk about your WordPress, WooCommerce or Elementor project and get honest advice, next steps and a quote."
+  "default": "Book a free website consultation with Onup Roy: a 30-minute video call about your WordPress, WooCommerce or Elementor project, with honest advice and a quote."
+ },
+ "book_seo_kw": {
+  "tab": "Book a call",
+  "label": "Focus keyword (book a call page)",
+  "type": "text",
+  "default": "free website consultation"
  },
  "book_eyebrow": {
   "tab": "Book a call",
   "label": "Small label above the heading",
   "type": "text",
-  "default": "Free 30-minute call"
+  "default": "Free website consultation"
  },
  "book_title": {
   "tab": "Book a call",
   "label": "Heading",
   "type": "text",
-  "default": "Let’s talk about your website."
+  "default": "Book a free website consultation."
  },
  "book_lede": {
   "tab": "Book a call",
   "label": "Intro text",
   "type": "textarea",
-  "default": "Book a free video call. Tell me about your project, your goals and your deadline. You get honest advice and a clear next step, with no obligation."
+  "default": "Let’s talk about your website on a 30-minute video call. Tell me about your project, your goals and your deadline. You get honest advice and a clear next step, with no obligation."
  },
  "book_points": {
   "tab": "Book a call",
@@ -441,7 +453,13 @@
   "tab": "Contact page",
   "label": "SEO description",
   "type": "textarea",
-  "default": "Send Onup Roy a short project brief for a website, WordPress or WooCommerce store, React or Laravel web app, or a speed fix. You get a personal reply with a clear plan and price."
+  "default": "Hire a WordPress developer for your website, WooCommerce store, React or Laravel app, or a speed fix. Send a short brief and get a plan and a price."
+ },
+ "contact_seo_kw": {
+  "tab": "Contact page",
+  "label": "Focus keyword (contact page)",
+  "type": "text",
+  "default": "WordPress developer"
  },
  "contact_eyebrow": {
   "tab": "Contact page",
@@ -453,13 +471,13 @@
   "tab": "Contact page",
   "label": "Title",
   "type": "text",
-  "default": "Tell me about your project."
+  "default": "Hire a WordPress developer for your project."
  },
  "contact_lede": {
   "tab": "Contact page",
   "label": "Intro text",
   "type": "textarea",
-  "default": "A new website, an online store, a web app or a fix for your current site. Fill in the short brief and I will reply with questions, a plan and a price."
+  "default": "Need a WordPress developer for a new website, an online store, a web app or a fix for your current site? Fill in the short brief and I will reply with questions, a plan and a price."
  },
  "contact_reply": {
   "tab": "Contact page",
@@ -526,6 +544,12 @@
   "label": "Blog page description (Google + share)",
   "type": "textarea",
   "default": "Guides for business owners on WordPress, WooCommerce, PageSpeed and custom web development, with real numbers from 420+ client websites."
+ },
+ "blog_seo_kw": {
+  "tab": "Blog",
+  "label": "Focus keyword (blog page)",
+  "type": "text",
+  "default": "WordPress"
  },
  "blog_cta_title": {
   "tab": "Blog",

@@ -1,0 +1,171 @@
+<!-- wp:paragraph -->
+<p>Elementor is the reason many business owners can edit their own website, and that matters. It also has a reputation for slow pages, and that is only partly deserved. Elementor adds some weight, but most slow Elementor sites are slow because of how they were built, not because of Elementor itself.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>If you want to speed up an Elementor website without paying for a rebuild, this is the order I work in. Make a full backup or a staging copy before you start, and test the site after every change.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">First, find out what is actually slow</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Run your home page and your most important landing page through <a href="https://pagespeed.web.dev/">PageSpeed Insights</a> on mobile. Then open the "Diagnose performance issues" section and look at two things:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Which element is the LCP (Largest Contentful Paint).</strong> On Elementor sites this is almost always the hero image, a background image or the main headline. That tells you where to start.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Which files appear under "Reduce unused JavaScript" and "Reduce unused CSS".</strong> The file names usually show which plugin they come from. If you see five add-on packs there, you already know part of the answer.</li>
+<!-- /wp:list-item -->
+</ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>If the server itself is slow to answer, fix that first. My guide to <a href="/blog/why-is-my-wordpress-site-slow/">why a WordPress site is slow</a> covers hosting and caching in more detail.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Elementor settings and layout</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">1. Turn on Elementor's own performance features</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Go to Elementor &gt; Editor &gt; Settings (Elementor &gt; Settings in older versions) and open the Performance and Features tabs. Depending on your version, you will find options such as Optimized Image Loading, Lazy Load Background Images and Inline Font Icons. Turn them on one at a time and check the site after each one.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Newer versions also have Element Caching, which saves the finished HTML of a widget so it does not have to be built again on every visit. It is still marked as experimental, and Elementor itself warns not to use it on widgets with dynamic content, such as a shortcode or anything that changes per visitor. Use it only on static widgets. You can switch it on or off for each widget under Advanced &gt; Cache Settings.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">2. Use containers, not nested sections</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Old Elementor layouts put sections inside columns inside sections. Each level adds more HTML for the browser to read. Flexbox containers do the same job with far fewer elements.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>You do not have to convert the whole site. Start with the heaviest pages, usually the home page and the main landing pages. They become lighter and easier to edit at the same time.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">3. Fix the hero section</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The top of the page decides your LCP. The usual problems are:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>a background video or a slider</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>a large background image set in CSS, which the browser discovers late</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>an entrance animation on the headline or the image</li>
+<!-- /wp:list-item -->
+</ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Use one optimized image, add it as a normal image widget when the design allows it, and remove entrance animations from anything above the fold. The animation may look nice, but it delays the moment Google counts the page as loaded. I removed exactly this kind of intro on my own site, and I explain why in <a href="/blog/wordpress-pagespeed-100/">how I got this site to PageSpeed 100</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">4. Keep fonts and icons simple</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Every font family and weight you choose in Elementor is another file to download. Pick two fonts and two or three weights in Site Settings, and use them everywhere. If you host the fonts on your own site, set Google Fonts to Disable under Elementor &gt; Editor &gt; Settings &gt; Advanced, so they are not loaded twice.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Icon fonts such as Font Awesome load a full set of icons to show a few. Inline Font Icons or simple SVG icons are much lighter.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Plugins, images and scripts</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">5. Remove add-on packs you barely use</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Elementor add-on plugins often load the CSS and JavaScript for all of their widgets on every page, even if you only use one widget. List your add-ons, find which widgets you actually use, and replace or remove the rest. Many add-ons also have their own setting to turn off unused widgets, which is the quickest win.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">6. Optimize images before Elementor sees them</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Upload images at roughly the size they are shown, and use WebP. Set image widgets to a real size instead of "Full". For background images, use the responsive settings to give mobile a smaller image than desktop. A phone should never download a 2,500-pixel background.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">7. Add proper caching</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Elementor pages benefit a lot from page caching. Use the cache your host recommends, such as LiteSpeed Cache on LiteSpeed servers. After you change Elementor settings, regenerate its CSS files (Elementor &gt; Editor &gt; Home &gt; Tools &gt; Clear Files &amp; Data; older versions call it Regenerate CSS &amp; Data under Elementor &gt; Tools) and clear the cache, so visitors get the new files.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">8. Delay what is not needed at first</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Pop-ups, chat widgets, sliders far down the page and tracking scripts can wait until the visitor scrolls or taps. Most cache plugins have a "delay JavaScript" option for this. Test forms, menus and pop-ups carefully after turning it on, because this is the setting most likely to break something.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">How much faster will it get?</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>That depends on where the site starts. A site with a slow host, ten add-ons and a video hero has a lot of room to improve. A site that is already clean will gain less. What matters is that you measure before and after each step, so you know which changes helped and which ones you can undo.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>You also do not need a perfect score. Getting the mobile Performance score into the 80s or 90s, with a good LCP and no layout shift, is a healthy target for most Elementor sites.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">When a rebuild is the better choice</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Sometimes fixing costs more than starting fresh. A rebuild makes sense when:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>the site depends on many add-ons and an old theme that is no longer updated</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>layouts break on mobile and every fix creates a new problem</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>the design no longer fits your business, so you would change most pages anyway</li>
+<!-- /wp:list-item -->
+</ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>In most other cases, the steps above get an Elementor site to a fast and healthy state without losing the editor your team already knows.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Not sure if your Elementor site should be fixed or rebuilt? <a href="/book-a-call/">Book a free call</a> and I will tell you honestly which costs less.</p>
+<!-- /wp:paragraph -->
