@@ -95,7 +95,7 @@ function onup_blog_head( $a ) {
 function onup_blog_ld_site() {
 	return array(
 		array(
-			'@type' => 'Person', '@id' => home_url( '/#person' ), 'name' => 'Onup Chandra Roy', 'alternateName' => 'Onup Roy',
+			'@type' => 'Person', '@id' => home_url( '/#person' ), 'name' => 'Onup Chandra Roy', 'alternateName' => array( 'Onup Roy', 'Onup Chandra Barmon' ),
 			'jobTitle' => 'WordPress Developer', 'url' => home_url( '/' ), 'image' => plugins_url( 'assets/me-800.webp', __FILE__ ),
 			'sameAs' => array_values( array_filter( array_map( function ( $k ) { return onup_portfolio_vals()[ $k ] ?? ''; }, array( 'linkedin', 'github', 'fiverr', 'facebook', 'x' ) ) ) ),
 		),
