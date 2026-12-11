@@ -1,0 +1,26 @@
+{"order": 8, "name": "Node.js, APIs and SaaS dashboards", "short": "Node.js back ends, REST APIs, integrations and SaaS dashboards.", "type": "Node.js and API development", "kw": "Node.js developer", "title": "Hire a Node.js Developer for APIs and SaaS | Onup Roy", "desc": "Hire a Node.js developer for REST APIs, third-party integrations, webhooks and SaaS dashboards. Clean code in your repo, clear docs and a fixed quote.", "h1": "Hire a Node.js developer for your API or SaaS dashboard.", "lede": "I build Node.js back ends and the dashboards that sit on top of them: REST APIs, webhooks, integrations with tools like Stripe, HubSpot or Google Sheets, and admin screens your team uses every day.", "reviews": ["comms", "updates", "reliable"], "related": ["react-nextjs-developer", "laravel-developer", "ai-integration"], "posts": ["how-to-brief-a-web-developer", "wordpress-vs-custom-website"], "cta": "quote"}
+===
+<h2>What I build with Node.js</h2>
+<ul>
+<li><strong>REST APIs</strong> with Express or Fastify, with input checks, auth and clear error messages.</li>
+<li><strong>Integrations and webhooks</strong>: payments, CRMs, email tools, Google Sheets, Slack and other APIs talking to each other.</li>
+<li><strong>SaaS dashboards</strong>: a Next.js or React front end with login, billing, user roles and the data views your customers need.</li>
+<li><strong>Background jobs</strong>: scheduled syncs, report emails, imports and exports.</li>
+<li><strong>Databases</strong>: PostgreSQL, MySQL and MongoDB, with Prisma or plain SQL.</li>
+</ul>
+<h2>Simple and reliable</h2>
+<p>The best back end is the one nobody has to think about. I keep the number of services and dependencies small, log what matters, and write short docs so the next developer can run the project in minutes. For a first version, that usually beats a complex setup that is hard to change.</p>
+<h2>How we work</h2>
+<ol>
+<li>You describe what the system should do, or share the repo if it already exists.</li>
+<li>I write a short plan: endpoints, data, third-party services and the first milestone.</li>
+<li>Fixed quote per milestone, built in your repo with a staging deploy.</li>
+<li>Handover with setup notes and API docs.</li>
+</ol>
+===
+Q: Can you connect two tools that do not talk to each other?
+A: Usually yes, if both have an API or webhooks. Tell me the tools and what should happen, and I will check their docs before quoting.
+Q: Where will the app be hosted?
+A: Wherever suits you: Vercel, Railway, Render, a VPS or your company's cloud account. I keep it in your account, not mine.
+Q: Do you also build the front end of the dashboard?
+A: Yes, usually with React or Next.js. See my <a href="/services/react-nextjs-developer/">React and Next.js page</a>.

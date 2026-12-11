@@ -150,3 +150,51 @@
 .bl-in>li:nth-child(2){animation-delay:.04s}.bl-in>li:nth-child(3){animation-delay:.08s}.bl-in>li:nth-child(4){animation-delay:.12s}.bl-in>li:nth-child(5){animation-delay:.16s}.bl-in>li:nth-child(n+6){animation-delay:.2s}
 @keyframes bl-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* service pages (/services/) */
+.sv-grid{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:48px}
+.sv-card{position:relative;display:flex;flex-direction:column;border-radius:22px;background:var(--soft);padding:26px 26px 64px;min-height:190px;transition:background .3s}
+.sv-card:hover{background:#ececee}
+.sv-card h2,.sv-card h3{font-size:21px;line-height:1.25;font-weight:600;letter-spacing:-.02em}
+.sv-card a::after{content:"";position:absolute;inset:0;border-radius:22px}
+.sv-card a:focus-visible{outline:none}.sv-card a:focus-visible::after{outline:2px solid var(--ink);outline-offset:3px}
+.sv-card p{margin-top:10px;font-size:15px;line-height:1.55;color:var(--ink-2)}
+.sv-go{position:absolute;left:26px;bottom:22px;width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;transition:transform .5s var(--ease)}
+.sv-go svg{width:14px;height:14px}
+.sv-card:hover .sv-go{transform:rotate(-45deg)}
+.sv-hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:30px}
+.sv-link{font-size:15px;font-weight:500;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(0,0,0,.3);padding:12px 0}
+.sv-link:hover{text-decoration-color:currentColor}
+.sv-proof{margin-top:64px}
+.sv-proof h2,.sv-faq h2,.sv-more h2{font-size:clamp(24px,2.4vw,32px);letter-spacing:-.03em;line-height:1.15;font-weight:600}
+.sv-rating{margin-top:12px;font-size:15.5px;line-height:1.5;color:var(--ink-2)}
+.sv-rating a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:4px 0}
+.sv-quotes{display:grid;gap:14px;margin-top:24px}
+.sv-quote{border-radius:20px;background:var(--soft);padding:22px 24px}
+.sv-quote blockquote{font-size:17px;line-height:1.55}
+.sv-quote figcaption{margin-top:10px;font-size:14px;color:var(--ink-2)}
+.sv-faq{margin-top:64px}
+.sv-faq details{border-bottom:1px solid var(--line)}
+.sv-faq details:first-of-type{margin-top:16px;border-top:1px solid var(--line)}
+.sv-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font-size:17px;font-weight:600;line-height:1.35}
+.sv-faq summary::-webkit-details-marker{display:none}
+.sv-faq summary i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--soft);position:relative;transition:transform .4s var(--ease)}
+.sv-faq summary i::before{content:"";position:absolute;left:50%;top:45%;width:7px;height:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translate(-50%,-50%) rotate(45deg)}
+.sv-faq details[open] summary i{transform:rotate(180deg)}
+.sv-faq details p{padding:0 0 20px;font-size:16.5px;line-height:1.65;color:var(--ink-2)}
+.sv-faq details p a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.sv-more{margin-top:64px}
+.sv-more ul{margin-top:16px;padding-left:20px;display:grid;gap:8px;font-size:16.5px;line-height:1.5}
+.sv-more a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(0,0,0,.3);display:inline-block;padding:3px 0}
+.sv-more a:hover{text-decoration-color:currentColor}
+.sv-all{margin-top:24px;font-size:15.5px;font-weight:600}
+.sv-all a{text-decoration:underline;text-underline-offset:4px;display:inline-block;padding:8px 0}
+@media (max-width:1099px){.sv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.sv-grid{grid-template-columns:1fr}.sv-card{min-height:0}}
+.ps-cta .sv-cta-btns{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin-top:30px;max-width:none}
+.ps-cta .sv-cta-btns .btn{margin-top:0}
+.sv-cta-alt{color:#fff;font-size:15px;font-weight:500;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.4);padding:12px 0;position:relative}
+.sv-cta-alt:hover{text-decoration-color:#fff}
+.ps-crumbs span[aria-current]{color:var(--ink-2)}
+.ps-crumbs a{display:inline-block;padding:4px 0}
+.ps-crumbs{align-items:center}

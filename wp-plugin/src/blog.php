@@ -96,7 +96,7 @@ function onup_blog_ld_site() {
 	return array(
 		array(
 			'@type' => 'Person', '@id' => home_url( '/#person' ), 'name' => 'Onup Chandra Roy', 'alternateName' => array( 'Onup Roy', 'Onup Chandra Barmon' ),
-			'jobTitle' => 'WordPress Developer', 'url' => home_url( '/' ), 'image' => plugins_url( 'assets/me-800.webp', __FILE__ ),
+			'jobTitle' => 'Senior WordPress and Web Developer', 'url' => home_url( '/' ), 'image' => plugins_url( 'assets/me-800.webp', __FILE__ ),
 			'sameAs' => array_values( array_filter( array_map( function ( $k ) { return onup_portfolio_vals()[ $k ] ?? ''; }, array( 'linkedin', 'github', 'fiverr', 'facebook', 'x' ) ) ) ),
 		),
 		array( '@type' => 'WebSite', '@id' => home_url( '/#website' ), 'url' => home_url( '/' ), 'name' => 'Onup Roy' ),
@@ -115,6 +115,9 @@ function onup_blog_crumbs_ld( $items ) {
 function onup_blog_page( $head, $main, $status = 200 ) {
 	$html = onup_portfolio_render( 'blog.html' );
 	$html = str_replace( array( '%%HEAD%%', '%%MAIN%%' ), array( $head, $main ), $html );
+	if ( ! empty( $GLOBALS['onup_nav_services'] ) ) { // service pages share this shell: mark Services, not Blog, as current
+		$html = str_replace( array( '<a href="/blog/" aria-current="true">', '<a href="/services/">Services' ), array( '<a href="/blog/">', '<a href="/services/" aria-current="true">Services' ), $html );
+	}
 	if ( ! empty( $GLOBALS['onup_seo_capture'] ) ) { throw new Onup_Seo_Capture( $html ); } // admin SEO score reads the page instead of sending it
 	status_header( $status );
 	header( 'Content-Type: text/html; charset=utf-8' );

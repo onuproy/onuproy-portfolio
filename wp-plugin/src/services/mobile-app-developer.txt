@@ -1,0 +1,28 @@
+{"order": 12, "name": "Mobile app development", "short": "iOS and Android apps with React Native or Flutter, plus the API behind them.", "type": "Mobile app development", "kw": "hire app developer", "title": "Hire an App Developer: React Native & Flutter | Onup Roy", "desc": "Hire an app developer for iOS and Android apps built with React Native or Flutter, plus the API and admin panel behind them. Fixed quote per milestone.", "h1": "Hire an app developer for iOS and Android.", "lede": "I build cross-platform mobile apps with React Native and Flutter, so one codebase runs on iPhone and Android. I can also build the back end, the admin panel and the website that go with the app.", "reviews": ["comms", "updates", "reliable"], "related": ["nodejs-developer", "laravel-developer", "react-nextjs-developer"], "posts": ["how-to-brief-a-web-developer"], "cta": "quote", "cta_noun": "app"}
+===
+<h2>What I build</h2>
+<ul>
+<li><strong>Customer apps</strong>: bookings, orders, loyalty, member areas and content apps.</li>
+<li><strong>Companion apps</strong> for an existing website or WooCommerce store, using the same accounts and data.</li>
+<li><strong>Internal apps</strong> for field teams: forms, photos, checklists and offline sync.</li>
+<li><strong>The back end</strong>: API, database, push notifications and an admin panel, with Node.js, Laravel or Firebase.</li>
+<li><strong>Store release</strong>: App Store and Google Play setup, screenshots and review fixes.</li>
+</ul>
+<h2>React Native or Flutter?</h2>
+<p>Both are good. React Native makes sense when you also have a React website and want to share logic and developers. Flutter is strong for apps with custom, animated interfaces. I will recommend one after hearing what the app does and who will maintain it.</p>
+<h2>Start smaller than you think</h2>
+<p>Most first app versions try to do too much. A smaller first release costs less, reaches the stores sooner, and shows you what users actually tap on. I help you cut the list down to that version before I quote.</p>
+<h2>How we work</h2>
+<ol>
+<li>A call to list the screens and the main user journey.</li>
+<li>A fixed quote per milestone: design to screens, core features, back end, store release.</li>
+<li>Test builds on your own phone through TestFlight and Google Play testing after each milestone.</li>
+<li>Release, then a support period for crash fixes and store feedback.</li>
+</ol>
+===
+Q: Do I need a separate app for iPhone and Android?
+A: No. React Native and Flutter build both from one codebase, which usually saves a lot of time and money.
+Q: Who publishes the app in the stores?
+A: The app goes in your own Apple and Google developer accounts, so you own it. I handle the upload and the review process.
+Q: Can my website and app share the same data?
+A: Yes. They can use the same API and user accounts, including a WordPress or WooCommerce site.

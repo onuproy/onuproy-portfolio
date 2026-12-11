@@ -1,0 +1,31 @@
+{"order":2,"name":"WooCommerce development","short":"Online stores with clean product pages, a smooth checkout and fast load times.","type":"WooCommerce development","kw":"WooCommerce developer","title":"Hire a WooCommerce Developer for Your Store | Onup Roy","desc":"WooCommerce developer for new stores, custom features and slow-shop fixes. Clean product pages, a smooth checkout and a fast site on mobile.","h1":"WooCommerce developer for new stores, custom features and speed.","lede":"I build and fix WooCommerce stores: custom product pages, checkout changes, payment and shipping setups, and speed work for shops that got slow as the catalogue grew.","reviews":["comms","fix","reliable"],"related":["wordpress-developer","shopify-developer","website-speed-optimization"],"posts":["woocommerce-speed-optimization","woocommerce-vs-shopify","high-converting-website"],"cta":"quote","cta_noun":"store"}
+===
+<h2>What I do in WooCommerce</h2>
+<ul>
+<li><strong>New stores</strong> from your design or a clean starter, with product, category, cart and checkout pages built to match your brand.</li>
+<li><strong>Custom features</strong>: product options and add-ons, bundles, booking and rental products, gift cards, B2B prices, custom order emails.</li>
+<li><strong>Checkout work</strong>: fewer fields, local payment methods, shipping rules by zone or weight, and tax setup.</li>
+<li><strong>Speed fixes</strong> for stores that slow down with many products, orders or plugins.</li>
+<li><strong>Theme work</strong>: I have built custom e-commerce themes at Coder IT Solution since 2019.</li>
+</ul>
+<p>One store I built is the shop of a handball club in Luxembourg, where members buy club gear next to the team pages. Another is a photographer's site with bookings and gift cards. Both are in <a href="/#work">my portfolio</a>.</p>
+<h2>Why WooCommerce stores get slow, and how I fix it</h2>
+<p>Most slow stores have the same few problems: a heavy theme, too many plugins loading on every page, cart fragments that run on pages without a cart, unoptimised product images and no object cache. I measure first, fix the biggest problem, and measure again, so you see what changed. I wrote up the full process in <a href="/blog/woocommerce-speed-optimization/">this WooCommerce speed guide</a>.</p>
+<h2>How we work</h2>
+<ol>
+<li>You send the store URL or the design and a list of what you need.</li>
+<li>I reply with questions, then a fixed quote and timeline.</li>
+<li>I work on a staging copy, so the live store keeps taking orders while I work.</li>
+<li>We test real orders with test payments before anything goes live.</li>
+</ol>
+<h2>WooCommerce or Shopify?</h2>
+<p>WooCommerce gives you full control and no platform fees. Shopify is simpler to run if you never want to think about hosting. I compare them in <a href="/blog/woocommerce-vs-shopify/">WooCommerce vs Shopify</a>, and I also build <a href="/services/shopify-developer/">Shopify stores</a>.</p>
+===
+Q: Can you move my store to WooCommerce from another platform?
+A: Yes. I move products, categories, customers and orders where the source platform allows it, and I set up redirects so old product URLs keep their Google rankings.
+Q: Can you add a feature without changing my theme?
+A: Usually yes. I add features as a small custom plugin or child theme, so a theme update will not remove them.
+Q: Do you set up payment gateways?
+A: Yes: Stripe, PayPal, and regional gateways that have a WooCommerce plugin. You create the merchant account; I connect and test it.
+Q: How long does a new WooCommerce store take?
+A: It depends on the number of products, the design and the custom features. Large product imports add time. You get a written timeline with the quote.

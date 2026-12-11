@@ -1,0 +1,30 @@
+{"order": 11, "name": "AI integration", "short": "ChatGPT and Claude API features, chatbots on your own content and AI automations.", "type": "AI integration and development", "kw": "hire AI developer", "title": "Hire an AI Developer for ChatGPT & Claude Features | Onup Roy", "desc": "Hire an AI developer to add ChatGPT or Claude API features to your website or app: chatbots that answer from your content, document tools and AI automations.", "h1": "Hire an AI developer to add useful AI to your site or app.", "lede": "I add AI features that do one job well: a support chatbot that answers from your own content, tools that summarise or sort documents, and automations that take repetitive steps off your team. Built on the OpenAI and Anthropic (Claude) APIs.", "reviews": ["comms", "reliable", "updates"], "related": ["fix-ai-built-app", "python-developer", "nodejs-developer"], "posts": ["how-to-brief-a-web-developer"], "cta": "book"}
+===
+<h2>AI features I build</h2>
+<ul>
+<li><strong>Chatbots on your own content</strong>: answers from your docs, FAQ, products or past tickets, with links to the source and a handoff to a human.</li>
+<li><strong>WordPress and WooCommerce AI</strong>: product description drafts, smart search, and support widgets inside your existing site.</li>
+<li><strong>Document tools</strong>: summarise, extract fields from PDFs and emails, classify and route.</li>
+<li><strong>Automations</strong>: AI steps inside your workflows, for example tagging leads or drafting replies for review.</li>
+<li><strong>Internal tools</strong>: a simple interface where your team asks questions about company data, with access rules.</li>
+</ul>
+<h2>Start with one clear job</h2>
+<p>The AI features that last are narrow. They do one job, they show where an answer came from, and a person can step in when the AI is not sure. I start by finding that one job, then build the smallest version, measure it on real questions, and grow it only if it works.</p>
+<h2>Cost and privacy, handled up front</h2>
+<p>AI APIs charge per use, so I estimate the monthly running cost before we build and add limits so a bot cannot run up a surprise bill. Your API keys stay on the server, never in the browser, and I tell you which data is sent to which provider.</p>
+<h2>How we work</h2>
+<ol>
+<li>A free call to find the one task worth automating first.</li>
+<li>A fixed quote for a working first version, plus a running-cost estimate.</li>
+<li>Build, test on your real examples, and adjust.</li>
+<li>Launch with logging, limits and a short guide for your team.</li>
+</ol>
+===
+Q: Which AI models do you use?
+A: Mostly OpenAI (ChatGPT) and Anthropic (Claude) models through their APIs. I pick by task, cost and where your data is allowed to go.
+Q: Can a chatbot answer only from my content?
+A: Yes. It searches your content first and answers from what it finds, with links to the source. When it cannot find an answer, it says so instead of guessing.
+Q: Can you add AI to my WordPress site?
+A: Yes, as a small custom plugin that calls the API from the server, so your key stays private.
+Q: How much does running it cost each month?
+A: It depends on how many questions or documents go through it. I give you an estimate before we build and set a hard monthly limit.
