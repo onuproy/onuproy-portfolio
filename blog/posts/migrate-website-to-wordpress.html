@@ -1,0 +1,185 @@
+<!-- wp:paragraph -->
+<p>Moving to WordPress usually means easier editing, better tools and more control over your site. But a careless move can wipe out years of Google rankings in a week. You can migrate a website to WordPress without losing SEO if you plan the move around one idea: every page Google knows today must still lead somewhere useful tomorrow.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>This is the process I follow, in order. It works whether you are coming from Wix, Squarespace, Joomla, a custom site or an old WordPress build.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Before the move: know what you have</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">1. List every URL that matters</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Start with a full list of your current pages. Three sources together give you almost everything:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Your sitemap</strong>, usually at yoursite.com/sitemap.xml.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Google Search Console</strong>, under Pages and Performance. Export the pages that get clicks and impressions.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>A crawler</strong> such as Screaming Frog (free up to 500 URLs), which finds pages the sitemap forgot.</li>
+<!-- /wp:list-item -->
+</ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Put them in one spreadsheet. Add columns for the page title, meta description, main heading, monthly clicks and links from other sites if you know them.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">2. Mark your most valuable pages</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Sort the list by clicks. On most sites, a small number of pages bring in most of the search traffic. These pages need the most care: same content, same main heading, same title and description, and ideally the same URL.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">3. Save a copy of the old site</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Take a full backup or at least save the HTML of your key pages. Also export your analytics data and note your current rankings for a handful of important search terms. When something drops after launch, you want to compare old and new side by side, not rely on memory.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Build the new site the SEO-safe way</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">4. Keep URLs the same wherever you can</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The safest redirect is the one you never need. WordPress lets you set the permalink structure and the slug of every page and post, so you can often copy the old URLs exactly. If the old blog lived at /blog/post-name/, set WordPress to the same pattern.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">5. Move content, not just design</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Bring over the full text of each page, including the parts that look boring: FAQs, long descriptions, product details. Thin new pages that replace rich old ones are a common reason for ranking drops after a redesign. Keep the image alt text, and keep the internal links between pages. If you merge several old pages into one, make sure the new page covers everything the old ones did, and redirect each old page to it.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">6. Rebuild titles, descriptions and structured data</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Copy each page's title tag and meta description into the new site. If the old site had structured data, such as reviews, products, FAQs or local business details, add the same on the new site. An SEO plugin or a well-built theme can handle this.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">7. Work on a staging copy that Google cannot see</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Build on a staging address, and block it from search engines while you work. In WordPress, that is the "Discourage search engines from indexing this site" box under Settings &gt; Reading, or a password on the whole staging site, which is safer.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Launch day</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">8. Set up 301 redirects for every changed URL</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>For every old URL that changes, add a permanent (301) redirect to the closest new page. Map one to one: the old pricing page goes to the new pricing page, not to the home page. Redirecting everything to the home page is treated much like a missing page and throws away the value of those old links.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>You can add redirects with a redirect plugin, in your server settings or at your host. Test a sample of old URLs from your spreadsheet after launch, and make sure each one lands on the right page in a single step. Update your internal links to the new URLs, and keep the redirects in place for at least a year.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">9. Turn indexing back on</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>This is one of the most common launch mistakes. The staging setting that hides the site from Google gets copied to the live site. Check Settings &gt; Reading right after launch, and look at the page source of your home page for a "noindex" tag.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">10. Tell Google about the new site</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Submit your new sitemap in Search Console and use URL Inspection to request indexing for your most important pages. If the domain itself changed, for example from oldname.com to newname.com, also use the Change of Address tool in Search Console for the old domain.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">The first eight weeks after launch</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">11. Watch for 404 errors and fix them fast</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Check Search Console's Pages report and your redirect plugin's 404 log every few days at first. Every old URL that now shows "not found" needs a redirect. Pages with links from other websites matter most.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">12. Compare traffic page by page</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Compare clicks for your top pages with the same weeks before the move. A small dip in the first weeks is normal while Google processes the changes, and for a small or medium site most pages usually settle within a few weeks if the redirects and content are right. Larger sites take longer. A page that drops sharply and does not recover usually points to a missing redirect, missing content or a changed title.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">13. Check speed and mobile layout</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A new site should be faster, not slower. Run your main templates through <a href="https://pagespeed.web.dev/">PageSpeed Insights</a> and fix anything in the red. My guide to <a href="/blog/core-web-vitals-explained/">Core Web Vitals</a> explains what each score means. My list of <a href="/blog/why-is-my-wordpress-site-slow/">why WordPress sites get slow</a> covers the usual causes.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Quick checklist to migrate a website to WordPress</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>All important old URLs listed, with clicks</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>URLs kept the same where possible</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Full content, titles and descriptions moved</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>301 redirects mapped one to one and tested</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Staging hidden, live site indexable</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>New sitemap submitted, key pages inspected</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>404s and traffic checked weekly for two months</li>
+<!-- /wp:list-item -->
+</ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">When to get help</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>If your site brings in a large share of your leads from Google, the migration is worth doing carefully, even if it takes a little longer. If you want a second pair of eyes on your plan, or someone to handle the move for you, <a href="/book-a-call/">book a free call</a>. If you are still deciding between WordPress and a custom build, read <a href="/blog/wordpress-vs-custom-website/">WordPress vs a custom website</a> first, or see <a href="/blog/wordpress-website-cost/">what a WordPress website costs</a>.</p>
+<!-- /wp:paragraph -->

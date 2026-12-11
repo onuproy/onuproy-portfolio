@@ -1,0 +1,14 @@
+{
+  "title": "Headless WordPress with React: When It Makes Sense",
+  "slug": "headless-wordpress-react",
+  "topic": "custom-development",
+  "excerpt": "How headless WordPress with React works, when it is worth the extra cost, when a classic WordPress site is the better choice, and a middle path many projects miss.",
+  "cover": "blog/covers/headless-wordpress-react.jpg",
+  "cover_alt": "Headless WordPress with React: when it makes sense and when it does not",
+  "acf": {
+    "onup_focus_kw": "headless wordpress",
+    "onup_seo_title": "Headless WordPress with React: When to Use It",
+    "onup_seo_desc": "Headless WordPress with React explained: how it works, when it is worth the cost, when a classic site is better, and a middle path for most projects.",
+    "onup_cta": "book"
+  }
+}

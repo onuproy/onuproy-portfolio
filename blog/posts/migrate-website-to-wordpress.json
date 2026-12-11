@@ -1,0 +1,14 @@
+{
+  "title": "How to Migrate a Website to WordPress Without Losing SEO",
+  "slug": "migrate-website-to-wordpress",
+  "topic": "wordpress",
+  "excerpt": "A step-by-step plan to move your site to WordPress and keep your Google rankings: URL list, redirects, content, launch checks and the first eight weeks.",
+  "cover": "blog/covers/migrate-website-to-wordpress.jpg",
+  "cover_alt": "How to migrate a website to WordPress without losing SEO: URLs, redirects and launch checks",
+  "acf": {
+    "onup_focus_kw": "migrate website to wordpress",
+    "onup_seo_title": "Migrate a Website to WordPress Without Losing SEO",
+    "onup_seo_desc": "How to migrate a website to WordPress without losing SEO: list your URLs, keep content, map 301 redirects, check indexing and watch the first eight weeks.",
+    "onup_cta": "book"
+  }
+}
