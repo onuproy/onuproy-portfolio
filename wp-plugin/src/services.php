@@ -57,7 +57,7 @@ add_action( 'parse_request', function () {
 
 function onup_services_person_ld() {
 	$ld = onup_blog_ld_site();
-		$ld[0]['knowsAbout'] = array( 'WordPress', 'WooCommerce', 'Elementor', 'Shopify', 'Webflow', 'Wix', 'React', 'Next.js', 'Laravel', 'PHP', 'Node.js', 'Python', 'React Native', 'Flutter', 'AI integration', 'Website speed optimization' );
+		$ld[0]['knowsAbout'] = array( 'WordPress', 'WooCommerce', 'Elementor', 'Shopify', 'Webflow', 'Wix', 'React', 'Next.js', 'Laravel', 'PHP', 'Node.js', 'Python', 'React Native', 'Flutter', 'AI integration', 'OpenAI API', 'Claude API', 'AI chatbots', 'Supabase', 'Lovable', 'Bolt', 'Cursor', 'Website speed optimization' );
 	$ld[0]['address']    = array( '@type' => 'PostalAddress', 'addressLocality' => 'Dhaka', 'addressCountry' => 'BD' );
 	return $ld;
 }

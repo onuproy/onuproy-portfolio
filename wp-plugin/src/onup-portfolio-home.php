@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Onup Portfolio Home
  * Description: Serves the portfolio on the front page of onuproy.dev. Text, projects, numbers and links are editable with ACF on the front page (Pages > Home). Keep active: it also serves the Search Console verification file.
- * Version: 3.3.1
+ * Version: 3.3.2
  * Author: Onup Roy
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
@@ -154,8 +154,8 @@ add_action( 'parse_request', function () {
 	if ( 'llms.txt' !== trim( (string) parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' ) ) { return; }
 	header( 'Content-Type: text/plain; charset=utf-8' );
 	$v   = onup_portfolio_vals();
-	$out = "# Onup Roy\n\n> Onup Roy (Onup Chandra Roy, also known as Onup Chandra Barmon) is a freelance web and software developer based in Dhaka, Bangladesh, working with clients worldwide since 2018. 7+ years, 420+ websites built, " . $v['hero_rating'] . ". BSc in Computer Science and Engineering.\n\n";
-	$out .= "## Main pages\n\n- [Home and portfolio](" . home_url( '/' ) . "): selected work, story and contact\n- [Services](" . onup_services_url() . "): every service with details and FAQ\n- [Book a free call](" . home_url( '/book-a-call/' ) . "): 30-minute video consultation\n- [Contact](" . home_url( '/contact/' ) . "): send a project brief\n- [Blog](" . home_url( '/blog/' ) . "): guides on WordPress, speed and hiring a developer\n\n## Services\n\n";
+	$out = "# Onup Roy\n\n> Onup Roy (Onup Chandra Roy, also known as Onup Chandra Barmon) is a senior full-stack developer based in Dhaka, Bangladesh, working with clients worldwide since 2018. He builds and fixes WordPress, WooCommerce, Shopify and Webflow sites, React and Next.js front ends, Laravel, Node.js and Python back ends, React Native and Flutter mobile apps, and AI features (OpenAI and Claude APIs, chatbots, AI search). He also fixes apps built with AI tools like Lovable, Bolt, v0 and Cursor. 7+ years, 420+ websites built, " . $v['hero_rating'] . ". BSc in Computer Science and Engineering.\n\n";
+	$out .= "## Main pages\n\n- [Home and portfolio](" . home_url( '/' ) . "): selected work, story and contact\n- [Services](" . onup_services_url() . "): every service with details and FAQ\n- [Book a free call](" . home_url( '/book-a-call/' ) . "): 30-minute video consultation\n- [Contact](" . home_url( '/contact/' ) . "): send a project brief\n- [Blog](" . home_url( '/blog/' ) . "): guides on WordPress, speed, custom development and hiring a developer\n\n## Services\n\n";
 	foreach ( onup_services_all() as $s ) { $out .= '- [' . $s['name'] . '](' . onup_services_url( $s['slug'] ) . '): ' . $s['short'] . "\n"; }
 	$out .= "\n## Profiles\n\n";
 	foreach ( array( 'Fiverr' => 'fiverr', 'LinkedIn' => 'linkedin', 'GitHub' => 'github' ) as $n => $k ) { if ( ! empty( $v[ $k ] ) ) { $out .= "- [$n](" . $v[ $k ] . ")\n"; } }

@@ -2,13 +2,13 @@
  "seo_title": {
   "label": "Page title (Google + share)",
   "type": "text",
-  "default": "Onup Roy, WordPress Developer: Fast, High-Converting Sites",
+  "default": "Onup Roy | WordPress Developer & Full-Stack Engineer",
   "tab": "SEO"
  },
  "seo_desc": {
   "label": "Meta description",
   "type": "textarea",
-  "default": "WordPress developer with 7+ years and 420+ websites built. Custom themes, WooCommerce stores, Elementor and speed work for fast, high-converting sites.",
+  "default": "WordPress developer and full-stack engineer with 7+ years and 420+ sites built. WordPress, Shopify, React, Laravel, Python, mobile apps and AI integrations.",
   "tab": "SEO"
  },
  "seo_kw": {
@@ -20,7 +20,7 @@
  "hero_h1": {
   "label": "Small top line (this is the H1, keep keywords)",
   "type": "text",
-  "default": "Senior WordPress Developer · Custom Themes, WooCommerce & Elementor",
+  "default": "Senior WordPress Developer & Full-Stack Engineer · Web, Apps & AI",
   "tab": "Hero"
  },
  "hero_headline": {
@@ -164,7 +164,7 @@
  "svc1_text": {
   "label": "Service 1 text",
   "type": "text",
-  "default": "Custom themes built from your design, fast and easy to edit.",
+  "default": "Custom themes from your design, with Elementor or WPBakery when you want easy editing.",
   "tab": "Services"
  },
  "svc2_title": {
@@ -194,13 +194,13 @@
  "svc4_title": {
   "label": "Service 4 title",
   "type": "text",
-  "default": "Elementor & WPBakery",
+  "default": "AI features & fixes",
   "tab": "Services"
  },
  "svc4_text": {
   "label": "Service 4 text",
   "type": "text",
-  "default": "Custom widgets and full site builds, including Divi.",
+  "default": "Chatbots and AI tools with the OpenAI and Claude APIs, plus fixes for apps built with Lovable, Bolt or Cursor.",
   "tab": "Services"
  },
  "svc5_title": {
