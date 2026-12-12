@@ -95,8 +95,8 @@ function onup_blog_head( $a ) {
 function onup_blog_ld_site() {
 	return array(
 		array(
-			'@type' => 'Person', '@id' => home_url( '/#person' ), 'name' => 'Onup Chandra Roy', 'alternateName' => 'Onup Roy',
-			'jobTitle' => 'WordPress Developer', 'url' => home_url( '/' ), 'image' => plugins_url( 'assets/me-800.webp', __FILE__ ),
+			'@type' => 'Person', '@id' => home_url( '/#person' ), 'name' => 'Onup Chandra Roy', 'alternateName' => array( 'Onup Roy', 'Onup Chandra Barmon' ),
+			'jobTitle' => 'Senior WordPress and Full-Stack Developer', 'url' => home_url( '/' ), 'image' => plugins_url( 'assets/me-800.webp', __FILE__ ),
 			'sameAs' => array_values( array_filter( array_map( function ( $k ) { return onup_portfolio_vals()[ $k ] ?? ''; }, array( 'linkedin', 'github', 'fiverr', 'facebook', 'x' ) ) ) ),
 		),
 		array( '@type' => 'WebSite', '@id' => home_url( '/#website' ), 'url' => home_url( '/' ), 'name' => 'Onup Roy' ),
@@ -115,6 +115,9 @@ function onup_blog_crumbs_ld( $items ) {
 function onup_blog_page( $head, $main, $status = 200 ) {
 	$html = onup_portfolio_render( 'blog.html' );
 	$html = str_replace( array( '%%HEAD%%', '%%MAIN%%' ), array( $head, $main ), $html );
+	if ( ! empty( $GLOBALS['onup_nav_services'] ) ) { // service pages share this shell: mark Services, not Blog, as current
+		$html = str_replace( array( '<a href="/blog/" aria-current="true">', '<a href="/services/">Services' ), array( '<a href="/blog/">', '<a href="/services/" aria-current="true">Services' ), $html );
+	}
 	if ( ! empty( $GLOBALS['onup_seo_capture'] ) ) { throw new Onup_Seo_Capture( $html ); } // admin SEO score reads the page instead of sending it
 	status_header( $status );
 	header( 'Content-Type: text/html; charset=utf-8' );
@@ -462,6 +465,7 @@ function onup_blog_post( $post ) {
 		. $meta . '</header>'
 		. $cover
 		. '<div class="ps-body">' . $toc_html . '<div class="prose">' . $body . '</div>'
+		. onup_blog_service_box( $post, $topic )
 		. '<div class="ps-author"><img src="%%ASSETS%%me-128.webp" width="64" height="64" loading="lazy" decoding="async" alt=""><div><b>Onup Roy</b><p>' . esc_html( $v['blog_author_bio'] ) . '</p></div></div>'
 		. '<p class="ps-share"><span>Share:</span>'
 		. '<a href="https://www.linkedin.com/sharing/share-offsite/?url=' . $share . '" target="_blank" rel="noopener">LinkedIn</a>'
@@ -474,6 +478,22 @@ function onup_blog_post( $post ) {
 	}
 	wp_reset_postdata();
 	onup_blog_page( $head, onup_blog_assets( $main ) );
+}
+
+// "Need help with this?" box linking the post to the matching service page.
+function onup_blog_service_box( $post, $topic ) {
+	if ( ! function_exists( 'onup_services_all' ) ) { return ''; }
+	$by_post  = array(
+		'laravel-vs-wordpress' => 'laravel-developer', 'headless-wordpress-react' => 'react-nextjs-developer', 'woocommerce-vs-shopify' => 'shopify-developer',
+		'migrate-website-to-wordpress' => 'cms-developer', 'wordpress-vs-custom-website' => 'laravel-developer', 'hire-freelance-wordpress-developer-or-agency' => 'web-developer-bangladesh',
+		'wordpress-website-cost' => 'wordpress-developer', 'wordpress-maintenance-cost' => 'wordpress-developer', 'high-converting-website' => 'wordpress-developer',
+	);
+	$by_topic = array( 'wordpress' => 'wordpress-developer', 'woocommerce' => 'woocommerce-developer', 'web-performance' => 'website-speed-optimization', 'custom-development' => 'react-nextjs-developer', 'hiring-a-developer' => 'wordpress-developer' );
+	$slug = $by_post[ $post->post_name ] ?? ( $topic ? ( $by_topic[ $topic->slug ] ?? '' ) : '' );
+	$all  = onup_services_all();
+	if ( ! isset( $all[ $slug ] ) ) { return ''; }
+	$s = $all[ $slug ];
+	return '<aside class="ps-svc"><p class="ps-svc-k">Need help with this?</p><p><a href="' . esc_url( onup_services_url( $slug ) ) . '">' . esc_html( $s['name'] ) . '</a>: ' . esc_html( $s['short'] ) . '</p></aside>';
 }
 
 /* ───────── RSS: /blog/feed/ ───────── */

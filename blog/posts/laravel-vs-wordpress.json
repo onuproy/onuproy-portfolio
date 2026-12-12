@@ -1,0 +1,14 @@
+{
+  "title": "Laravel vs WordPress for a Business Web App",
+  "slug": "laravel-vs-wordpress",
+  "topic": "custom-development",
+  "excerpt": "Laravel vs WordPress for a business web app: what each one is built for, cost and timeline, security, a hybrid option, and questions to help you decide.",
+  "cover": "blog/covers/laravel-vs-wordpress.jpg",
+  "cover_alt": "Laravel vs WordPress for a business web app: which one to choose",
+  "acf": {
+    "onup_focus_kw": "laravel vs wordpress",
+    "onup_seo_title": "Laravel vs WordPress for a Business Web App",
+    "onup_seo_desc": "Laravel vs WordPress for a business web app: what each is built for, cost and timeline, security, the hybrid option, and how to choose for your project.",
+    "onup_cta": "book"
+  }
+}

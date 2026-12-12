@@ -1,0 +1,30 @@
+{"order":7,"name":"Laravel and custom PHP development","short":"Custom web apps, portals and back ends built with Laravel and PHP.","type":"Laravel and PHP web application development","kw":"hire Laravel developer","title":"Hire a Laravel Developer for Custom Web Apps | Onup Roy","desc":"Hire a Laravel developer for custom web apps, client portals, booking systems and APIs, or to fix and update an older PHP project. Clear scope, fixed quote.","h1":"Hire a Laravel developer for your custom web app.","lede":"When a website turns into software, with logins, roles, payments and workflows, I build it in Laravel. I also take over older PHP projects that need fixes, updates or a careful move to a modern stack.","reviews":["lux","redo","reliable"],"related":["nodejs-developer","react-nextjs-developer","python-developer"],"posts":["laravel-vs-wordpress","wordpress-vs-custom-website","how-to-brief-a-web-developer"],"cta":"quote","cta_noun":"app"}
+===
+<h2>What I build with Laravel</h2>
+<ul>
+<li><strong>Client portals and dashboards</strong> with user accounts, roles and file uploads.</li>
+<li><strong>Booking, quote and order systems</strong> that fit how your business actually works.</li>
+<li><strong>REST APIs</strong> for mobile apps and front ends in React or Next.js.</li>
+<li><strong>Payments and subscriptions</strong> with Stripe and Laravel Cashier.</li>
+<li><strong>Admin panels</strong> with Filament or a custom interface.</li>
+<li><strong>Legacy PHP rescue</strong>: old code updated to a supported PHP version, security holes closed, and slow queries fixed.</li>
+</ul>
+<h2>Laravel or WordPress?</h2>
+<p>If most of your site is content with a few extras, WordPress is cheaper and faster to launch. If the core of the project is data and logic, Laravel is cleaner and easier to grow. I wrote the full comparison in <a href="/blog/laravel-vs-wordpress/">Laravel vs WordPress</a>.</p>
+<h2>How a custom app project runs</h2>
+<ol>
+<li><strong>Scope first.</strong> We list the users, what each one can do, and what is in version one. A clear list is the best way to control cost.</li>
+<li><strong>Quote and milestones.</strong> Fixed price per milestone, so you pay for working parts, not promises.</li>
+<li><strong>Build in your repo.</strong> Small commits, a staging server, and a demo at each milestone.</li>
+<li><strong>Handover.</strong> Setup notes, environment details and a short video, so another developer could take over if you ever need one.</li>
+</ol>
+<p>Not sure how to describe your project? My guide on <a href="/blog/how-to-brief-a-web-developer/">how to brief a web developer</a> helps you get a better quote from anyone, not only me.</p>
+===
+Q: Can you work on my existing Laravel project?
+A: Yes. I read the code first, run it locally, and send a short report on what I found before changing anything.
+Q: Which Laravel and PHP versions do you use?
+A: Current supported versions for new projects. For older projects I plan the upgrade in steps, with tests where they matter most.
+Q: Who owns the code?
+A: You do. The code lives in your Git repository and on your server from the start.
+Q: Can you also build the front end?
+A: Yes, with Blade and Livewire, or with React or Next.js when the project needs a richer interface.

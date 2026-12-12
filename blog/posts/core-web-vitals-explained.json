@@ -1,0 +1,14 @@
+{
+  "title": "Core Web Vitals Explained for Business Owners",
+  "slug": "core-web-vitals-explained",
+  "topic": "web-performance",
+  "excerpt": "LCP, INP and CLS in plain words: what each one measures, what a good score is, where to find yours and what usually fixes them.",
+  "cover": "blog/covers/core-web-vitals-explained.jpg",
+  "cover_alt": "Core Web Vitals explained: LCP, INP and CLS for business owners",
+  "acf": {
+    "onup_focus_kw": "core web vitals explained",
+    "onup_seo_title": "Core Web Vitals Explained for Business Owners",
+    "onup_seo_desc": "Core Web Vitals explained in plain words: what LCP, INP and CLS measure, what a good score is, where to check yours and what usually fixes each one.",
+    "onup_cta": "book"
+  }
+}

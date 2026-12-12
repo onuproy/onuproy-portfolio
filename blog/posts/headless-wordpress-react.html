@@ -1,0 +1,218 @@
+<!-- wp:paragraph -->
+<p>Headless WordPress with React means WordPress stores and manages your content, while a separate React front end shows it to visitors. It is a popular idea, and for some projects it is the right one. For many business sites, though, it adds cost and complexity without a clear payoff.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>This guide explains how a headless setup works, when it makes sense, when it does not, and what it changes for your budget and your team. I build both classic WordPress sites and React front ends, so the aim here is a fair comparison, not a sales pitch for either.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What "headless" actually means</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A normal WordPress site does two jobs. It stores your pages, posts and products in the admin, and it turns them into the HTML pages visitors see, using a theme.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>A headless setup splits those jobs. WordPress keeps the first job only. Your editors still log in to the familiar dashboard and write content there. The second job moves to a separate application, usually built with React and a framework such as Next.js. That application asks WordPress for content through an API and builds the pages itself.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>WordPress offers two common ways to share content:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>The built-in <strong>REST API</strong>, which has been part of WordPress core since version 4.7.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>GraphQL</strong>, usually added with the free WPGraphQL plugin, which lets the front end ask for exactly the fields it needs.</li>
+<!-- /wp:list-item -->
+</ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>The "head" in headless is the theme layer. You remove it and replace it with your own front end.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">How the pieces fit together</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A typical headless project has three parts:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li><strong>WordPress</strong> on normal hosting, used only as the content admin and the API.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>A React front end</strong>, often Next.js, hosted on a platform such as Vercel, Netlify or your own server.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>The connection</strong> between them: API calls, plus a way to rebuild or refresh pages when content changes.</li>
+<!-- /wp:list-item -->
+</ol>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Pages can be built ahead of time and served as static files, built on each request, or a mix of both. Next.js supports all of these, which is one reason it is so common in headless projects.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">When headless WordPress makes sense</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Headless is worth the extra work when at least one of these is true.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">You need one content source for several channels</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>If the same content feeds a website, a mobile app, a kiosk screen or a partner's site, a headless setup lets every channel pull from one place. Editors write once, and each channel shows the content its own way.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">The front end is really an application</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Some projects need dashboards, live filters, logged-in areas or complex interactions that feel more like an app than a website. React is built for that kind of interface. WordPress can still manage the marketing pages and blog behind it.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">You already have a React team</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>If your developers work in React every day, a headless setup lets them use the tools they know, while your marketing team keeps an editor they already understand.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">You want to keep WordPress out of public view</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>With a static or server-rendered front end, the WordPress admin can sit on a separate domain that visitors never touch. This reduces how much of WordPress is exposed to the public internet. It does not remove the need to keep WordPress updated.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">When it does not make sense</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>For a typical business site with a home page, service pages, a blog and a contact form, headless usually costs more than it returns.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Plugins stop working on the front end</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Many WordPress plugins add features by printing HTML through the theme: form builders, sliders, popups, SEO meta tags, cookie banners. In a headless setup there is no theme, so those features must be rebuilt in React or replaced with other services. Page builders such as Elementor are built around the theme, so their layouts do not carry over to a React front end without awkward workarounds.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Editors lose the live preview</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Classic WordPress shows editors exactly what a page will look like. Headless setups need extra work to offer a proper preview, and some never get one. That can slow content teams down more than any speed gain helps.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">You run two systems instead of one</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Two codebases, two hosting accounts, two sets of updates and two places where something can break. A small change, such as adding a new block type, often needs a developer on both sides.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Speed is not automatic</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A headless site can be very fast, but so can a well-built classic WordPress site. I explain how in my post on <a href="/blog/wordpress-pagespeed-100/">reaching a PageSpeed score of 100 on WordPress</a>. A heavy React bundle can even make a headless site slower on phones. Speed comes from careful building, not from the architecture alone.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Cost and team comparison</h2>
+<!-- /wp:heading -->
+
+<!-- wp:table {"hasFixedLayout":true} -->
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><th>Factor</th><th>Classic WordPress</th><th>Headless WordPress with React</th></tr></thead><tbody><tr><td>Build cost</td><td>Lower</td><td>Usually much higher</td></tr><tr><td>Skills needed</td><td>WordPress, PHP, CSS</td><td>WordPress, React, a framework, hosting setup</td></tr><tr><td>Plugins on the front end</td><td>Work as normal</td><td>Must be rebuilt or replaced</td></tr><tr><td>Editor preview</td><td>Built in</td><td>Needs extra work</td></tr><tr><td>Hosting</td><td>One server</td><td>WordPress host plus front-end host</td></tr><tr><td>Best for</td><td>Most business sites, blogs, stores</td><td>Apps, multi-channel content, React teams</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:paragraph -->
+<p>If you are still deciding between WordPress and a fully custom build, my comparison of <a href="/blog/wordpress-vs-custom-website/">WordPress and custom websites</a> covers that wider choice.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What about WooCommerce?</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Headless WooCommerce is possible, using the Store API or WPGraphQL extensions. It is also one of the harder versions of headless. The Store API covers cart and checkout, but many payment gateways, shipping tools and store plugins still expect a normal theme. Unless you have a clear reason and a budget to match, a fast classic WooCommerce store is usually the better choice for a small or medium shop.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">A middle path: React inside WordPress</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>You do not have to pick one side. The WordPress block editor is built with React, and a developer can add React-powered parts, such as a calculator, a filter or a booking widget, inside a normal WordPress page. You keep themes, plugins and live preview, and still get an app-like feature where you need it. For many projects this gives most of the benefit at a fraction of the cost.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Questions to ask before going headless</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Which plugins do we rely on, and what replaces them on the front end?</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>How will editors preview content before publishing?</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Who maintains the front end after launch, and what does that cost per month?</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>What exactly does headless give us that a fast classic site cannot?</li>
+<!-- /wp:list-item -->
+</ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>If the last question does not have a clear answer, a classic WordPress site is probably the right call. You can read the official <a href="https://developer.wordpress.org/rest-api/">WordPress REST API handbook</a> to see what the API offers out of the box.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Summary</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Headless WordPress with React keeps WordPress as the content admin and moves the front end to a separate React app.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>It makes sense for multi-channel content, app-like front ends and teams that already work in React.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>For typical business sites it often costs more, breaks many plugins and makes editing harder.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Adding React features inside a normal WordPress site is a strong middle path.</li>
+<!-- /wp:list-item -->
+</ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Not sure which setup fits your project? <a href="/book-a-call/">Book a free call</a> and we can talk through your goals, your team and your budget before you commit to an architecture.</p>
+<!-- /wp:paragraph -->

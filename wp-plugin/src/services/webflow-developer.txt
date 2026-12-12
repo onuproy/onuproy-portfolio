@@ -1,0 +1,30 @@
+{"order":4,"name":"Webflow development","short":"Responsive Webflow sites with a tidy CMS and reusable components.","type":"Webflow development","kw":"hire Webflow developer","title":"Hire a Webflow Developer | Figma to Webflow | Onup Roy","desc":"Hire a Webflow developer to turn your Figma design into a fast, responsive Webflow site with a clean class system, CMS collections and smooth interactions.","h1":"Hire a Webflow developer for a clean, easy-to-edit site.","lede":"I build Webflow sites from Figma designs with a tidy class system, CMS collections your team can fill in, and interactions that do not slow the page down.","reviews":["figma","pixel","updates"],"related":["cms-developer","wordpress-developer","react-nextjs-developer"],"posts":["high-converting-website","how-to-brief-a-web-developer"],"cta":"book"}
+===
+<h2>What I build in Webflow</h2>
+<ul>
+<li><strong>Figma to Webflow</strong>: marketing sites and landing pages built to match the design on every breakpoint.</li>
+<li><strong>CMS setups</strong>: blog, team, case study and job collections with templates your editors can use without help.</li>
+<li><strong>Interactions</strong>: scroll and hover effects that feel smooth and stay light.</li>
+<li><strong>Cleanups</strong>: messy class names, broken layouts on mobile, and slow pages on sites someone else built.</li>
+<li><strong>Moves</strong> to or from Webflow, with redirects so you keep your search rankings.</li>
+</ul>
+<h2>A clean class system</h2>
+<p>A Webflow site gets hard to change when every element has its own one-off class. I use a small, named system of utility and component classes, so a new page is mostly assembled from parts that already exist. That keeps the site consistent and easier to maintain.</p>
+<h2>How we work</h2>
+<ol>
+<li>You send the Figma file and tell me which pages and CMS items you need.</li>
+<li>I reply with questions and a fixed quote.</li>
+<li>I build in your Webflow workspace or mine and share a staging link.</li>
+<li>We review on real phones, then publish and connect your domain.</li>
+</ol>
+<h2>Webflow or WordPress?</h2>
+<p>Webflow suits marketing sites where design matters and the team wants visual editing. WordPress is the better fit for a large store, complex membership rules or a site that needs many plugins.</p>
+===
+Q: Do you design in Webflow too?
+A: I build from your design. If you do not have one, I can work from a reference site you like and your brand guide.
+Q: Can you fix a Webflow site someone else built?
+A: Yes. I start with a short audit of classes, CMS and performance, then fix the parts that cause the most trouble first.
+Q: Will my team be able to edit the site?
+A: Yes. Content goes into CMS collections and Webflow's edit mode, so text and images can change without touching the layout.
+Q: Do you work with Wix, Framer or Squarespace as well?
+A: Yes. See my <a href="/services/cms-developer/">CMS and website builder page</a> for those.

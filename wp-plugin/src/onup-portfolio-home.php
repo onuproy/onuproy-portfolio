@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Onup Portfolio Home
  * Description: Serves the portfolio on the front page of onuproy.dev. Text, projects, numbers and links are editable with ACF on the front page (Pages > Home). Keep active: it also serves the Search Console verification file.
- * Version: 3.2.1
+ * Version: 3.3.2
  * Author: Onup Roy
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
@@ -146,6 +146,23 @@ require_once __DIR__ . '/seo-score.php';
 // Blog at /blog/ (index, topics, posts, RSS, SEO fields).
 require_once __DIR__ . '/blog.php';
 
+// Service pages at /services/ and /services/<slug>/.
+require_once __DIR__ . '/services.php';
+
+// /llms.txt: a plain summary of who Onup is and what each page covers, for AI assistants.
+add_action( 'parse_request', function () {
+	if ( 'llms.txt' !== trim( (string) parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' ) ) { return; }
+	header( 'Content-Type: text/plain; charset=utf-8' );
+	$v   = onup_portfolio_vals();
+	$out = "# Onup Roy\n\n> Onup Roy (Onup Chandra Roy, also known as Onup Chandra Barmon) is a senior full-stack developer based in Dhaka, Bangladesh, working with clients worldwide since 2018. He builds and fixes WordPress, WooCommerce, Shopify and Webflow sites, React and Next.js front ends, Laravel, Node.js and Python back ends, React Native and Flutter mobile apps, and AI features (OpenAI and Claude APIs, chatbots, AI search). He also fixes apps built with AI tools like Lovable, Bolt, v0 and Cursor. 7+ years, 420+ websites built, " . $v['hero_rating'] . ". BSc in Computer Science and Engineering.\n\n";
+	$out .= "## Main pages\n\n- [Home and portfolio](" . home_url( '/' ) . "): selected work, story and contact\n- [Services](" . onup_services_url() . "): every service with details and FAQ\n- [Book a free call](" . home_url( '/book-a-call/' ) . "): 30-minute video consultation\n- [Contact](" . home_url( '/contact/' ) . "): send a project brief\n- [Blog](" . home_url( '/blog/' ) . "): guides on WordPress, speed, custom development and hiring a developer\n\n## Services\n\n";
+	foreach ( onup_services_all() as $s ) { $out .= '- [' . $s['name'] . '](' . onup_services_url( $s['slug'] ) . '): ' . $s['short'] . "\n"; }
+	$out .= "\n## Profiles\n\n";
+	foreach ( array( 'Fiverr' => 'fiverr', 'LinkedIn' => 'linkedin', 'GitHub' => 'github' ) as $n => $k ) { if ( ! empty( $v[ $k ] ) ) { $out .= "- [$n](" . $v[ $k ] . ")\n"; } }
+	echo $out; // phpcs:ignore -- plain text.
+	exit;
+}, 0 );
+
 // Our own sitemap at /sitemap.xml instead of the WordPress one.
 add_filter( 'wp_sitemaps_enabled', '__return_false' );
 add_action( 'parse_request', function () {
@@ -153,7 +170,7 @@ add_action( 'parse_request', function () {
 	if ( 'sitemap.xml' !== $path ) { return; }
 	header( 'Content-Type: application/xml; charset=utf-8' );
 	// Static pages from sitemap.xml, then the blog, its topics and every post.
-	echo str_replace( '</urlset>', onup_blog_sitemap_urls() . '</urlset>', file_get_contents( __DIR__ . '/sitemap.xml' ) ); // phpcs:ignore
+	echo str_replace( '</urlset>', onup_services_sitemap_urls() . onup_blog_sitemap_urls() . '</urlset>', file_get_contents( __DIR__ . '/sitemap.xml' ) ); // phpcs:ignore
 	exit;
 }, 0 );
 add_filter( 'redirect_canonical', function ( $url ) {

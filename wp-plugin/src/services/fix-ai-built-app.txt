@@ -1,0 +1,30 @@
+{"order": 10, "name": "Fix apps built with AI tools", "short": "Lovable, Bolt, v0, Replit or Cursor project broken or stuck? I fix it and make it ready to launch.", "type": "Debugging and fixing AI-generated code", "kw": "fix AI built app", "title": "Fix Your AI-Built App: Lovable, Bolt, Cursor | Onup Roy", "desc": "Your Lovable, Bolt, v0, Replit or Cursor app works in the demo but breaks in real use? I read the code, fix the bugs and get it ready to launch.", "h1": "Fix your AI-built app and get it ready to launch.", "lede": "AI tools can get an app to a working demo in a day. The last part, where logins, payments, data and edge cases have to work for real users, is where many projects get stuck. That last part is what I fix.", "reviews": ["lux", "redo", "comms"], "related": ["react-nextjs-developer", "nodejs-developer", "ai-integration"], "posts": ["how-to-brief-a-web-developer", "core-web-vitals-explained"], "cta": "book", "cta_noun": "app"}
+===
+<h2>Problems I fix in AI-generated projects</h2>
+<ul>
+<li><strong>The AI keeps breaking one thing while fixing another.</strong> I read the code as a whole and fix the cause, not the symptom.</li>
+<li><strong>Login, roles and data leaks.</strong> Missing access rules, open database tables (for example Supabase without row level security) and API keys shipped to the browser.</li>
+<li><strong>Payments that do not quite work</strong>: Stripe webhooks, failed renewals, users who paid but did not get access.</li>
+<li><strong>Deploy problems</strong>: it runs in the tool but not on Vercel, Netlify or your server.</li>
+<li><strong>Slow, messy front ends</strong>: duplicated components, huge bundles, layouts that break on phones.</li>
+<li><strong>WordPress code from ChatGPT</strong> that took the site down or conflicts with other plugins.</li>
+</ul>
+<p>I work with projects from Lovable, Bolt, v0, Replit, Cursor, Windsurf, Claude and ChatGPT. Most of them are React, Next.js, Node.js, Supabase or WordPress, which are stacks I work in.</p>
+<h2>How a rescue works</h2>
+<ol>
+<li><strong>Short audit.</strong> You give me access to the code (GitHub export is ideal). I run it, read it and send a plain-English list: what is broken, what is risky, and what is fine.</li>
+<li><strong>Fixed quote.</strong> You choose which items to fix now. Security problems go first.</li>
+<li><strong>Fix in small steps.</strong> Each fix is a separate commit, so you can see what changed and keep using your AI tool afterwards if you want.</li>
+<li><strong>Launch checklist.</strong> Environment variables, backups, error logging and a test of the main user flows before real users arrive.</li>
+</ol>
+<h2>You keep your tool and your code</h2>
+<p>I am not against AI tools. I use them in my own work. The point is that someone has to understand the code before it handles real customers and real money. After a rescue you keep the project in the same tool and repo, just on a base that does not fall over.</p>
+===
+Q: Do I have to stop using Lovable, Bolt or Cursor after you fix it?
+A: No. I keep the structure your tool expects where possible, so you can keep building with it. I will point out the parts that are safer to change by hand.
+Q: How do I give you access to my AI-built project?
+A: The easiest way is to connect the project to GitHub and add me to the repository. For Supabase, invite me to your organization with the Developer role. For Firebase, add me to the project with an editor role you can remove later.
+Q: Is my app secure if it works fine?
+A: Not always. The most common problem I see is a database that any logged-in user, or anyone at all, can read. The audit checks this first.
+Q: What if the code is too far gone?
+A: Sometimes rebuilding a few core parts is cheaper than patching them. If that is the case, the audit will say so, with the cost of both options.
