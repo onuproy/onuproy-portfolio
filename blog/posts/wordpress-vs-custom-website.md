@@ -83,4 +83,6 @@ Write the answers down before you talk to any developer, or read [freelancer or 
 
 If your answers are mostly about content and editing, start with WordPress. If they are mostly about logic, data and user accounts, talk to a developer about a custom build.
 
+If you are also looking at a hosted builder, my [Webflow vs WordPress comparison](/blog/webflow-vs-wordpress/) covers cost, ownership and when each one fits.
+
 Not sure which way to go? Send me a short brief through the [contact page](/contact/). I will recommend the simplest setup that does the job and give you a clear price for it.
