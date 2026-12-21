@@ -51,7 +51,7 @@ This confuses many site owners. The lab test in PageSpeed Insights runs once, on
 
 A page can score 95 in the lab and still fail in the field, for example when real visitors are on older phones. It can also score 70 in the lab and pass in the field. When you have field data, trust it first. Use the lab test to find what to fix.
 
-## What usually fixes each one
+## Core Web Vitals optimization: what fixes each one
 
 | Problem | Usual fixes |
 |---|---|
@@ -65,8 +65,24 @@ For a full list in the order I work through it, see [why is my WordPress site sl
 
 Field data covers the last 28 days, so improvements show up slowly. After a fix, expect two to four weeks before the Search Console report changes. Do not undo a good change because the report has not moved after a few days. Keep a short note of what you changed and when, so you can match it to the report later.
 
+## Core Web Vitals questions
+
+### What are Core Web Vitals?
+
+Core Web Vitals are three measurements from Google of how a page feels to real visitors: LCP for loading speed, INP for how fast the page reacts, and CLS for how stable the layout is. Google collects them from Chrome users who visit your site.
+
+### Do Core Web Vitals affect SEO?
+
+Yes, but they are one signal among many. Google uses them in its ranking systems, and it also says a good page experience does not replace relevant, helpful content. A fast page with weak content will not outrank a slower page that answers the question better.
+
+### What does Core Web Vitals optimisation involve?
+
+Optimisation (or optimization, in US spelling) means fixing what slows each metric down: a heavy hero image or slow server for LCP, too much JavaScript for INP, and images or ads without reserved space for CLS. On WordPress it usually also means fewer plugins and a lighter theme or page builder setup.
+
 ## A realistic goal
 
 Aim for all three metrics in the green on mobile for your most important pages: the home page, your main service or product pages and your contact page. That is enough for most businesses. A perfect 100 lab score is a nice bonus, and you can see what it takes in [how I got this site to PageSpeed 100](/blog/wordpress-pagespeed-100/), but it is not required.
+
+If you would rather hand the work over, my [website speed optimization service](/services/website-speed-optimization/) covers Core Web Vitals on WordPress, WooCommerce and custom sites.
 
 Not sure what your numbers mean for your site? [Book a free call](/book-a-call/) and we will go through your report together.

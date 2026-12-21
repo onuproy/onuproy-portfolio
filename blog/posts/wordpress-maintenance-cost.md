@@ -2,7 +2,7 @@ A WordPress site is not finished on launch day. Plugins, themes and WordPress it
 
 This guide explains what WordPress maintenance includes, what WordPress maintenance cost looks like in real numbers, and how to decide between doing it yourself, paying your host or hiring a developer. If you want the full price picture for a new site, my guide to [WordPress website cost](/blog/wordpress-website-cost/) covers the build itself.
 
-## What WordPress maintenance includes
+## What a monthly WordPress maintenance plan includes
 
 A proper maintenance plan covers six areas. Cheap plans often cover only the first one.
 
@@ -32,7 +32,7 @@ Updating a price, adding a team member, swapping a photo. Many plans include a s
 
 Ask how unused time is handled. Some plans let unused minutes roll over to the next month, others reset them. If you rarely need changes, a plan with fewer included hours and a lower price may suit you better.
 
-## What WordPress maintenance costs
+## WordPress maintenance cost per month
 
 These are typical monthly ranges for small and medium business sites. Your price depends on the size of the site, how many plugins it uses and how fast you need responses.
 
@@ -76,11 +76,31 @@ Nothing, for a while. Then usually one of three things: a plugin with a known se
 
 A hacked site is the most expensive of the three. Clean-up can take anything from a few hours to several days, Google may show a "This site may be hacked" warning in search results until it is fixed, and some hosts suspend the account until the malware is gone. Many visitors who see that warning will not click through, and some will not come back. Compared with that, a monthly routine or a modest care plan is a small and predictable cost.
 
+## WordPress maintenance questions
+
+### How much does WordPress maintenance cost per month?
+
+For a typical business site, a freelancer care plan costs about $25 to $200 a month, and an agency plan about $100 to $500 or more. Stores, large sites and plans with fast response times sit at the top of those ranges.
+
+### What is in a monthly WordPress maintenance package?
+
+A good package covers tested updates, daily off-site backups, security scans, uptime and form checks, a speed check, and a set amount of time for small changes. If a package only lists "automatic updates", it is missing most of the work.
+
+### How often should a WordPress site be updated?
+
+Check for updates at least once a month, and apply security fixes within a few days of their release. Test each update on a staging copy first if the site takes payments or bookings.
+
+### Is a WordPress maintenance plan worth the cost?
+
+Work out what one day of your site being broken would cost you in lost leads or sales. If that is more than a few months of a care plan, the plan pays for itself. For a small brochure site with few plugins, a monthly routine you do yourself can be enough.
+
 ## Summary
 
 - Maintenance covers updates, backups, security, uptime and form checks, speed and small changes.
 - Expect roughly $25 to $200 a month for a freelancer care plan on a typical business site, more for stores and agencies.
 - Doing it yourself works for simple sites if you follow a monthly routine.
 - Whatever you choose, make sure updates are tested and backups can be restored.
+
+If you need a developer to fix or improve your WordPress site, see my [WordPress development services](/services/wordpress-developer/).
 
 Not sure what your site needs? [Book a free call](/book-a-call/) and I will tell you honestly whether a care plan makes sense for you, or whether a simple routine is enough.
