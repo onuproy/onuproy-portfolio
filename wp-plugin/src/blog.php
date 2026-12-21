@@ -484,7 +484,7 @@ function onup_blog_post( $post ) {
 function onup_blog_service_box( $post, $topic ) {
 	if ( ! function_exists( 'onup_services_all' ) ) { return ''; }
 	$by_post  = array(
-		'laravel-vs-wordpress' => 'laravel-developer', 'headless-wordpress-react' => 'react-nextjs-developer', 'woocommerce-vs-shopify' => 'shopify-developer',
+		'fix-ai-generated-app' => 'fix-ai-built-app', 'laravel-vs-wordpress' => 'laravel-developer', 'headless-wordpress-react' => 'react-nextjs-developer', 'woocommerce-vs-shopify' => 'shopify-developer',
 		'migrate-website-to-wordpress' => 'cms-developer', 'wordpress-vs-custom-website' => 'laravel-developer', 'hire-freelance-wordpress-developer-or-agency' => 'web-developer-bangladesh',
 		'wordpress-website-cost' => 'wordpress-developer', 'wordpress-maintenance-cost' => 'wordpress-developer', 'high-converting-website' => 'wordpress-developer',
 	);

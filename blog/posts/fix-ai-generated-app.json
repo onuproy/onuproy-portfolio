@@ -1,0 +1,14 @@
+{
+  "title": "How to Fix an AI-Generated App That Stopped Working",
+  "slug": "fix-ai-generated-app",
+  "topic": "custom-development",
+  "excerpt": "A step-by-step way to fix an app built with Lovable, Bolt, v0, Replit or Cursor, plus the problems that break AI-generated apps most often.",
+  "cover": "blog/covers/fix-ai-generated-app.jpg",
+  "cover_alt": "Blog cover: Fix an AI-generated app, with tags for errors, database rules, keys and deploys",
+  "acf": {
+    "onup_focus_kw": "fix ai generated app",
+    "onup_seo_title": "How to Fix an AI-Generated App (Step by Step)",
+    "onup_seo_desc": "How to fix an AI-generated app from Lovable, Bolt, v0 or Cursor: find the real error, roll back safely, and fix data leaks, keys, payments and deploys.",
+    "onup_cta": "book"
+  }
+}
