@@ -1,0 +1,35 @@
+{"order": 15, "name": "Website migration", "short": "Move your site to WordPress or a new host without losing your search rankings.", "type": "Website migration and replatforming", "kw": "website migration service", "title": "Website Migration Service to WordPress | Onup Roy", "desc": "A website migration service that moves your site to WordPress from Wix, Squarespace, Webflow or an AI builder, with 301 redirects to protect your SEO.", "h1": "A website migration service that keeps your SEO intact.", "lede": "Moving a site is easy. Moving it without losing traffic is the hard part. I move sites to WordPress or to a new host with a full URL map, 301 redirects and checks after launch, so search engines and visitors find everything where they expect it.", "reviews": ["fussy", "reliable", "fix"], "related": ["cms-developer", "wordpress-developer", "fix-ai-built-app"], "posts": ["migrate-website-to-wordpress", "webflow-vs-wordpress"], "cta": "book", "cta_noun": "site"}
+===
+<h2>What my website migration service covers</h2>
+<ul>
+<li><strong>Website builders to WordPress</strong>: Wix, Squarespace and Webflow sites rebuilt in WordPress, with your pages, posts and images carried over.</li>
+<li><strong>Older CMS and custom code</strong>: Joomla, Drupal and hand-coded HTML sites moved to a WordPress setup your team can edit.</li>
+<li><strong>AI builders to WordPress</strong>: sites made in Lovable, Bolt or Base44 that need a real CMS, a blog and proper SEO control.</li>
+<li><strong>Host to host</strong>: WordPress sites moved to a faster or cheaper server, with email, SSL and backups set up again.</li>
+<li><strong>Store moves</strong>: products, categories, customers and order history moved between WooCommerce and Shopify, in either direction. See my <a href="/services/woocommerce-developer/">WooCommerce</a> and <a href="/services/shopify-developer/">Shopify</a> pages for the store work itself.</li>
+</ul>
+<h2>How I protect your rankings</h2>
+<p>Most traffic drops after a move come from the same few mistakes: old URLs that now return a 404, missing titles and descriptions, and images that lost their names and alt text. My process checks each of these.</p>
+<ol>
+<li><strong>URL map.</strong> I crawl the old site and list every page, post, image and file that has traffic or links, next to its new address.</li>
+<li><strong>301 redirects.</strong> Every old URL that changes points to its new home, one to one. No sending everything to the home page.</li>
+<li><strong>Meta and content.</strong> Titles, meta descriptions, headings, alt text and structured data come across with the content, not after it.</li>
+<li><strong>Forms and tracking.</strong> Contact forms, email notifications, analytics and pixels are rebuilt and tested.</li>
+<li><strong>Staging check.</strong> You review the new site on a private link while the old one stays live. Nothing changes for visitors yet.</li>
+<li><strong>DNS switch.</strong> We pick a quiet time, I switch the domain and test the live site straight away.</li>
+<li><strong>Search Console after launch.</strong> I submit the new sitemap and watch coverage and 404 reports, then fix anything Google flags.</li>
+</ol>
+<h2>Should you move at all?</h2>
+<p>Not every site needs to, and a good website migration service should tell you so. If your current platform does what you need, a cleanup may be the better spend. I compared the two most common options in <a href="/blog/webflow-vs-wordpress/">Webflow vs WordPress</a>, and my guide on <a href="/blog/migrate-website-to-wordpress/">how to migrate a website to WordPress</a> walks through the full process if you want to plan it yourself.</p>
+<p>Got a site from Lovable or Bolt that you want to keep as an app instead? That is a different job. See <a href="/services/fix-ai-built-app/">fixing AI-built apps</a>.</p>
+===
+Q: Will I lose my Google rankings if I migrate my website?
+A: No one can promise rankings, but most lasting drops come from broken URLs and missing meta data. The URL map and 301 redirects are there to prevent both. Some movement in the first weeks is normal while Google recrawls the site.
+Q: Can you move my Wix or Squarespace site to WordPress?
+A: Yes. I rebuild the design in WordPress, move the pages, posts and images, and redirect the old Wix or Squarespace URLs to the new ones.
+Q: Will my website go down during the migration?
+A: It should not. I build and test the new site on a staging link while the old one stays live. The only switch is the DNS change at the end, and I plan it for a quiet time.
+Q: Can you migrate my WooCommerce store to Shopify, or Shopify to WooCommerce?
+A: Yes. Products, variations, categories, customers and past orders can be moved, and product and category URLs get redirects. Saved payment details usually cannot move between platforms, and I will tell you what can and cannot before we start.
+Q: Do I need to move my email when I move my website?
+A: Only if your email is hosted with the old platform or host. I check where your email lives before the DNS switch, so nothing stops working.

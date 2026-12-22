@@ -484,8 +484,8 @@ function onup_blog_post( $post ) {
 function onup_blog_service_box( $post, $topic ) {
 	if ( ! function_exists( 'onup_services_all' ) ) { return ''; }
 	$by_post  = array(
-		'fix-ai-generated-app' => 'fix-ai-built-app', 'webflow-vs-wordpress' => 'webflow-developer', 'laravel-vs-wordpress' => 'laravel-developer', 'headless-wordpress-react' => 'react-nextjs-developer', 'woocommerce-vs-shopify' => 'shopify-developer',
-		'migrate-website-to-wordpress' => 'cms-developer', 'wordpress-vs-custom-website' => 'laravel-developer', 'hire-freelance-wordpress-developer-or-agency' => 'web-developer-bangladesh',
+		'fix-ai-generated-app' => 'fix-ai-built-app', 'migrate-ai-website-to-wordpress' => 'website-migration', 'mvp-development-cost' => 'mvp-development', 'supabase-row-level-security' => 'fix-ai-built-app', 'react-native-vs-flutter' => 'mobile-app-developer', 'webflow-vs-wordpress' => 'webflow-developer', 'laravel-vs-wordpress' => 'laravel-developer', 'headless-wordpress-react' => 'react-nextjs-developer', 'woocommerce-vs-shopify' => 'shopify-developer',
+		'migrate-website-to-wordpress' => 'website-migration', 'wordpress-vs-custom-website' => 'laravel-developer', 'hire-freelance-wordpress-developer-or-agency' => 'web-developer-bangladesh',
 		'wordpress-website-cost' => 'wordpress-developer', 'wordpress-maintenance-cost' => 'wordpress-developer', 'high-converting-website' => 'wordpress-developer',
 	);
 	$by_topic = array( 'wordpress' => 'wordpress-developer', 'woocommerce' => 'woocommerce-developer', 'web-performance' => 'website-speed-optimization', 'custom-development' => 'react-nextjs-developer', 'hiring-a-developer' => 'wordpress-developer' );

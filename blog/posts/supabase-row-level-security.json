@@ -1,0 +1,14 @@
+{
+  "title": "Supabase Row Level Security Explained for Founders and Developers",
+  "slug": "supabase-row-level-security",
+  "topic": "custom-development",
+  "excerpt": "What Supabase RLS does, why a public key plus RLS off means open data, the mistakes AI-built apps make, and how to check, write and test your policies.",
+  "cover": "blog/covers/supabase-row-level-security.jpg",
+  "cover_alt": "Blog cover: Supabase Row Level Security explained, with tags for policies, keys, testing and grants",
+  "acf": {
+    "onup_focus_kw": "supabase row level security",
+    "onup_seo_title": "Supabase Row Level Security Explained",
+    "onup_seo_desc": "Supabase row level security explained: why RLS off exposes your data, common AI-built app mistakes, and how to check, write and test owner-only policies.",
+    "onup_cta": "book"
+  }
+}
