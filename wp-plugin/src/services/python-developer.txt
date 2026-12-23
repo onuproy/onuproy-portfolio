@@ -1,0 +1,25 @@
+{"order": 9, "name": "Python development", "short": "Python scripts, automations, scrapers and Django or FastAPI back ends.", "type": "Python development", "kw": "hire Python developer", "title": "Hire a Python Developer for Automation and APIs | Onup Roy", "desc": "Hire a Python developer for automation scripts, data imports, scrapers, Django and FastAPI back ends, and AI features. Clean code, clear handover.", "h1": "Hire a Python developer for automation and back ends.", "lede": "I write Python for the jobs that eat your team's time: automation scripts, data imports and clean-ups, scrapers, small Django or FastAPI back ends, and the glue between your website and other tools.", "reviews": ["comms", "fussy", "reliable"], "related": ["ai-integration", "nodejs-developer", "laravel-developer"], "posts": ["how-to-brief-a-web-developer"], "cta": "quote"}
+===
+<h2>What I build with Python</h2>
+<ul>
+<li><strong>Automation scripts</strong> that move data between spreadsheets, CRMs, stores and email tools on a schedule.</li>
+<li><strong>Data imports and clean-ups</strong>: messy CSV or Excel files turned into clean product, customer or content data for your site.</li>
+<li><strong>Scrapers</strong> for public data you are allowed to collect, with polite rate limits.</li>
+<li><strong>APIs with FastAPI or Django</strong> for a mobile app, a dashboard or an internal tool.</li>
+<li><strong>AI features</strong>: document summaries, classification and chat on your own data. See <a href="/services/ai-integration/">AI integration</a>.</li>
+</ul>
+<h2>Built to be run by someone else</h2>
+<p>A script that only works on the developer's laptop is not finished. I pin dependencies, keep secrets in environment variables, add a short README, and set up the schedule on your server, a cloud function or GitHub Actions. If something fails, it tells you why.</p>
+<h2>How we work</h2>
+<ol>
+<li>You describe the task and share sample input and the output you want.</li>
+<li>I send a fixed quote and a timeline.</li>
+<li>I deliver working code in your repo, run it with you once, and hand over notes.</li>
+</ol>
+===
+Q: Can you automate something we now do by hand in spreadsheets?
+A: Very often, yes. Send me an example file and the steps your team follows, and I will tell you what can be automated and what still needs a person.
+Q: Do you work with Django?
+A: Yes, for projects that need a full admin and user accounts. For a small API I usually suggest FastAPI because it is lighter.
+Q: Can a Python tool connect to my WordPress or WooCommerce site?
+A: Yes, through the WordPress REST API or the WooCommerce API, for example to sync stock or import products.

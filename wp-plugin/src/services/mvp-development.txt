@@ -1,0 +1,36 @@
+{"order": 16, "name": "MVP and SaaS development", "short": "Turn your idea into a working first version: web or mobile, with login, payments and an admin panel.", "type": "MVP and SaaS development", "kw": "mvp development services", "title": "MVP Development Services for Founders | Onup Roy", "desc": "MVP development services for founders: one core flow built well, with login, Stripe payments, an admin panel and AI features, ready for your first users.", "h1": "MVP development services for founders who want to launch.", "lede": "A good first version does one thing well and gets in front of real users. I help you cut the idea down to its core flow, then build it as a web app or a mobile app with the parts every product needs: login, payments, an admin panel and analytics.", "reviews": ["lux", "comms", "updates"], "related": ["react-nextjs-developer", "laravel-developer", "mobile-app-developer"], "posts": ["fix-ai-generated-app", "wordpress-vs-custom-website"], "cta": "quote", "cta_noun": "product"}
+===
+<h2>What my MVP development services include</h2>
+<ul>
+<li><strong>Scope.</strong> We find the one flow your first users must be able to finish, and park everything else for later.</li>
+<li><strong>Design.</strong> Simple, clean screens for that flow. I can build from your Figma file or from a reference you like.</li>
+<li><strong>Web app.</strong> A React or Next.js front end with a <a href="/services/laravel-developer/">Laravel</a> or <a href="/services/nodejs-developer/">Node.js</a> API behind it.</li>
+<li><strong>Mobile app.</strong> One <a href="/services/mobile-app-developer/">React Native or Flutter</a> codebase for iPhone and Android, when your users live on their phones.</li>
+<li><strong>Login and accounts</strong>, with roles if more than one type of user is involved.</li>
+<li><strong>Payments with Stripe</strong>: one-off payments, subscriptions and the webhooks that keep access in sync.</li>
+<li><strong>Admin panel</strong> so you can manage users, content and orders without asking a developer.</li>
+<li><strong>AI features</strong> when they are core to the product, built with the OpenAI or Claude API. More on my <a href="/services/ai-integration/">AI integration page</a>.</li>
+<li><strong>Analytics and launch</strong>: event tracking for the core flow, error logging, backups and a production deploy.</li>
+</ul>
+<h2>Already have a prototype from Lovable, Bolt or Cursor?</h2>
+<p>Good. That is often the fastest way to show what you mean. I can take it over, check the code, close the security gaps and make it ready for real users, or keep the parts that work and rebuild the ones that do not. My guide on <a href="/blog/fix-ai-generated-app/">fixing an AI-generated app</a> covers the usual problems.</p>
+<h2>How an MVP project runs</h2>
+<ol>
+<li><strong>Scope call.</strong> We talk through the users, the core flow and what can wait. You get a written scope.</li>
+<li><strong>Fixed quote and milestones.</strong> You pay per working milestone, not for hours.</li>
+<li><strong>Build in your repo.</strong> Small commits, a staging link and a demo at each milestone, so you can show investors or test users early.</li>
+<li><strong>Launch and handover.</strong> Production setup and written handover notes, so your next developer, or your future team, can take over.</li>
+</ol>
+<h2>Custom build or WordPress?</h2>
+<p>Not every idea needs MVP development services. If your product is mostly content, a membership or a simple store, WordPress may get you there for less. If the product is the software itself, a custom stack is cleaner and easier to grow. I explain the trade-off in <a href="/blog/wordpress-vs-custom-website/">WordPress vs a custom website</a>.</p>
+===
+Q: What should be in an MVP?
+A: Only what a user needs to get the main result your product promises, plus login, payments if you charge, and a basic admin panel. Everything else goes on a list for version two.
+Q: Should my MVP be a web app or a mobile app?
+A: Most MVPs start as a web app, because it is quicker to change and needs no app store review. Go mobile first if your product depends on the camera, location, push notifications or daily use on a phone.
+Q: Can you turn my Lovable or Bolt prototype into a real product?
+A: Yes. I review the code first, then tell you which parts can stay and which need a rebuild before real users and payments arrive.
+Q: Who owns the code and the accounts?
+A: You do. The code lives in your Git repository, and the hosting, Stripe and app store accounts are in your name from the start.
+Q: How do I prepare for an MVP scope call?
+A: Write down who your users are, the one thing they must be able to do, and any tools you already use. My guide on <a href="/blog/how-to-brief-a-web-developer/">how to brief a web developer</a> has a simple template.

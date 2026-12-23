@@ -1,0 +1,29 @@
+{"order":13,"name":"Website speed optimization","short":"PageSpeed and Core Web Vitals fixes for WordPress, WooCommerce and other sites.","type":"Website speed optimization","kw":"WordPress speed optimization","title":"WordPress Speed Optimization Service | Onup Roy","desc":"WordPress speed optimization by a developer who gets 100 in PageSpeed on this site. Core Web Vitals fixes for WordPress, Elementor, WooCommerce and more.","h1":"WordPress speed optimization: faster pages, better Core Web Vitals.","lede":"I make slow websites fast: WordPress, Elementor, WooCommerce, Shopify and custom builds. I measure first, fix what actually slows the page, and show you the before and after numbers.","reviews":["fix","fussy","reliable"],"related":["wordpress-developer","woocommerce-developer","shopify-developer"],"posts":["why-is-my-wordpress-site-slow","wordpress-pagespeed-100","speed-up-elementor-website","core-web-vitals-explained","woocommerce-speed-optimization"],"cta":"quote","cta_noun":"site"}
+===
+<h2>What I fix</h2>
+<ul>
+<li><strong>Slow first load</strong>: heavy hero images and sliders, render-blocking CSS and JavaScript, web fonts.</li>
+<li><strong>Core Web Vitals</strong>: LCP, layout shifts (CLS) and slow responses to taps (INP).</li>
+<li><strong>Page builder weight</strong>: Elementor, WPBakery and Divi pages that load far more than they show.</li>
+<li><strong>Plugin overload</strong>: plugins that load scripts on every page, or duplicate each other.</li>
+<li><strong>Server side</strong>: caching, PHP version, database clean-up, object cache and CDN setup.</li>
+</ul>
+<h2>Proof on my own site</h2>
+<p>This website scores 100 for performance in Google PageSpeed Insights on mobile and desktop. I wrote down exactly how in <a href="/blog/wordpress-pagespeed-100/">how I got WordPress to 100 in PageSpeed</a>. I use the same steps on client sites, adjusted to what the site needs.</p>
+<h2>How a speed job works</h2>
+<ol>
+<li><strong>Measure.</strong> PageSpeed Insights and real-user data from Search Console where you have it, on your most important pages.</li>
+<li><strong>Find the cause.</strong> I look at what loads and why, instead of installing another speed plugin on top.</li>
+<li><strong>Fix on staging</strong> where possible, then check that forms, checkout and tracking still work.</li>
+<li><strong>Report.</strong> Before and after scores, what I changed, and what to avoid so the site stays fast.</li>
+</ol>
+<p>Want to check yourself first? Start with <a href="/blog/why-is-my-wordpress-site-slow/">why is my WordPress site slow</a>.</p>
+===
+Q: Can you guarantee a score of 100?
+A: No honest developer can for every site. Third-party scripts like chat widgets, ads and some tracking tools set a ceiling. I tell you after the first check what is realistic for your site.
+Q: Will speed work break my site?
+A: I work on a staging copy where possible and test the important flows before going live. I keep a backup, so every change can be rolled back.
+Q: Do you speed up sites that are not WordPress?
+A: Yes. Shopify, Webflow, Wix and custom sites too, within what each platform lets me change.
+Q: Does a faster site rank better on Google?
+A: Speed is one of many ranking signals, and it matters most when competing pages are close. The bigger win is usually more visitors staying and buying.

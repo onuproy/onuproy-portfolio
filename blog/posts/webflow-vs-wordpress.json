@@ -1,0 +1,14 @@
+{
+  "title": "Webflow vs WordPress: Which Should You Choose?",
+  "slug": "webflow-vs-wordpress",
+  "topic": "wordpress",
+  "excerpt": "A developer who builds on both compares Webflow and WordPress on design, editing, cost, SEO, stores, ownership and upkeep, and says when to pick each.",
+  "cover": "blog/covers/webflow-vs-wordpress.jpg",
+  "cover_alt": "Blog cover: Webflow vs WordPress, with tags for design, cost, SEO and ownership",
+  "acf": {
+    "onup_focus_kw": "webflow vs wordpress",
+    "onup_seo_title": "Webflow vs WordPress: Which Is Better for You?",
+    "onup_seo_desc": "Webflow vs WordPress compared by a developer who builds on both: design, editing, 2026 pricing, SEO, ownership, migration and which to pick for your site.",
+    "onup_cta": "book"
+  }
+}

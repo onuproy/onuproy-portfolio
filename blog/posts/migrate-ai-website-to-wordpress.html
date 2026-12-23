@@ -1,0 +1,353 @@
+<!-- wp:paragraph -->
+<p>You built your site with Lovable, Bolt, Base44, v0 or Replit. It looked good and went live fast. Now you want a blog, an easier editor, or a site your team can update without prompts. So you want to migrate AI website to WordPress, and you are worried about the Google traffic you already have. That worry is fair. This guide shows how to move without throwing that traffic away.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>I build in WordPress, React and Laravel, and I also <a href="/services/fix-ai-built-app/">fix apps made with AI tools</a>. Moves like this tend to go wrong for the same few reasons. None of them are hard to avoid if you plan first.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Why people move an AI-built site to WordPress</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>AI builders are great for getting a first version out. The pain starts when the site needs to grow. These are the reasons I hear most:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Editing content.</strong> Changing a headline or a price should not need a prompt and a rebuild. In WordPress you open the page and type.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>A real blog.</strong> Writing posts, adding categories and scheduling content is what WordPress was made for.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>SEO control.</strong> Plugins like Yoast or Rank Math let you set titles, descriptions, redirects and sitemaps for every page in one place.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Plugins.</strong> Forms, bookings, newsletters, multiple languages and online stores are a plugin away.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Cost.</strong> Some people want to stop paying for an AI tool subscription just to keep a marketing site online. Check your own plans and hosting before you decide this one.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Team handover.</strong> A marketing team or a new agency can pick up a WordPress site easily. Fewer people know how to work inside an AI builder project.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>If your reason is one of these, a move can make sense. If you are not sure WordPress is the right base at all, read <a href="/blog/wordpress-vs-custom-website/">WordPress vs a custom website</a> first.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">When you should not move to WordPress</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>This part matters more than any step below. An AI tool can build two very different things: a website and an app.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>A website is pages people read. Home, services, about, pricing, blog, contact. WordPress handles this well.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>An app is something people log in to and use. It has user accounts, a database, payments, dashboards and saved data. Turning that into WordPress usually means rebuilding the whole product with plugins that were never meant for it. That is slow, risky and often worse than what you had.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>If you have a real app, keep it as a custom app. If it is broken or messy, it can be fixed. My guide on <a href="/blog/fix-ai-generated-app/">how to fix an AI-generated app</a> covers that, and I also work as a <a href="/services/react-nextjs-developer/">React and Next.js developer</a> on these projects.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>A common middle path works well. Move only the marketing pages and the blog to WordPress on your main domain. Keep the app where it is, on a subdomain like app.yourdomain.com. Visitors read and sign up on WordPress, then log in to the app. Each part does what it is good at.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">The SEO risks of leaving an AI builder</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Rankings drop after a move for clear reasons. Here are the four I watch for.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">1. URLs change</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>AI tools pick their own paths, like /features or /about-us. A new WordPress theme may create /features-2/ or /about/. To Google, a new URL is a new page. The old one now shows a 404 error and its rankings fade away.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">2. Titles and meta descriptions get lost</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Many AI-built sites have one generic title on every page, or titles set in code that nobody can see. When you rebuild, it is easy to forget them. Then every page starts with weak or missing meta data.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">3. Content gets cut</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A redesign is a tempting time to shorten pages. But the text on a page is often why it ranks. Cutting sections, FAQs or headings can take rankings with them.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">4. Client-side rendering hides what Google saw</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>This one is specific to AI builders. Many of these sites are single-page apps. The browser downloads JavaScript and then builds the page. That changes how the old site looked to search engines, and it makes the content harder to copy out.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The platforms handle this in different ways:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Lovable.</strong> Older Lovable projects are React and Vite single-page apps. Visitors get the single-page app, but when a verified crawler such as Google or Bing visits, Lovable renders the page on the fly and returns HTML. Content that loads late can be missing from that copy. Newer projects use TanStack Start with server-side rendering, so people and crawlers get the same full HTML. The <a href="https://docs.lovable.dev/features/seo">Lovable SEO docs</a> explain both setups.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Base44.</strong> Apps run in the browser. Base44 serves crawlers a rendered HTML copy of each page. It also creates /sitemap.xml for you, adds canonical tags, and marks your custom domain as preferred over the .base44.app address. Details are in the <a href="https://docs.base44.com/Guides/SEO-and-search-visibility">Base44 SEO guide</a>.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Bolt, v0 and Replit.</strong> These give you real code, and how it renders depends on how the project was built and hosted. Do not assume. Check what a crawler actually receives.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>The point is simple. What Google indexed may not be exactly what you see in your browser. You need to check both before you rebuild.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">How to migrate AI website to WordPress, step by step</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>This is the order I follow. If you want the general version for any platform, see my guide to <a href="/blog/migrate-website-to-wordpress/">migrating a website to WordPress</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Step 1: Crawl the site and list every URL</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Start with a full list of every page Google knows about. Use these sources together:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>The live sitemap. On Base44 that is /sitemap.xml. Other tools may or may not have one.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>A crawler like Screaming Frog. Turn on JavaScript rendering, because many AI-built pages are empty without it.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Google Search Console. The Pages report and the Performance report show URLs that get clicks, including ones your crawler missed.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Put every URL in a spreadsheet. Next to each one, write its title, meta description, main heading and clicks from Search Console. Mark the pages that bring the most traffic. Those get extra care.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Step 2: Export your content and images</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>You need the real text and images, not a screenshot of them.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Bolt.</strong> On desktop, open the project, click the project title in the top left and choose Download to get a ZIP file. It does not work from a phone. Bolt's <a href="https://support.bolt.new/building/using-bolt/projects-files">projects and files guide</a> shows how.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Base44.</strong> Code export to ZIP or GitHub needs the Builder plan or higher. The ZIP holds your frontend code and backend functions, but not your app's data, which you export as CSV. The code still uses the Base44 SDK to reach Base44 for data, logins and functions, and Base44 does not support self-hosting, so it will not run on its own. For a marketing site that is fine, because you only need the content.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Lovable, v0 and Replit.</strong> Connect the project to GitHub or download the code so you have a copy.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Text often sits inside code files or comes from a database. Copy it page by page into a document or straight into WordPress drafts. Download every image in full size. Keep the alt text too.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Step 3: Rebuild the design in WordPress</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>You have two main options:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>A custom theme.</strong> Built to match your design exactly, with clean code and good speed. Best when the site is a long-term asset.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Elementor or the block editor.</strong> Faster to build and easy for your team to edit visually. Fine for most marketing sites if it is built with care.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Build on a staging site first, and block search engines from it while you work. Keep your speed in check from day one. <a href="/blog/core-web-vitals-explained/">Core Web Vitals</a> are easier to protect than to fix later. If you want an idea of budget, read <a href="/blog/wordpress-website-cost/">how much a WordPress website costs</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Step 4: Keep URLs the same, or set 301 redirects</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The best redirect is the one you never need. Set WordPress permalinks so each page keeps its old path. WordPress adds a trailing slash by default, so /pricing becomes /pricing/. That is fine as long as the old version redirects to the new one.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>For every URL that has to change, add a 301 redirect from the old path to the new one. Use a plugin like Redirection or your SEO plugin. Go through your spreadsheet line by line. Every old URL needs to land on the right new page, not the home page.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Step 5: Copy titles, meta descriptions and structured data</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Use your spreadsheet again. For each page, copy the title and meta description into your SEO plugin. If the old ones were generic, now is a good time to write better ones. Do not change the main topic of a page that already ranks.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>If the old site had structured data, like FAQ, product, local business or article schema, add the same types in WordPress. Check them with Google's Rich Results Test.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Step 6: Set canonicals and a sitemap</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Each page should have a canonical tag that points to itself on your real domain. Most SEO plugins do this by default. Check a few pages by hand anyway.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Turn on the XML sitemap in your SEO plugin. Make sure it lists only the pages you want indexed. Leave out thank-you pages, test pages and tag archives you do not use.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Step 7: Switch DNS</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>When staging is ready, test it one last time. Click every page, submit every form and check it on a phone. Then point your domain to the new host.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Right after the switch:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Turn off "discourage search engines" in WordPress settings.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Check that robots.txt does not block the site.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Make sure HTTPS works with no warnings.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Test a handful of old URLs to confirm each redirect works.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Disconnect the custom domain in the AI tool so the old site does not keep answering on it.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Step 8: Check Google Search Console</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Submit the new sitemap in Search Console. Use the URL Inspection tool on your most important pages and request indexing. Watch the Pages report for new 404 errors and redirect problems over the next days.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Step 9: Watch rankings for a few weeks</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Some movement after a move is normal while Google crawls the new pages. What you want to see is your top pages coming back to similar positions. If a page drops and stays down, compare the old and new versions. Look for missing text, a changed title or a broken redirect. Fix it and inspect the URL again.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>After launch, keep the site updated. My post on <a href="/blog/wordpress-maintenance-cost/">WordPress maintenance cost</a> explains what that involves.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Migration checklist</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Use this list when you migrate AI website to WordPress, before and after launch:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Every old URL is in a spreadsheet with its title, description and traffic.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>All text, images and alt text are copied out of the AI tool.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>The app part, if any, stays on its own subdomain.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>The new site is built on a staging site that search engines cannot see.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Permalinks match the old URLs where possible.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Every changed URL has a 301 redirect to the right page.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Titles, meta descriptions and structured data are copied or improved.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Canonical tags point to the real domain.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>The XML sitemap lists only real pages.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Search engine blocking is off after launch.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>The domain is disconnected from the AI tool.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>The new sitemap is submitted in Search Console.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>404 errors and rankings are checked every week for a few weeks.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">FAQ</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Can I migrate a Base44 site to WordPress without losing SEO?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Yes, if you keep your URLs, copy your titles and descriptions, and redirect any URL that changes. Use the Base44 sitemap as your starting list of pages. Keep in mind that exported Base44 code still depends on Base44 to run, so you are moving the content and design, not running the old code on WordPress.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">How do I move a Bolt site to WordPress?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Download the Bolt project, or open it in Bolt, and copy each page's text and images. Rebuild the pages in WordPress with the same URLs. Then set redirects, copy the meta data and submit a new sitemap. The Bolt code itself does not go into WordPress. It is only your source for content.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Can I convert a Lovable site to WordPress automatically?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>I do not know of a reliable one-click converter. Lovable builds a React app, and WordPress uses PHP themes and its own database. You rebuild the design in WordPress and move the content across. The good part is that the new site is fully editable from the WordPress dashboard.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Will I lose rankings when I migrate an AI website?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>There is no guarantee either way. Some short-term movement is common while Google crawls the new site. The steps in this guide remove the usual causes of lasting drops: lost URLs, missing meta data and cut content.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Need a hand with the move?</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>If you want a second pair of eyes on your plan, or someone to do the whole move, I can help. I work as a <a href="/services/wordpress-developer/">WordPress developer</a> and can tell you whether your project should move at all, or stay as an app. <a href="/book-a-call/">Book a call</a> and we will look at your site together.</p>
+<!-- /wp:paragraph -->

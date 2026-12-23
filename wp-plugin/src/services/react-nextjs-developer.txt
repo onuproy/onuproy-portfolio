@@ -1,0 +1,28 @@
+{"order":6,"name":"React and Next.js development","short":"Fast React and Next.js front ends, landing pages and headless CMS sites.","type":"React and Next.js development","kw":"React developer","title":"Hire a React Developer (React & Next.js) | Onup Roy","desc":"Hire a React and Next.js developer for fast front ends, landing pages, dashboards and headless CMS sites. Clean components, fast pages, clear handover.","h1":"Hire a React developer for fast React and Next.js front ends.","lede":"I build React and Next.js front ends from your designs: marketing sites, dashboards and headless CMS projects. Pixel-accurate components, typed props where it helps, and pages built for good Core Web Vitals.","reviews":["figma","pixel","comms"],"related":["nodejs-developer","cms-developer","fix-ai-built-app"],"posts":["headless-wordpress-react","core-web-vitals-explained","wordpress-vs-custom-website"],"cta":"book"}
+===
+<h2>What I build with React</h2>
+<ul>
+<li><strong>Next.js websites</strong> with static or server rendering, image optimisation and good SEO basics.</li>
+<li><strong>Design to components</strong>: your Figma file turned into reusable React components with Tailwind or plain CSS.</li>
+<li><strong>Dashboards and admin panels</strong> that talk to your API, with tables, filters, charts and forms.</li>
+<li><strong>Headless CMS front ends</strong> on WordPress, Strapi or Sanity, so editors keep a familiar back end.</li>
+<li><strong>Fixes</strong> for React apps that are slow, break on mobile or were left half done.</li>
+</ul>
+<h2>Front end is where I started</h2>
+<p>Since 2018 I have turned designs into HTML, CSS and JavaScript for clients on Fiverr, and many of my reviews are about exactly that work. That habit carries into React: I match the design closely, keep components small, and test on real phones, not just a desktop browser at a narrow width.</p>
+<h2>Speed is part of the build</h2>
+<p>A React site can be very fast or very slow. I keep the JavaScript bundle small, load images at the right size, and avoid layout shifts. I explain the metrics Google uses in <a href="/blog/core-web-vitals-explained/">Core Web Vitals explained</a>.</p>
+<h2>How we work</h2>
+<ol>
+<li>You send the design or the repo and what you need.</li>
+<li>I send a fixed quote, or an hourly estimate for open-ended work.</li>
+<li>I work in your Git repo with small pull requests you can review.</li>
+<li>Deploy to Vercel, Netlify or your own server, with a short handover note.</li>
+</ol>
+===
+Q: Do you use TypeScript?
+A: Yes, when the project uses it or will grow. For a small landing page plain JavaScript is often enough. I follow what your team already uses.
+Q: Can you connect React to my WordPress site?
+A: Yes. WordPress can stay as the editing back end through its REST API, with React or Next.js as the front end. See <a href="/blog/headless-wordpress-react/">headless WordPress with React</a> for when that is worth it.
+Q: Can you take over an existing React project?
+A: Yes. I start by reading the code and running it locally, then send a short list of what I found and what I suggest fixing first.

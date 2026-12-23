@@ -1,0 +1,14 @@
+{
+  "title": "How to Migrate an AI Website to WordPress Without Losing SEO (Lovable, Bolt, Base44)",
+  "slug": "migrate-ai-website-to-wordpress",
+  "topic": "custom-development",
+  "excerpt": "When to move an AI-built site to WordPress, when not to, and a step-by-step plan to keep your URLs, meta data and Google rankings safe during the switch.",
+  "cover": "blog/covers/migrate-ai-website-to-wordpress.jpg",
+  "cover_alt": "Blog cover: Migrate an AI website to WordPress, with tags for URLs, redirects, meta data and Search Console",
+  "acf": {
+    "onup_focus_kw": "migrate ai website to wordpress",
+    "onup_seo_title": "Migrate AI Website to WordPress Without SEO Loss",
+    "onup_seo_desc": "How to migrate AI website to WordPress from Lovable, Bolt or Base44: list every URL, export content, keep or redirect URLs, copy meta and check Search Console.",
+    "onup_cta": "book"
+  }
+}

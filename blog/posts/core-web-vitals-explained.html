@@ -1,0 +1,133 @@
+<!-- wp:paragraph -->
+<p>Core Web Vitals explained in one sentence: they are three numbers Google uses to measure how a page feels to a real visitor. How fast the main content appears, how quickly the page reacts when someone taps, and whether things jump around while it loads.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>You do not need to be a developer to understand them. Below is each one in plain words, what a good score is, where to find your own numbers, and what usually fixes them.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">The three Core Web Vitals</h2>
+<!-- /wp:heading -->
+
+<!-- wp:table {"hasFixedLayout":true} -->
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><th>Metric</th><th>What it measures</th><th>Good</th><th>Needs work</th><th>Poor</th></tr></thead><tbody><tr><td>LCP (Largest Contentful Paint)</td><td>How fast the main content appears</td><td>2.5 s or less</td><td>2.5 to 4 s</td><td>Over 4 s</td></tr><tr><td>INP (Interaction to Next Paint)</td><td>How fast the page reacts to taps and clicks</td><td>200 ms or less</td><td>200 to 500 ms</td><td>Over 500 ms</td></tr><tr><td>CLS (Cumulative Layout Shift)</td><td>How much the layout jumps unexpectedly</td><td>0.1 or less</td><td>0.1 to 0.25</td><td>Over 0.25</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:paragraph -->
+<p>Google looks at these numbers for real visitors over the last 28 days, and judges a page by the experience of the slower visitors, not the average one. To pass, at least 75 percent of visits must be in the "good" range for each of the three metrics.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">LCP: does the page look ready quickly?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>LCP is the moment the biggest thing on the screen appears. On most business sites that is the hero photo, a large heading or a product image. Until it shows, the visitor is looking at a half-empty page and wondering whether to wait.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Common causes of a slow LCP are a slow server, a large image that is not compressed, a slider or video at the top of the page, and fonts or scripts that block the page from showing.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">INP: does the page react when I tap?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>INP measures the delay between a tap or click and the moment the page shows a response. Think of tapping "Add to cart" and nothing happening for half a second. Visitors tap again, or give up. On shops this hits sales directly, which is why it is a big part of <a href="/blog/woocommerce-speed-optimization/">WooCommerce speed optimization</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>INP replaced an older metric called FID in March 2024. It is stricter, because it looks at every interaction on the page, not just the first one. Slow INP almost always comes from heavy JavaScript: page builders, chat widgets, tracking scripts and pop-up tools that keep the browser busy.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">CLS: does the page stay still?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>CLS measures unexpected movement. You start reading, an image loads above the text, and everything jumps down. Or you go to tap a button and an ad pushes it away at the last moment.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The usual causes are images and videos without a set width and height, banners and cookie notices that appear on top of the content, and web fonts that change the size of the text when they load.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Why business owners should care</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Core Web Vitals are part of how Google ranks pages, but they are not the biggest part. Great content on a slow page can still rank, and a fast page with weak content will not rank just because it is fast.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The bigger reason is your visitors. A page that appears quickly, reacts instantly and does not jump feels trustworthy. A page that does the opposite feels broken, and people leave before they read your offer. Good Core Web Vitals are less about pleasing Google and more about not losing the people you already paid to bring in.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Where to find your own numbers</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>You have two free places to look:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong><a href="https://pagespeed.web.dev/">PageSpeed Insights</a>.</strong> Enter any page. The top section, "Discover what your real users are experiencing", shows real visitor data if your site has enough traffic. The section below it is a lab test on a simulated phone. It is useful for finding problems, but it is not what Google uses to judge your site.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Google Search Console.</strong> If you have verified your site, the Core Web Vitals report groups your pages into good, needs improvement and poor, for mobile and desktop separately. It groups similar pages together and rates each group by its worst metric, so one slow metric is enough to mark it as failing. This is the best overview for a whole site.</li>
+<!-- /wp:list-item -->
+</ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>On small sites, PageSpeed Insights often shows data for the whole site instead of the single page, or "No data" if the site is too new. That simply means not enough visits have been recorded yet. In that case, use the lab test as your guide and aim for green there.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Lab data and field data are different</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>This confuses many site owners. The lab test in PageSpeed Insights runs once, on a simulated mid-range phone with a slow connection. Field data comes from real Chrome users on all kinds of phones and networks over four weeks.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>A page can score 95 in the lab and still fail in the field, for example when real visitors are on older phones. It can also score 70 in the lab and pass in the field. When you have field data, trust it first. Use the lab test to find what to fix.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What usually fixes each one</h2>
+<!-- /wp:heading -->
+
+<!-- wp:table {"hasFixedLayout":true} -->
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><th>Problem</th><th>Usual fixes</th></tr></thead><tbody><tr><td>Slow LCP</td><td>Faster hosting and page caching, compressed WebP images, no slider or video at the top, load the main image first</td></tr><tr><td>Slow INP</td><td>Fewer plugins and scripts, delay chat widgets and tracking until needed, lighter page builder setup</td></tr><tr><td>High CLS</td><td>Set width and height on images and embeds, reserve space for banners, use a matching fallback font</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:paragraph -->
+<p>For a full list in the order I work through it, see <a href="/blog/why-is-my-wordpress-site-slow/">why is my WordPress site slow</a>. If your site uses Elementor, the <a href="/blog/speed-up-elementor-website/">Elementor speed guide</a> covers the builder settings that affect all three numbers.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">How long until Google notices?</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Field data covers the last 28 days, so improvements show up slowly. After a fix, expect two to four weeks before the Search Console report changes. Do not undo a good change because the report has not moved after a few days. Keep a short note of what you changed and when, so you can match it to the report later.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">A realistic goal</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Aim for all three metrics in the green on mobile for your most important pages: the home page, your main service or product pages and your contact page. That is enough for most businesses. A perfect 100 lab score is a nice bonus, and you can see what it takes in <a href="/blog/wordpress-pagespeed-100/">how I got this site to PageSpeed 100</a>, but it is not required.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Not sure what your numbers mean for your site? <a href="/book-a-call/">Book a free call</a> and we will go through your report together.</p>
+<!-- /wp:paragraph -->

@@ -2,6 +2,18 @@ A slow store loses sales at every step: on the product page, in the cart and at 
 
 This checklist is written for store owners. It follows the order I work in, starting with the changes that usually help the most.
 
+## How to speed up WooCommerce: the short version
+
+If you only have an hour, do these in order. Each step is explained in more detail below.
+
+1. Test your home, product and cart pages in PageSpeed Insights on a phone.
+2. Make sure your hosting has enough PHP workers and object caching.
+3. Cache product and category pages, but never the cart, checkout or My Account pages.
+4. Resize product photos to about 1,200 to 1,600 pixels wide and serve them as WebP.
+5. Remove plugins that load on every page but only help on one.
+6. Cut checkout fields you do not need and load payment scripts only where they are used.
+7. Clean the database and move to HPOS once your plugins support it.
+
 ## Signs your store needs speed work
 
 You do not always need a test to know something is wrong. These are the signs store owners usually notice first:
@@ -77,5 +89,25 @@ In my experience, hosting, caching and images give the biggest gains. Plugins an
 Speed is also not a one-time job. New plugins, theme updates and seasonal pop-ups slowly add weight again. Run the same three tests every few months, and again after any big change to the store, so you catch problems before your customers do.
 
 Do not chase a perfect score on every page. A product page that appears quickly and a checkout that responds instantly to every tap are worth far more than a 100 on your About page. If you are curious what a perfect score takes, I wrote up [how I got this site to PageSpeed 100](/blog/wordpress-pagespeed-100/).
+
+If you would rather have someone do this for you, that is what my [WooCommerce development](/services/woocommerce-developer/) and [speed optimization](/services/website-speed-optimization/) services cover.
+
+## WooCommerce performance questions
+
+### Why is my WooCommerce site so slow?
+
+Most slow stores share the same three causes: hosting that runs out of PHP workers, product photos that are far too large, and plugins that load on every page. Cart and checkout pages cannot be cached, so a weak server shows up there first.
+
+### Which cache plugin works best with WooCommerce?
+
+Use the one that matches your server. On LiteSpeed hosting that is LiteSpeed Cache. On other hosts, the host’s own cache or a well-known plugin works fine. Whichever you pick, check that the cart, checkout and My Account pages are excluded.
+
+### Can I speed up WooCommerce without changing hosting?
+
+Often, yes. Caching, image clean-up and removing heavy plugins can make a big difference on their own. But if the cart and checkout still slow down when several people shop at once, the server is usually the limit.
+
+### Does WooCommerce itself slow WordPress down?
+
+A store does more work than a blog: it adds scripts, database tables and background jobs. That means it needs more server power. Set up with care, a WooCommerce store can still load fast on a phone.
 
 Running a store that feels slow? [Book a free call](/book-a-call/) and I will look at your product and checkout pages with you.

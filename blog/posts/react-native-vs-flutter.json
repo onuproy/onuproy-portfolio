@@ -1,0 +1,14 @@
+{
+  "title": "React Native vs Flutter in 2026: An Honest Comparison",
+  "slug": "react-native-vs-flutter",
+  "topic": "custom-development",
+  "excerpt": "A developer who builds with both compares React Native and Flutter on language, rendering, performance, hiring, web code sharing, cost, and when to pick each.",
+  "cover": "blog/covers/react-native-vs-flutter.jpg",
+  "cover_alt": "Blog cover: React Native vs Flutter, with tags for performance, hiring, code sharing and cost",
+  "acf": {
+    "onup_focus_kw": "react native vs flutter",
+    "onup_seo_title": "React Native vs Flutter: Which to Pick in 2026",
+    "onup_seo_desc": "React Native vs Flutter in 2026: languages, rendering, the New Architecture, Expo, performance, hiring, web code sharing, cost and when to pick each one.",
+    "onup_cta": "book"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "title": "Vibe Coding Security Risks and How to Fix Each One",
+  "slug": "vibe-coding-security-risks",
+  "topic": "custom-development",
+  "excerpt": "The security gaps I find most in apps built with Lovable, Bolt, v0, Replit and Cursor, how to fix each one, and a checklist you can run this week.",
+  "cover": "blog/covers/vibe-coding-security-risks.jpg",
+  "cover_alt": "Blog cover: Vibe coding security risks, with tags for database rules, secrets, auth and dependencies",
+  "acf": {
+    "onup_focus_kw": "vibe coding security risks",
+    "onup_seo_title": "Vibe Coding Security Risks and How to Fix Them",
+    "onup_seo_desc": "Vibe coding security risks explained: database rules, leaked keys, UI-only auth, uploads, slopsquatting, prompt injection and a checklist to test your app.",
+    "onup_cta": "book"
+  }
+}

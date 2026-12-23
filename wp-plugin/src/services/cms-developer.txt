@@ -1,0 +1,27 @@
+{"order":5,"name":"CMS and website builders","short":"Wix, Squarespace, Framer, Drupal, Joomla and headless CMS sites, built or fixed.","type":"CMS website development","kw":"CMS developer","title":"CMS Developer for Wix, Framer, Drupal & Headless | Onup Roy","desc":"CMS developer for Wix, Squarespace, Framer, Drupal, Joomla and headless CMS setups like Strapi and Sanity. New builds, fixes and moves between platforms.","h1":"A CMS developer for whatever your site runs on.","lede":"Not every site is on WordPress. I build and fix sites on Wix, Squarespace, Framer, Drupal and Joomla, and I set up headless CMS projects with Strapi, Sanity or WordPress as the back end.","reviews":["fix","reliable","comms"],"related":["webflow-developer","wordpress-developer","react-nextjs-developer"],"posts":["migrate-website-to-wordpress","headless-wordpress-react","wordpress-vs-custom-website"],"cta":"book"}
+===
+<h2>Platforms I work with</h2>
+<ul>
+<li><strong>Wix and Wix Studio</strong>: layout fixes, custom code with Velo, and speed cleanups.</li>
+<li><strong>Squarespace</strong>: custom CSS, code blocks and template changes the editor cannot do.</li>
+<li><strong>Framer</strong>: landing pages built from a Figma file, with CMS collections.</li>
+<li><strong>Drupal and Joomla</strong>: fixes, theme changes, updates and moves to a newer stack.</li>
+<li><strong>Headless CMS</strong>: Strapi, Sanity or headless WordPress feeding a React or Next.js front end.</li>
+</ul>
+<h2>When a site has outgrown its platform</h2>
+<p>Some sites outgrow the builder they started on. Maybe you need a feature the platform does not allow, or the site is slow and you cannot change the code that makes it slow. I look at what you need in the next two years and tell you honestly whether to stay and fix, or move. If you move, I keep your URLs and set up redirects so you do not lose your Google traffic.</p>
+<p>I wrote about one common path in <a href="/blog/migrate-website-to-wordpress/">how to move a website to WordPress</a>, and about the headless option in <a href="/blog/headless-wordpress-react/">headless WordPress with React</a>.</p>
+<h2>How we work</h2>
+<ol>
+<li>You send the site URL and what is not working, or what you want to build.</li>
+<li>I check the platform limits and send a fixed quote.</li>
+<li>I work on a copy or a staging site where the platform allows it.</li>
+<li>You review, then we publish.</li>
+</ol>
+===
+Q: Can you move my Wix or Squarespace site to WordPress?
+A: Yes. I rebuild the design, move the content, and add 301 redirects from old URLs. Blog posts and images usually move cleanly; store data depends on what the platform exports.
+Q: Which CMS should I choose for a new site?
+A: For most small businesses, WordPress or Webflow. For a team that already has a React front end, a headless CMS. I will recommend one on a free call after hearing what you need.
+Q: Do you fix sites on platforms that are not listed here?
+A: Often yes. Tell me the platform. If it is not something I can do well, I will say so.

@@ -1,0 +1,35 @@
+{"order":1,"name":"WordPress development","short":"Custom themes, Elementor builds, plugins and fixes for business websites.","type":"WordPress development","kw":"hire WordPress developer","title":"Hire a WordPress Developer | Onup Roy, 7+ Years, 420+ Sites","desc":"Hire a WordPress developer with 7+ years and 420+ websites built. Custom themes, Elementor, plugins, fixes and speed work, with a fixed quote up front.","h1":"Hire a WordPress developer who writes clean, fast code.","lede":"I have built WordPress sites since 2018: custom themes, Elementor and WPBakery builds, WooCommerce stores and plugins. You get one developer from the first call to launch, and a site your team can edit without breaking it.","reviews":["lux","repeat","fussy"],"related":["woocommerce-developer","website-speed-optimization","webflow-developer"],"posts":["hire-freelance-wordpress-developer-or-agency","wordpress-website-cost","wordpress-vs-custom-website","how-to-brief-a-web-developer"],"cta":"book"}
+===
+<h2>What I build with WordPress</h2>
+<p>Most of my work is business websites that have to look exactly like the design and load fast on a phone. That covers:</p>
+<ul>
+<li><strong>Custom themes</strong> built from your Figma, XD or even a rough image. No page builder bloat unless you want one.</li>
+<li><strong>Elementor and WPBakery sites</strong>, including custom Elementor widgets when the built-in ones fall short. I also work with Divi.</li>
+<li><strong>Custom plugins</strong> for the one feature no plugin does the way you need: booking rules, price calculators, CRM hooks, custom post types with ACF.</li>
+<li><strong>Fixes and rescues</strong> for sites that broke after an update, a migration or a previous developer leaving.</li>
+<li><strong>Redesigns</strong> that keep your URLs and rankings in place.</li>
+</ul>
+<p>Recent examples are four sites for clients in Luxembourg: a handball club with a shop, a real estate agency, a photographer and a photo booth rental. You can see them in <a href="/#work">my portfolio</a>.</p>
+<h2>How a project with me works</h2>
+<ol>
+<li><strong>A short call or brief.</strong> You tell me the goal, the pages and the deadline. I ask the questions that change the price.</li>
+<li><strong>A fixed quote.</strong> One price and one timeline in writing, before any work starts.</li>
+<li><strong>Build on a staging site.</strong> You see real progress, not screenshots, and you can click through it on your own phone.</li>
+<li><strong>Launch and check.</strong> I move it live, then test forms, mail and speed on the real domain.</li>
+</ol>
+<h2>Why clients hire me again</h2>
+<p>Many of my Fiverr reviews come from people who came back for a second, third or fourth project. The reasons they give are simple: I follow the design closely, I tell them early when something will not work, and I do not leave a site slower than I found it.</p>
+<p>Speed is part of every build, not an add-on: lean themes, few plugins, compressed images and caching set up properly. If speed is the main problem, see my <a href="/services/website-speed-optimization/">speed optimization service</a>.</p>
+<h2>Who I am a good fit for</h2>
+<p>Small and mid-sized businesses, agencies that need an extra developer, and founders who want one person they can message directly. If your project needs a team of ten, I will say so on the first call.</p>
+===
+Q: How much does it cost to hire a WordPress developer?
+A: It depends on the number of page designs, custom features and content. Small fixes can start under $100. A full business site is usually a fixed project price. I explain the typical ranges in <a href="/blog/wordpress-website-cost/">this cost guide</a>, and I send a written quote after a short brief.
+Q: Can you work with my existing theme or page builder?
+A: Yes. I work inside Elementor, WPBakery, Divi and most premium themes. If the current setup is the reason the site is slow or hard to edit, I will tell you and suggest the smallest change that fixes it.
+Q: Do you work with clients outside Bangladesh?
+A: Almost all of my clients are abroad, in Europe, the United States and Asia. I work in English. My hours in Dhaka (GMT+6) overlap with European mornings, and with clients in the Americas most updates happen in writing.
+Q: Will I be able to edit the site myself?
+A: Yes. I set up content as fields and blocks your team can change without touching code, and I show you how it works at handover.
+Q: Do you offer support after launch?
+A: Yes. After launch I can help with updates, backups and changes. We agree the terms in the quote, so there are no surprises later.

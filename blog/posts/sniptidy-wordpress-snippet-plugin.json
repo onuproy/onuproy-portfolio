@@ -1,0 +1,14 @@
+{
+  "title": "Why I Built SnipTidy, a Safer WordPress Snippet Plugin",
+  "slug": "sniptidy-wordpress-snippet-plugin",
+  "topic": "wordpress",
+  "excerpt": "Why I built SnipTidy for the small CSS, HTML and text changes on client sites: drafts, private preview, version history, Emergency Stop and safe recovery.",
+  "cover": "blog/covers/sniptidy-wordpress-snippet-plugin.jpg",
+  "cover_alt": "Blog cover: Why I built SnipTidy, a safer WordPress snippet plugin",
+  "acf": {
+    "onup_focus_kw": "wordpress snippet plugin",
+    "onup_seo_title": "Why I Built a Safer WordPress Snippet Plugin",
+    "onup_seo_desc": "Why I built SnipTidy, a WordPress snippet plugin with drafts, private preview, version history and Emergency Stop, plus its limits and who it is for.",
+    "onup_cta": "book"
+  }
+}

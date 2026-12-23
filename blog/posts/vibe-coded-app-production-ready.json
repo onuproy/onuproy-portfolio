@@ -1,0 +1,14 @@
+{
+  "title": "Is Your Vibe-Coded App Production Ready? A Pre-Launch Checklist",
+  "slug": "vibe-coded-app-production-ready",
+  "topic": "custom-development",
+  "excerpt": "A checklist for apps built with Lovable, Bolt, v0, Base44, Replit or Cursor before real users and payments: security, Stripe, backups, SEO, ownership and more.",
+  "cover": "blog/covers/vibe-coded-app-production-ready.jpg",
+  "cover_alt": "Blog cover: Is your vibe-coded app production ready, with tags for security, payments, backups and ownership",
+  "acf": {
+    "onup_focus_kw": "vibe coded app production ready",
+    "onup_seo_title": "Is Your Vibe Coded App Production Ready?",
+    "onup_seo_desc": "Is your vibe coded app production ready? A checklist for RLS, secret keys, Stripe webhooks, backups, SEO, legal basics and ownership before real users pay.",
+    "onup_cta": "book"
+  }
+}

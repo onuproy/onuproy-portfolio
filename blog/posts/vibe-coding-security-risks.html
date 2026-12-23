@@ -1,0 +1,311 @@
+<!-- wp:paragraph -->
+<p>Tools like Lovable, Bolt, v0, Base44, Replit and Cursor can turn an idea into a working app in a weekend. That speed is real, and so are the vibe coding security risks that come with it. The AI is trained to make features work. It is not trained to ask who else can use them. This guide walks through the problems that show up most often in AI-built apps, and how to fix each one.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>None of this means your app is doomed. Many of these issues are quick to fix once you find them. The hard part is knowing where to look.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Why AI-built apps have their own security gaps</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>An app made by prompting is still normal code. React, Next.js, Supabase and Stripe behave the same no matter who wrote the code. The difference is in how the code gets written.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>When you ask an AI tool to "make the dashboard load", it changes whatever it needs to make the dashboard load. If a permission check is in the way, it may remove it. If a query fails, it may reach for a more powerful key. The preview works, so nobody notices. The <a href="https://owasp.org/Top10/2025/A01_2025-Broken_Access_Control/">OWASP Top 10:2025</a> lists broken access control as the number one web application risk. Several of the issues below are forms of it.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">The main vibe coding security risks and how to fix them</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Below are the issues in rough order of how often they cause real damage. You do not need to fix everything on day one. Start at the top.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">1. Missing or loose database rules</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>In Supabase apps, Row Level Security (RLS) is what keeps one user out of another user's data. A table with RLS off, or with a policy that lets every row through, can be read or changed by anyone who has your public key, and that key ships with your site.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The fix is to turn RLS on for every table and write owner-only policies for each action. The details, including views, insert rules and how to test, are in the guide to <a href="/blog/supabase-row-level-security/">Supabase Row Level Security</a>. If you only read one other post, make it that one.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">2. Secrets in frontend code or public repos</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A secret key is anything that gives full access to a service: a Stripe secret key, an OpenAI key, a Supabase service role key, an email provider key. These must only live on a server.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>AI tools sometimes paste these keys straight into a component, or put them in an environment variable with a public prefix like NEXT_PUBLIC_ or VITE_. Anything with those prefixes ends up in the JavaScript that every visitor downloads. Keys also leak when a project is pushed to a public GitHub repo with a .env file inside.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>How to fix it:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Move every secret to a server function</strong> or your host's server-side environment variables.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Rotate any key that has ever been in the browser or a public repo.</strong> Deleting the line is not enough, because the old value is still in the history and in anyone's copy.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Turn on secret scanning.</strong> GitHub's <a href="https://docs.github.com/en/code-security/secret-scanning/introduction">secret scanning and push protection</a> can detect exposed credentials and block a push that contains one.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">3. Auth done only in the UI</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>This one is easy to miss because the app looks right. The AI hides the "Delete user" button for normal users, or redirects them away from the admin page. But the request behind that button still works for anyone who sends it.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>A hidden button is not a permission check. Anyone can open the browser's developer tools and call the same API or database query directly. Every action that matters must be checked on the server or in the database. That means checking who the user is, and whether they are allowed to do this specific thing to this specific record.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>A good habit: for every admin or paid feature, ask "what stops a logged-in free user from calling this directly?" If the answer is "they cannot see the button", it is not protected.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">4. Missing input validation and injection</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>AI-generated forms often trust whatever the browser sends. The frontend may check that an email looks like an email, but the server accepts anything. That opens the door to bad data, and in worse cases to injection, where user input gets treated as code or as part of a database query.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>How to fix it:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Validate on the server,</strong> not only in the form. Check type, length and allowed values.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Use parameterised queries</strong> or your database client's normal query builder. Never build SQL by gluing strings together with user input.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Escape output</strong> that shows user content, and be careful with any code that renders raw HTML.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Do not let users set fields they should not control,</strong> such as role, price, user_id or is_admin.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">5. Insecure file uploads and storage buckets</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Profile pictures, invoices and documents usually go into a storage bucket. Generated code often makes the bucket public so images load without fuss. That is fine for a logo. It is not fine for passports, contracts or private files.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Supabase Storage uses the same RLS idea as the database. Its <a href="https://supabase.com/docs/guides/storage/security/access-control">storage access control docs</a> explain how to write policies on uploads. In practice:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Keep private files in private buckets</strong> and serve them with short-lived signed URLs.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Scope paths by user,</strong> for example a folder named after the user ID, and match that in your policies.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Limit file types and sizes</strong> on the server, not just in the file picker.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Do not trust the file name or the type the browser reports.</strong></li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">6. Unprotected API routes and serverless functions</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Next.js API routes, Supabase Edge Functions and Netlify or Vercel functions are where your app does its private work. AI tools often create them without any check on who is calling.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Each route should verify the user's session or token at the start, then check that the user owns the thing they are asking about. Routes that should only be called by another service, such as a Stripe webhook, should verify the signature that service sends. Routes that are only for testing should be deleted before launch. If you have no idea how many routes your app has, that is a good first thing to find out.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">7. Dependency risks and slopsquatting</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Every package your app installs is code you did not write. AI tools add packages freely, and some of them are old, unmaintained or carry known vulnerabilities.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>There is a newer problem too. Language models sometimes suggest packages that do not exist. A <a href="https://www.usenix.org/conference/usenixsecurity25/presentation/spracklen">USENIX Security 2025 paper</a> tested 16 code-generating models and found that the average share of hallucinated package names was at least 5.2% for commercial models and 21.7% for open-source models. If an attacker registers one of those made-up names, the next person who runs the AI's install command gets the attacker's code. This is often called slopsquatting. The older version of the same trick, typo-squatting, uses names one letter away from a popular package.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>How to fix it:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Check every package name before installing it.</strong> Look at the registry page, the download count, the repo and how long it has existed.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Commit your lock file</strong> so installs are repeatable.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Run your package manager's audit command</strong> and update what it flags.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Remove packages you do not use.</strong> Fewer packages means fewer surprises.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">8. Prompt injection if your app uses an LLM</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>If your app sends user text, uploaded files or web pages to a language model, someone can hide instructions in that content. The model may follow them. <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/">OWASP ranks prompt injection first</a> in its Top 10 for LLM Applications.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>There is no perfect fix, so the goal is to limit what a tricked model can do:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Treat model output as untrusted input,</strong> the same as anything a user types.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Give the model the least access it needs.</strong> If it can call tools, keep them narrow and check permissions on the server for every call.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Keep secrets and other users' data out of the prompt.</strong></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Ask a human to confirm</strong> before the model sends emails, moves money or deletes anything.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>If you are adding AI features and want them built safely from the start, that is what my <a href="/services/ai-integration/">AI integration service</a> covers.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">9. Over-permissive CORS</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>CORS settings tell browsers which websites may call your API. Generated code often sets it to allow every origin, usually to silence an error during development. On its own this is not always a disaster, but combined with cookie-based logins it can let other sites make requests as your users.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Set CORS to the exact domains your app uses. Do not allow every origin together with credentials. Review it again when you add a new domain.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">10. No rate limiting</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Without limits, anyone can hit your login form thousands of times, flood your sign-up page, or run up your AI and email bills overnight. AI tools rarely add rate limits unless asked.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Add limits to login, sign-up, password reset, contact forms and any route that calls a paid API. Your host, your auth provider or a small middleware can usually handle it. Also set spending caps and usage alerts with every paid provider, so a problem shows up as an email and not a huge invoice.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">11. Verbose errors that leak data</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>When something fails, generated code often sends the full error back to the browser. That can include stack traces, SQL queries, table names, file paths or even keys. It is useful while building. In production it hands an attacker a map.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Show users a short, plain message. Log the full error on the server where only you can see it. Check that your production build is not running in debug mode.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">How to check your own app this week</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>You do not need a full audit to make progress. Set aside an afternoon and work through this list:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li>Open your Supabase dashboard, check that RLS is on for every table, and run the Security Advisor.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Search your code for words like secret, service_role, sk_live and api_key, and check which files run in the browser.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Check whether your repo is public. If it is, look for .env files in the history and rotate anything you find.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Log in as a normal user, open developer tools, and try calling an admin action directly.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>List your API routes and serverless functions, and confirm each one checks who is calling.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Look at your storage buckets and confirm private files are not in a public bucket.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Review your package list for names you do not recognise, and run an audit.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Trigger an error on purpose and see what the browser receives.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Set spending limits on every paid API.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>If something on this list turns up a problem and you are not sure how deep it goes, my guide on <a href="/blog/fix-ai-generated-app/">how to fix an AI-generated app</a> explains how to work through fixes safely without breaking the rest of the app. Before launch, the <a href="/blog/vibe-coded-app-production-ready/">vibe coded app production ready checklist</a> covers payments, backups and ownership as well.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">FAQ</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Are vibe-coded apps less secure than hand-written ones?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Not by nature. A careful developer using AI tools can ship secure code. The problem is that vibe coding makes it easy to ship without anyone checking access rules, keys and server logic. The vibe coding security risks in this post are the same risks any web app has. They just slip through more often when nobody reviews the code.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Can I ask the AI tool to fix these issues itself?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Sometimes, yes. Narrow requests work best, such as "add an owner-only RLS policy to the orders table". But the same tool created the gap, and it cannot always tell what your app should allow. Always test the result yourself, for example by logging in as a different user and trying to read their data.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Do I need a security review before launch?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>If your app stores personal data, takes payments or has paying users, a review before launch is worth it. It is far cheaper than cleaning up after a leak. If your app is a private prototype with test data only, the checklist above is a reasonable start.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">What should I fix first?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Start with database rules and secret keys. Those are the two issues that most often expose real user data. After that, check server-side auth on your API routes, then work down the list.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Get a second pair of eyes on your app</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>I have been building and fixing web apps since 2018, and I also work on apps built with AI tools. If you want me to look at yours, go through the findings with you and fix what matters, <a href="/book-a-call/">book a call</a> and tell me what you have built. For a full written review of each area above, see the <a href="/services/vibe-code-audit/">vibe code audit</a>. If you already know what is wrong, see the service to <a href="/services/fix-ai-built-app/">fix an AI-built app</a>.</p>
+<!-- /wp:paragraph -->

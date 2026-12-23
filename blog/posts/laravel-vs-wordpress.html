@@ -1,0 +1,184 @@
+<!-- wp:paragraph -->
+<p>Laravel vs WordPress is a common question when a business needs more than a brochure site: a client portal, a booking system, an internal tool or a custom platform. Both are built on PHP, both are mature and both have large communities. They are designed for very different jobs, though, and picking the wrong one can cost you months.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>This guide explains what each one is good at, where each one struggles, and how to decide for your project. I work with both, so the goal is to help you pick the right tool, not to push one.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What each one actually is</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>WordPress</strong> is a content management system. It gives you a ready-made admin, users, media library, pages, posts and a huge plugin ecosystem from day one. You add features by installing plugins or writing custom code on top of what is already there.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Laravel</strong> is a web application framework. It gives developers well-designed building blocks: routing, the Eloquent ORM and database migrations, authentication, queues, task scheduling, email, testing and more. Official starter kits can set up login, registration and a basic dashboard, but it does not give you a finished admin or content pages out of the box. You build exactly the application you need, and nothing else.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>A simple way to think about it: WordPress is a furnished house you can renovate. Laravel is a set of high-quality materials and tools for building a house to your own plan.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">When WordPress is the better choice</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>WordPress is usually the right call when content and marketing are at the centre of the project.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Content-heavy sites.</strong> Blogs, service pages, landing pages and news, edited by non-technical staff.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Online stores.</strong> WooCommerce covers most small and medium store needs.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Standard features.</strong> Forms, bookings, memberships, events and multilingual content are often available as tested plugins.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Tight budgets and timelines.</strong> You start with a working admin instead of building one.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Marketing teams that need control.</strong> Editors can build and change pages without a developer.</li>
+<!-- /wp:list-item -->
+</ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>If you are weighing WordPress against a fully custom website more generally, my post on <a href="/blog/wordpress-vs-custom-website/">WordPress vs a custom website</a> covers that choice in more depth.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">When Laravel is the better choice</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Laravel shines when the project is really an application, and the business logic is the hard part.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Complex business rules.</strong> Custom pricing, approvals, workflows, calculations or multi-step processes that no plugin fits.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Unique data structures.</strong> Many related records, such as projects, tasks, invoices and clients, that would be awkward to force into WordPress posts and custom fields.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>User dashboards and portals.</strong> Logged-in areas where customers or staff manage their own data.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Integrations and APIs.</strong> Apps that sync with other systems, process background jobs or serve a mobile app.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Long-term products.</strong> Software you will keep extending for years, where clean structure and automated tests pay off.</li>
+<!-- /wp:list-item -->
+</ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Side-by-side comparison</h2>
+<!-- /wp:heading -->
+
+<!-- wp:table {"hasFixedLayout":true} -->
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><th>Factor</th><th>WordPress</th><th>Laravel</th></tr></thead><tbody><tr><td>What it is</td><td>Content management system</td><td>Web application framework</td></tr><tr><td>Admin panel</td><td>Built in</td><td>Built by the developer, or added with a package such as Filament (free and open source) or Laravel Nova (paid licence)</td></tr><tr><td>Time to first version</td><td>Fast for content sites</td><td>Slower, everything is built to fit</td></tr><tr><td>Custom business logic</td><td>Possible, can get messy</td><td>Designed for it</td></tr><tr><td>Plugins and packages</td><td>Huge plugin library for site features</td><td>Packages for developers, fewer ready-made features</td></tr><tr><td>Editing pages</td><td>Easy for non-technical staff</td><td>Needs a CMS feature built in</td></tr><tr><td>Hosting</td><td>Cheap shared hosting works for many sites</td><td>Best on a VPS (often managed with Laravel Forge) or Laravel Cloud, shared hosting can work for simple apps</td></tr><tr><td>Best for</td><td>Websites, blogs, stores, marketing</td><td>Portals, SaaS, internal tools, complex apps</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Cost and timeline</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>For a content site or a small store, WordPress is almost always cheaper and faster to launch, because so much already exists. My guide to <a href="/blog/wordpress-website-cost/">WordPress website cost</a> shows typical price ranges. Hosting is part of the cost too. A simple Laravel app can run on shared hosting that offers a recent PHP version (8.3 or newer for Laravel 13) and Composer, but queue workers, scheduled tasks and smooth deployments are much easier on a VPS or a managed service such as Laravel Forge or Laravel Cloud.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>For a real application, the picture changes. A WordPress build may start faster, but as plugins and custom code pile up to handle complex logic, new features tend to get harder and riskier unless the custom code is kept well organised. A Laravel build usually costs more at the start, then tends to stay easier to change because the structure was designed for your exact needs, as long as the code is written and tested with care.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The question is not which one is cheaper. It is which one will still be cheap to change in two years.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Security and maintenance</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Both can be secure when built and maintained well. They just need different kinds of care.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>WordPress is a popular target, so updates for core, themes and plugins matter. Most problems come from outdated or poorly written plugins and themes rather than WordPress core, which has a dedicated security team and can install minor security releases automatically. A Laravel app usually has fewer add-ons for an owner to install and forget about, but its security depends heavily on the quality of the custom code, and it still needs regular framework and Composer package updates. Laravel publishes a clear <a href="https://laravel.com/docs/releases">support policy</a> showing how long each version receives bug and security fixes: currently 18 months of bug fixes and two years of security fixes for each major release, with a new major version about once a year.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">The hybrid option</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Many businesses end up using both. WordPress runs the public website, blog and marketing pages, where editors need freedom. A Laravel app runs the customer portal or internal system, often on a subdomain such as app.yourcompany.com. Each tool does what it is best at, and the marketing team never has to wait for a developer to change a landing page.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>This setup also lets you start small. Launch the WordPress site first, then add the Laravel app when the business process is clear.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">How to decide</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Ask yourself these questions:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li>Is the main job of the project to publish content or to run a business process?</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Does a well-supported WordPress plugin already do most of what I need?</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Will non-technical staff edit pages often?</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>How complex are my data and rules, and how much will they change?</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Is this a site I will refresh in a few years, or a product I will keep building on?</li>
+<!-- /wp:list-item -->
+</ol>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Mostly content, standard features and frequent page edits point to WordPress. Complex rules, unique data and a long-lived product point to Laravel. A mix of both often points to the hybrid option.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Summary</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>WordPress is a content management system. Laravel is a framework for building custom applications.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Choose WordPress for websites, blogs, stores and marketing-driven projects.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Choose Laravel for portals, dashboards, complex workflows and long-term software products.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Many businesses use both: WordPress for the public site, Laravel for the app behind it.</li>
+<!-- /wp:list-item -->
+</ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Have a project in mind and not sure which way to go? <a href="/book-a-call/">Book a free call</a> and we can map your requirements to the right tool before any code is written.</p>
+<!-- /wp:paragraph -->

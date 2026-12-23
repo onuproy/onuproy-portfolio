@@ -44,7 +44,7 @@ out = f'''<!doctype html>
   <div class="nav">
     <a class="brand" href="/" aria-label="Onup Roy, home"><svg><use href="#logo"/></svg></a>
     <nav class="links" aria-label="Main">
-      <a href="/#work">Work</a><a href="/#services">Services</a><a href="/blog/" aria-current="true">Blog</a><a href="/contact/">Contact</a>
+      <a href="/#work">Work</a><a href="/services/">Services</a><a href="/blog/" aria-current="true">Blog</a><a href="/contact/">Contact</a>
     </nav>
     <a class="bk-home" href="/book-a-call/">BOOK A CALL<svg><use href="#arrow"/></svg></a>
   </div>
@@ -56,7 +56,7 @@ out = f'''<!doctype html>
 <div class="wrap">
   <footer class="bl-foot">
     <span>© 2026 Onup Chandra Roy · WordPress &amp; front-end developer</span>
-    <nav aria-label="Footer"><a href="/">Home</a><a href="/#work">Work</a><a href="/blog/">Blog</a><a href="/book-a-call/">Book a call</a><a href="/contact/">Contact</a><a href="{{{{fiverr:url}}}}" target="_blank" rel="noopener">Fiverr</a></nav>
+    <nav aria-label="Footer"><a href="/">Home</a><a href="/#work">Work</a><a href="/services/">Services</a><a href="/blog/">Blog</a><a href="/book-a-call/">Book a call</a><a href="/contact/">Contact</a><a href="{{{{fiverr:url}}}}" target="_blank" rel="noopener">Fiverr</a></nav>
   </footer>
 </div>
 </body>

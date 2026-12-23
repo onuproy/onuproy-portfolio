@@ -1,0 +1,249 @@
+<!-- wp:paragraph -->
+<p>I have built and looked after WordPress sites since 2018, at an agency and as a freelancer. Most of them use Elementor, ACF, WooCommerce and a few custom plugins. Over those years I kept running into the same small risk, so I built SnipTidy, a WordPress snippet plugin that puts safety first. This post explains why I made it, what it does, what it does not do yet, and what building it taught me.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">The small changes that keep breaking sites</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Small changes are part of everyday work on a client site. Someone wants a CSS fix for a button on mobile. A shop needs a notice bar for a holiday sale. A client asks for a new line in the footer, or a video embed on one page.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>None of these jobs are big. But look at where that code usually goes:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>functions.php</strong> in the theme, which runs as PHP on every page load.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>The theme customizer</strong>, where extra CSS sits in one long box with no history.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Code snippet plugins</strong> that can run any PHP you paste into them.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>All three work. All three have the same weak spot. One typo or a bad paste can break a live site. And in many setups there is no draft, no preview and no easy way back. You save, you refresh, and you find out.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>When the site is fine, nobody thinks about this. When it is not, you are trying to find a missing bracket while visitors see a broken page. If you cannot reach the admin area, you need FTP or file manager access just to undo one line. I did not want small changes to carry that kind of risk.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What I wanted from a WordPress snippet plugin</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Before I wrote any code, I wrote down a short list of rules. Every feature in SnipTidy comes back to one of them.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">1. Never run the user's code as PHP or JavaScript</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>This is the big one. SnipTidy never runs the code you type as PHP or JavaScript. Every snippet is checked against a strict allow-list before it can be published.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>For CSS, that means modern CSS works, including media queries, custom properties, grid, flexbox, animations and @font-face. Risky rules such as @import, script breakouts and expressions are blocked. For HTML, content markup, images, tables and YouTube or Vimeo embeds are fine. Scripts and event handlers are never allowed.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Your code is checked and turned into safe output. It is never run as code on your server.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">2. Draft first</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Saving never touches your live site. Every change starts as a draft, and visitors keep seeing the live version until you publish. That sounds simple, but it changes how you work. You can save half-finished work, come back tomorrow, and nothing on the front end moves.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">3. Preview before anyone else sees it</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>You can preview any draft privately in a sandboxed window, at desktop, tablet and mobile size. Your site is not changed. For me this matters most on mobile, because that is where a small CSS change most often surprises you.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">4. Keep every version</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Every version is kept. You can compare the live version, the editor and any saved version side by side, both settings and code, line by line. If an older version was better, you restore it as a new draft in one click. No more guessing what the CSS looked like last week.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">5. A way to stop everything at once</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>There is an <strong>Emergency Stop</strong> on every SnipTidy screen and as a Dashboard widget. It pauses every snippet on the site at once. When you have fixed the problem, Resume brings everything back.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">6. Recover on its own, and say what happened</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>If published output fails on the server, SnipTidy restores the last working version or pauses that snippet. It also logs it. The <strong>Recovery Log</strong> lists every automatic restore or pause, so you can see what happened instead of wondering why something disappeared.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">7. Safe mode without logging in</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Sometimes you cannot reach the admin area at all. For that case, you can add a SNIPTIDY_SAFE_MODE constant set to true in wp-config.php. That turns on safe mode without logging in, so you have a way out even on a bad day.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Where snippets go and when they show</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Safety is the main idea, but a WordPress snippet plugin also has to be useful. You choose where a snippet is inserted: the site head, after the body opens, the footer, before or after the post content, after a chosen paragraph, theme footer and sidebar hooks, or anywhere with a shortcode.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Then you choose when it shows:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>On the whole site, the front page, or one chosen page or post.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>On all screens, desktop only or mobile only, with your own breakpoint.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>For everyone, logged-in users or guests.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>On pages only or posts only, with chosen pages or posts excluded.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Between a start and end date and time, in your site time zone.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>If a rule can never match, SnipTidy shows a clear warning, so nothing fails silently. That last part came straight from experience. A snippet that quietly does nothing wastes as much time as one that breaks something.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">The snippet types</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>SnipTidy supports these types:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>CSS</strong>, with the limits I described above.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>HTML</strong>, for content markup, images, tables and video embeds.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Plain text</strong>, shown exactly as written.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>PHP text output</strong>, a small, safe interpreter for simple dynamic text such as the site name or a copyright line. Your PHP is read, never executed, and the result is always escaped.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>JavaScript DOM actions</strong>, for simple page changes such as setting text, toggling a class or changing a colour, one action per line. Your lines become data for a fixed, built-in script.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>XML</strong>, as draft-only storage with syntax checks.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>The editor has syntax highlighting, line numbers and live error checks as you type, with the exact line and a plain-language fix. It also keeps a private recovery copy of unsaved edits if your browser closes, and two people editing the same snippet cannot overwrite each other.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">The honest limits</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>I want to be clear about what SnipTidy is not, yet.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>It does not run real PHP or real JavaScript. The PHP text output and DOM action types are deliberately small. If you need real PHP hooks or custom JavaScript today, use a plugin built for that purpose.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Advanced features are planned for later versions. The current list includes advanced PHP snippets for hooks and functions with error protection, advanced JavaScript beyond DOM actions, more HTML elements and CSS features, and more conditional logic rules such as user role, URL and post category.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>I would rather ship a smaller tool that is safe than a bigger one that brings back the risk I was trying to remove.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Who it is for, and who should use something else</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>SnipTidy is a good fit if you:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Look after client sites and make small CSS, HTML or text changes often.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Want drafts, previews and history for those changes.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Want a way to stop everything quickly if something looks wrong.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>It is not the right tool if you need to add PHP functions, hooks or custom scripts. For that, use a WordPress snippet plugin that is built to run code, and keep good backups. Also note that only administrators who can edit plugins can create, edit or publish snippets. If your site disables file editing in wp-config.php, SnipTidy shows a notice and editing is turned off.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What building it taught me</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A few lessons stayed with me, and they apply to client work as much as to plugins.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Design for the failure case first.</strong> It is easy to plan the happy path. The harder questions are what happens when a snippet fails, when the admin area is down, or when two people edit at once. Answering those first shaped the whole plugin.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Make the safe path the default.</strong> Drafts are not an option you turn on. Saving is always a draft. People follow the default, so the default has to be safe.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Never fail silently.</strong> Warnings for rules that cannot match, a Recovery Log for automatic fixes, and plain-language error messages all come from the same idea. People should know what happened and why.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Saying no is part of the design.</strong> Leaving out real code execution was the hardest decision. It also made everything else possible.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>These are the same habits I try to bring to client sites. If you are wondering why care after launch matters so much, I wrote about <a href="/blog/wordpress-maintenance-cost/">what WordPress maintenance really costs</a>. And if a site feels heavy, here is <a href="/blog/why-is-my-wordpress-site-slow/">why a WordPress site gets slow</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Where SnipTidy is now</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>SnipTidy is at version 0.1.0. It needs WordPress 6.8 or later and PHP 8.2 or later, and it is licensed under GPLv2 or later. It does not contact any external service, does not track you and does not add credit links to your site.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>I have submitted it to the WordPress.org plugin directory, and it is waiting for review. Until then, you can read the <a href="https://github.com/onuproy/sniptidy">SnipTidy source code on GitHub</a>. When it is approved, I will write a launch post.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Tell me what you think</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>If you try SnipTidy, or you have a snippet workflow that works well for you, I would like to hear about it. Ideas and bug reports help the next version. And if you need help with your own site, I offer <a href="/services/wordpress-developer/">WordPress development</a> for custom builds and fixes. You can <a href="/book-a-call/">book a call</a> and we can talk it through.</p>
+<!-- /wp:paragraph -->

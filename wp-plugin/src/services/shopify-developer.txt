@@ -1,0 +1,30 @@
+{"order":3,"name":"Shopify development","short":"Shopify stores, theme changes and custom sections built from your design.","type":"Shopify development","kw":"hire Shopify developer","title":"Hire a Shopify Developer for Your Store | Onup Roy","desc":"Hire a Shopify developer for a new store, theme customisation or custom sections built from your design. Clean Liquid code, fast pages, a fixed quote.","h1":"Hire a Shopify developer for a store that matches your brand.","lede":"I set up Shopify stores and customise themes with clean Liquid, HTML, CSS and JavaScript. If you have a design, I build it section by section, so you can rearrange pages in the theme editor later.","reviews":["figma","pixel","comms"],"related":["woocommerce-developer","webflow-developer","website-speed-optimization"],"posts":["woocommerce-vs-shopify","high-converting-website"],"cta":"quote","cta_noun":"store"}
+===
+<h2>What I can do in Shopify</h2>
+<ul>
+<li><strong>New store setup</strong>: theme, pages, collections, navigation, shipping, taxes and payments.</li>
+<li><strong>Design to theme</strong>: your Figma or XD design built as custom Online Store 2.0 sections and blocks.</li>
+<li><strong>Theme changes</strong>: product page layouts, mega menus, filters, upsell blocks, and fixes after a theme update.</li>
+<li><strong>Speed work</strong>: removing unused app scripts, lighter images and fonts, and cleaner Liquid loops.</li>
+<li><strong>Moving to Shopify</strong> from WooCommerce, Wix or another platform, with redirects for old URLs.</li>
+</ul>
+<h2>Built from your design</h2>
+<p>Matching a design closely is the part of front-end work I enjoy most. On Shopify that means your product page looks like the mockup on every screen size, and every section is editable in the theme editor instead of hard-coded.</p>
+<h2>How a Shopify project runs</h2>
+<ol>
+<li>You share the store (collaborator access) or the design, and a list of what you want.</li>
+<li>I send a fixed quote and a timeline.</li>
+<li>I work on a duplicate, unpublished theme, so customers never see half-finished changes.</li>
+<li>You review it on preview links, then we publish together.</li>
+</ol>
+<h2>Shopify or WooCommerce?</h2>
+<p>Not sure which platform fits? Read my <a href="/blog/woocommerce-vs-shopify/">WooCommerce vs Shopify comparison</a>, or see my <a href="/services/woocommerce-developer/">WooCommerce service</a>.</p>
+===
+Q: Do you build custom Shopify apps?
+A: For most stores a custom theme section or a small script solves the problem without an app. When a custom app is really needed, I will say so and scope it separately.
+Q: Can you customise my existing Shopify theme?
+A: Yes. I work on a copy of your theme, keep the changes in clean sections, and note what changed so a future theme update is easier.
+Q: Do I need to give you my password?
+A: No. I send a collaborator request from my Shopify Partner account, you approve it in your admin, and you can remove the access at any time.
+Q: How long does a Shopify store take?
+A: A store on an existing theme is much faster than a fully custom design. You get a written timeline with the quote.
