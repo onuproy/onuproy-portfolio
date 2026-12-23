@@ -108,4 +108,6 @@ It depends on what is wrong. A login bug and a full security clean-up are very d
 
 ## Get help fixing your AI-built app
 
+Built with Lovable? See [how to fix a Lovable app that keeps breaking](/blog/fix-lovable-app/). Not broken yet but about to launch? Run through the [production-ready checklist](/blog/vibe-coded-app-production-ready/), or ask for a [vibe-coded app audit](/services/vibe-code-audit/) before real users arrive.
+
 Fixing apps built with AI tools is one of my main services. I fix the cause, check security and payments, and get the app ready to launch. See [how I fix AI-built apps](/services/fix-ai-built-app/), or [book a free call](/book-a-call/) and we can look at yours together.
