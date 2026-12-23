@@ -1,0 +1,315 @@
+<!-- wp:paragraph -->
+<p>Your Lovable project worked yesterday. Today the preview is blank, a build error sits in the chat, or login fails for real users. You ask Lovable to fix it, and something else breaks. This post explains why that happens and how to fix Lovable app problems step by step, from the prompt loop to Supabase, publishing, SEO and handing the code to a developer.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>I am an independent developer, not part of Lovable. Lovable is a good tool for getting an idea working fast. The problems below are what tends to show up once a project grows, gets real users or goes live on its own domain. If you want the general version for any AI tool, read my guide on <a href="/blog/fix-ai-generated-app/">how to fix an AI-generated app</a>. This one is only about Lovable.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Why Lovable apps break once they grow</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Lovable writes a real React project. Each prompt changes files in that project. Early on, the project is small and the agent can keep all of it in view. Later there are dozens of components, a database, auth rules and server functions. A prompt about one screen can now touch shared code that other screens depend on.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>There are no tests watching those shared parts. So nothing tells you that the change to the pricing page also changed how the header loads the user. You find out when someone reports it.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>That is not your fault. It is what happens to any codebase that changes fast without checks. The fix is to slow down the changes, not to stop using the tool.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">How to fix Lovable app bugs without the prompt loop</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>This is the classic loop. You fix the form, and the dashboard breaks. You fix the dashboard, and the form breaks again. After a few rounds, nobody knows which version was right.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Here is how to get out of it:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Stop and go back to a version that worked.</strong> Lovable keeps a version history of every change. Open History, find the last good version and use Revert. You can also bookmark good versions so they are easy to find later. Lovable explains this on its <a href="https://docs.lovable.dev/features/projects/history">version history page</a>.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Know what revert does not do.</strong> Reverting restores the code. It does not roll back your database data or migrations. If a prompt changed a table, that change stays.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Ask for a diagnosis before a change.</strong> Lovable's debugging guide suggests switching to Plan mode and asking for the root cause first, instead of retrying blind fixes.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Make one small request at a time.</strong> Name the page, describe what you see and what you expected, and say what must not change.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>If the same bug comes back three times, the prompt is not the problem. The structure of the code is. That is the moment to look at the code itself, which I cover further down.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Blank screens and build errors</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A blank screen almost always means the JavaScript crashed before the page could draw. A build error means the code could not be compiled at all.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">What to check first</h3>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Open the browser console.</strong> Press F12 and look at the Console tab. The red line at the top usually names the file and the problem.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Use Try to fix once or twice, not ten times.</strong> When an error appears, Lovable shows a Try to fix button that attempts a repair. Lovable's own debugging guide suggests using it once or twice, then changing approach.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Look at what changed last.</strong> A blank screen right after a prompt usually comes from that prompt. Revert, confirm the app loads, then ask for the change again in smaller steps.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Check the preview and the live site separately.</strong> A failing build blocks publishing, so your live site may still be the old version while the preview is broken. That is useful. It means your users are probably fine while you fix it.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Common causes include a missing import after a component was renamed, a page that reads user data before it has loaded, and a package that was added in one file but not installed.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Supabase connection, RLS and auth problems</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Most Lovable apps store data in Supabase. That can be Lovable's built-in backend (called Cloud in parts of the product) or your own Supabase project connected to Lovable. Lovable's <a href="https://docs.lovable.dev/integrations/supabase">Supabase integration docs</a> explain the difference. Many problems come from not knowing which one your project uses.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Data that loads in the preview but not for users</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>This is usually Row Level Security. RLS is the set of rules in the database that decides who can read or write each row. If the rule is too strict, users see empty lists. If it is too open, users can see each other's data. Lovable's docs say every table should have RLS policies before you go live, and that you should check them yourself. Lovable also runs automated security checks on your database setup, which are a good place to start. My post on <a href="/blog/supabase-row-level-security/">Supabase Row Level Security</a> shows how to read and fix these rules.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Login works for you but not for others</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Check these in order:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Email confirmation.</strong> Lovable's docs suggest turning it off while testing and back on before launch. If it is still off, anyone can sign up with any address. If it is on but emails are not arriving, new users get stuck.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Redirect URLs.</strong> After you add a custom domain, the auth settings must allow that domain. Otherwise, login links send people back to the old address or fail.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Social login.</strong> With your own Supabase project, providers like Google are turned on in the Supabase dashboard first. Lovable then adds the button.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Switching backends is not one click</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Lovable's docs say there is no automatic migration between the built-in backend and your own Supabase project, in either direction. If someone asked the agent to "switch to Supabase" halfway through a build, you may have two half-connected backends. A developer should map where each table and user actually lives before anything else changes.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Edge functions and secrets</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>When your app needs to call Stripe, an AI model or another paid service, the call should run on the server. In Lovable, that usually means an edge function. You describe what you need, and Lovable writes and deploys it.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>API keys belong in Lovable's Secrets. Lovable's Secrets docs say they are encrypted, injected into edge functions and never reach the browser. You can replace a secret, but you cannot read it back.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Where this goes wrong:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>A secret key ended up in front-end code.</strong> Anything named with the VITE_ prefix is built into the browser bundle. That is fine for public values. It is not fine for a Stripe secret key or an AI provider key. If that happened, move the key into Secrets and replace the old key with the provider, because it was public.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>A remixed project lost its secrets.</strong> Secrets you added by hand are not copied when you remix. The new project's functions fail until you add them again.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>The function fails quietly.</strong> Lovable can read edge function logs and show the error in chat. With your own Supabase project, you can also open Edge Functions in the Supabase dashboard and read the logs there.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Custom domain and publishing issues</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Two separate things have to be right: the domain and the published build.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Custom domains need a paid plan.</strong> You add the DNS records Lovable shows you at your domain provider. These include an A record and a TXT record that proves you own the domain.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>DNS takes time to settle.</strong> Lovable's docs say changes can take up to 72 hours, though most are live within a few hours. Use Check status to refresh. Do not keep deleting and adding records while you wait.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>A ready domain still needs a publish.</strong> Lovable's docs say the domain starts serving when you publish. If it shows Ready but visitors see nothing, publish.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Updates need a publish too.</strong> If you fixed something in the editor but the live site looks old, check that you published again and that the build did not fail.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Watch for old records.</strong> Records left from a previous host can clash with the new ones. Remove old A, AAAA or CNAME records for the same name.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">SEO and rendering on Lovable</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>This changed in 2026, so the answer depends on when your project was made.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Older Lovable projects run on React with Vite. That is a single page app. The browser gets a mostly empty page and builds the content with JavaScript. Lovable pre-renders published pages for a list of verified search and social bots. Tools outside that list see very little.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Newer projects use TanStack Start. It renders each page into finished HTML on the server before sending it, so search engines, AI crawlers and link previews all see the full page. Lovable's <a href="https://docs.lovable.dev/features/upgrade-to-tanstack-start">TanStack Start upgrade page</a> says it became the default for new projects in May 2026.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>What this means for you:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Check which stack you are on.</strong> If your project is eligible, Lovable shows a Migrate to TanStack Start option. If you do not see it, you are either already on it or not eligible.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>The upgrade changes the project, not the live site.</strong> You can test it, then publish when it works. You can also revert from version history.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Rendering is only part of SEO.</strong> Each page still needs its own title, description and real text. A landing page with one heading and three buttons will not rank, whatever renders it.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>If search traffic is the main goal and the app part is small, it may make sense to move the marketing pages elsewhere. My guide on <a href="/blog/migrate-ai-website-to-wordpress/">moving an AI-built website to WordPress</a> covers that option.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Credits burning on repeated fixes</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Every prompt uses credits. When you are stuck in a loop, you pay for each attempt, even the ones that make things worse. Reverting does not refund the credits spent on the bad versions.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Lovable gives a small number of free Try to fix uses, which come back 24 hours after you use them. Prompts you write to fix things use credits like any other message. So ten rounds of "it's still broken, please fix" can cost more than you expect and leave the app in worse shape.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>A simple rule helps when you fix Lovable app errors. If two focused attempts have not fixed it, stop prompting. Revert to the last good version and look at the actual code or error. That costs nothing extra.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">When to stop prompting and use the code</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>You do not have to choose between Lovable and real code. You can use both.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Edit code inside Lovable.</strong> The Code tab opens the code editor. On paid plans you can search files and make manual edits. Lovable's docs say editing and saving code yourself does not use credits. The free plan shows code as read only.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Sync with GitHub.</strong> GitHub sync is two way. Lovable's changes are pushed to your repository, and pushes to the active branch come back into Lovable. It is available on all plans.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Work locally.</strong> Once the repo is on GitHub, you or a developer can clone it, run it locally and use any editor, including Cursor.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Download the codebase.</strong> If you only need a one-time copy, paid plans can download the whole project as a zip.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Use the code when the same bug keeps coming back, when the fix is one line and you can see it, or when you need tests and proper review before a change goes live.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">How to hand the project to a developer safely</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Handing over a Lovable project is easy to do badly. Here is a safe order:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Connect GitHub first.</strong> Give the developer access to the repository, not your Lovable login.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Bookmark the current version</strong> in Lovable history so everyone knows the starting point.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Share access to the backend the right way.</strong> For your own Supabase project, invite them to the organization. Do not paste passwords or service keys into chat or email.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>List the secrets by name, not by value.</strong> The developer needs to know what exists. If a value must change, you or they can set it directly.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Agree on one branch for their work.</strong> Lovable syncs one branch at a time. Work on a separate branch, review it, then merge.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Write down what is broken and what must not change.</strong> Payments, auth and live user data are the usual "do not touch without asking" areas.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>If you would rather have someone do this with you, my <a href="/services/lovable-developer/">Lovable developer service</a> covers fixing, cleaning up and handing projects back so you can keep building in Lovable.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">FAQ</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Why does my Lovable app show a blank screen?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Usually the JavaScript crashed on load. Open the browser console and read the first red error. If it started after your last prompt, revert to the version before it, confirm the app loads, and make the change again in smaller steps.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Can I edit Lovable code without using credits?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Yes. Lovable's docs say editing and saving code yourself in the code editor does not use credits. Code editing needs a paid plan. You can also sync to GitHub and edit the code anywhere.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Is a Lovable app good for SEO?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Newer projects on TanStack Start render full HTML on the server, which helps search engines and link previews. Older React and Vite projects rely on pre-rendering for verified bots, and may be eligible to migrate. Either way, each page still needs real content and its own title and description.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Should I rebuild my Lovable app from scratch?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Rarely. Most broken Lovable apps have a few root problems, such as RLS rules, an exposed key or tangled shared components. Fixing those is usually cheaper than starting over. A short review of the code tells you which case you are in. My page on how I <a href="/services/fix-ai-built-app/">fix AI-built apps</a> explains what that review covers.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Need a hand with your Lovable project?</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>If you are stuck in the prompt loop or getting ready to launch, I can look at the code with you and tell you what is actually wrong. <a href="/book-a-call/">Book a call</a> and bring your project.</p>
+<!-- /wp:paragraph -->

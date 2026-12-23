@@ -1,0 +1,33 @@
+{"order": 17, "name": "Vibe coded app audit", "short": "Built with Lovable, Bolt, v0 or Cursor? Get a written review of security, payments and data before you launch or raise money.", "type": "Code and security audit for AI-built apps", "kw": "vibe coded app audit", "title": "Vibe Coded App Audit Before Launch | Onup Roy", "desc": "A vibe coded app audit for Lovable, Bolt, v0 or Cursor projects. I check security, Supabase, Stripe, auth and speed, then rank every issue by risk.", "h1": "A vibe coded app audit before real users arrive.", "lede": "Your app works in the demo. The question is what happens when strangers sign up, pay and poke at it. I review the code and the setup behind it, change nothing, and send you a written report with every issue ranked by risk.", "reviews": ["lux", "fussy", "comms"], "related": ["fix-ai-built-app", "mvp-development", "ai-integration"], "posts": ["supabase-row-level-security", "fix-ai-generated-app"], "cta": "book", "cta_noun": "app"}
+===
+<h2>What the vibe coded app audit checks</h2>
+<ul>
+<li><strong>Supabase RLS and policies.</strong> Is row level security on for every table, and do the policies match who should see what? My guide to <a href="/blog/supabase-row-level-security/">Supabase row level security</a> explains why this comes first.</li>
+<li><strong>Exposed keys and secrets.</strong> A service_role key in the frontend, a committed .env file, or API keys anyone can read in the browser.</li>
+<li><strong>Auth flows.</strong> Sign up, login, password reset, email confirmation and roles, tested as a real user and as someone trying to get in where they should not.</li>
+<li><strong>Stripe.</strong> Webhooks that are verified and handle failures, and test keys kept apart from live keys.</li>
+<li><strong>Data validation.</strong> Whether the server checks input, or only the form in the browser does.</li>
+<li><strong>Error handling and logging.</strong> When something breaks, will you know, and will the user see a useful message?</li>
+<li><strong>Performance.</strong> Bundle size, slow queries and pages that load too much at once.</li>
+<li><strong>SEO rendering.</strong> Whether your public pages show real content to search engines or an empty shell.</li>
+<li><strong>Dependencies and licenses.</strong> Outdated or unused packages, known vulnerabilities and licenses that may cause trouble later.</li>
+<li><strong>Backups.</strong> Whether a backup exists and whether it can actually be restored.</li>
+<li><strong>Account ownership.</strong> Who owns the GitHub repo, the Supabase project, Stripe, the domain and hosting on Vercel or Netlify.</li>
+</ul>
+<h2>What you get</h2>
+<p>A written report in plain English. Each issue has a risk level, where it is in the code, and what it would take to fix. Critical items sit at the top, so you know what must happen before launch and what can wait.</p>
+<h2>Audit first, fixes second</h2>
+<p>The audit is read only. I do not change your code while I review it, so the report shows the app exactly as it is today. That makes it useful when you are about to launch, hand the project to a new team, or show it to investors.</p>
+<p>If you want the issues fixed, that is a separate step. You pick which items to fix, and I handle them through my <a href="/services/fix-ai-built-app/">AI-built app fixing service</a>. You can also take the report to your own developer.</p>
+<p>Still building in Lovable and stuck on a feature? See <a href="/services/lovable-developer/">hire a Lovable developer</a>.</p>
+===
+Q: How do I know if my vibe coded app is secure?
+A: You cannot tell from using it. Most problems, like open database tables or a leaked service_role key, are invisible in the app itself. You need someone to read the code and the database settings.
+Q: Will you change my code during the audit?
+A: No. The audit is read only. You get a report first, and any fixes happen later, only if you ask for them.
+Q: What access do you need for a code audit of a Lovable or Bolt app?
+A: Read access to the GitHub repository, and a Developer invite to your Supabase organization. For Stripe and hosting, screenshots of the settings are often enough, or a restricted team role.
+Q: Should I audit my app before raising money?
+A: It helps. Investors and technical advisors often ask how the product is built. A written report shows you know where the risks are and have a plan for them.
+Q: Can you fix the problems the audit finds?
+A: Yes, as a separate job. You choose what to fix from the report. The audit is useful on its own too, if you already have a developer.

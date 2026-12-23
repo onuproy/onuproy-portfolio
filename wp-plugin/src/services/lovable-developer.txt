@@ -1,0 +1,35 @@
+{"order": 18, "name": "Lovable developer", "short": "Stuck in a Lovable, Bolt or v0 project? I work in your code through GitHub, fix what broke and build what the AI could not.", "type": "Development help for Lovable projects", "kw": "hire lovable developer", "title": "Hire a Lovable Developer to Fix and Finish Apps | Onup Roy", "desc": "Hire a Lovable developer when prompts loop and features break. I work in your project through GitHub, fix the errors and build what the AI could not.", "h1": "Hire a Lovable developer when the prompts stop working.", "lede": "Lovable gets you far, fast. Then a prompt fixes one thing and breaks two others, or you need something it cannot do on its own. I step into your existing project, fix what is broken and build the rest in real code.", "reviews": ["lux", "repeat", "comms"], "related": ["fix-ai-built-app", "vibe-code-audit", "mvp-development"], "posts": ["fix-ai-generated-app", "migrate-ai-website-to-wordpress"], "cta": "book", "cta_noun": "app"}
+===
+<h2>When to hire a Lovable developer</h2>
+<ul>
+<li><strong>Your prompts go in circles.</strong> The same error comes back, or each fix undoes the last one.</li>
+<li><strong>Features keep breaking.</strong> Something that worked last week stopped after a new prompt.</li>
+<li><strong>You need custom code.</strong> Logic, integrations or an API the AI cannot get right.</li>
+<li><strong>You want a proper workflow.</strong> Code in GitHub, reviews, staging, and a setup a real developer can work in.</li>
+</ul>
+<p>The same applies to projects from Bolt and v0. Most of them use React, Supabase and Stripe, which are stacks I work in.</p>
+<h2>What I do in your Lovable project</h2>
+<ul>
+<li><strong>Work through GitHub sync.</strong> Lovable can sync your project both ways with a GitHub repository, and its docs say you can clone it and keep working in your own editor. I work in that repo, and my changes show up back in Lovable.</li>
+<li><strong>Fix errors</strong> at the cause, so they stop coming back.</li>
+<li><strong>Add features AI could not</strong>, written by hand and tested.</li>
+<li><strong>Supabase work</strong>: tables, row level security, auth and edge functions. More in my guide to <a href="/blog/supabase-row-level-security/">Supabase row level security</a>.</li>
+<li><strong>Payments</strong> with Stripe, including webhooks and subscriptions.</li>
+<li><strong>Custom domain and deploy</strong>, on Lovable hosting or on Vercel or Netlify.</li>
+<li><strong>Performance and SEO</strong> for pages that need to load fast and show up in search.</li>
+</ul>
+<h2>Keep using Lovable, or move off it</h2>
+<p>If you want to keep building with Lovable, I clean up the code so the AI has a clearer base to work from. If you have outgrown it, I can move the project to a normal dev setup, since Lovable's own docs cover hosting outside Lovable. If your app is mostly a content site, <a href="/blog/migrate-ai-website-to-wordpress/">moving it to WordPress</a> may be the better path.</p>
+<p>I am an independent developer. I am not part of Lovable and do not work for them.</p>
+<p>Not sure what state your app is in? Start with a <a href="/services/vibe-code-audit/">vibe coded app audit</a>, or read <a href="/blog/fix-ai-generated-app/">how to fix an AI-generated app</a>.</p>
+===
+Q: Can a developer edit my Lovable project outside Lovable?
+A: Yes. Once you connect the project to GitHub, a developer can clone the repository and work in their own editor. Changes pushed to the synced branch come back into Lovable.
+Q: Will I still be able to use Lovable after you change the code?
+A: Yes, if that is what you want. I work within the structure Lovable expects, so you can keep prompting after I finish.
+Q: How do I give a developer access to my Lovable project?
+A: Connect the project to GitHub in Lovable and add me to the repository. If you use your own Supabase project, invite me to it with the Developer role.
+Q: Why does Lovable keep breaking my app?
+A: Each prompt changes code without a full picture of the project. Over time small conflicts pile up. Reading the code as a whole and fixing the cause usually stops the loop.
+Q: Do you also help with Bolt and v0 projects?
+A: Yes. The work is the same: get the code into GitHub, find what is broken and fix it in a way you can keep building on.

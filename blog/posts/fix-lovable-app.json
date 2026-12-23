@@ -1,0 +1,14 @@
+{
+  "title": "How to Fix a Lovable App That Keeps Breaking",
+  "slug": "fix-lovable-app",
+  "topic": "custom-development",
+  "excerpt": "Why Lovable apps break as they grow, and how to fix the prompt loop, blank screens, Supabase and auth issues, secrets, domains, SEO and developer handoff.",
+  "cover": "blog/covers/fix-lovable-app.jpg",
+  "cover_alt": "Blog cover: How to fix a Lovable app, with tags for Supabase, auth, publishing and SEO",
+  "acf": {
+    "onup_focus_kw": "fix lovable app",
+    "onup_seo_title": "Fix Lovable App Errors: A Developer's Guide",
+    "onup_seo_desc": "How to fix Lovable app problems: the prompt loop, blank screens, Supabase RLS and auth, secrets, custom domains, SEO, credits and handing code to a developer.",
+    "onup_cta": "book"
+  }
+}

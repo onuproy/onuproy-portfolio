@@ -1,0 +1,361 @@
+<!-- wp:paragraph -->
+<p>You built something with Lovable, Bolt, v0, Base44, Replit or Cursor, and it works. Friends have tried it. Now you want real users, and maybe real payments. Before you flip that switch, it is worth asking a plain question: is your vibe coded app production ready? This post gives you a checklist to answer it, section by section, from data security to who owns the code.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>A working demo and a production app are not the same thing. A demo only has to work when you click through it. A production app has to keep working when strangers use it in ways you did not plan, when a payment fails at 2 a.m., and when you are not watching. None of the items below are exotic. They are the same things a developer checks on any app before launch. AI tools just tend to skip them, because they are focused on making the feature you asked for appear on screen.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>If your app is already broken, start with my guide on <a href="/blog/fix-ai-generated-app/">how to fix an AI-generated app</a>. This checklist is for the step after that, when the app works and you want to know if it is safe to open the doors.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">How to use this vibe coded app production ready checklist</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Go through each section below and mark every item as done, not done, or not sure. Be honest. "Not sure" counts as not done until someone checks it. At the end, the section on failed items explains what to do with your list.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>You do not need to read code to use most of this. Where an item needs a developer, the list says so.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">1. Security and data</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>This is the section that matters most. A slow app loses some users. A leaky app can expose all of them.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Row Level Security on every table</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>If your app uses Supabase, Row Level Security (RLS) is what keeps each user's data private.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>RLS is on for every table</strong> in the public schema.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Policies match how the app should work,</strong> for example "users can only see their own orders".</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>The Security Advisor in the Supabase dashboard shows no errors.</strong></li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Why this matters, the common mistakes and how to test policies are all in the guide to <a href="/blog/supabase-row-level-security/">Supabase Row Level Security</a>. Read it before you launch.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Secret keys stay on the server</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Some keys are meant to be public. Others must never reach the browser: the Supabase service role or secret key, the Stripe secret key, and API keys for OpenAI, Claude or other paid services.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>No secret key is in front-end code</strong> or in an environment variable with a public prefix like VITE_ or NEXT_PUBLIC_.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Any key that was ever exposed has been rotated.</strong></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Keys are not committed to your Git repository.</strong></li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>How keys leak and how to clean them up is covered in the post on <a href="/blog/vibe-coding-security-risks/">vibe coding security risks</a>, along with the other gaps worth checking before launch.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Auth that holds up</h3>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Email confirmation and password reset work</strong> on the live domain, not only in the preview.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Auth emails actually arrive.</strong> Supabase's <a href="https://supabase.com/docs/guides/deployment/going-into-prod">production checklist</a> recommends your own SMTP provider, so you control how reliably auth emails are delivered.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Admin pages check the user's role on the server,</strong> not just by hiding a button in the interface.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Rate limits are set</strong> so one person cannot hammer your sign-up or login forms.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">2. Payments</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>If money moves through your app, a mistake here costs you directly. A common problem is a checkout that works while the step after payment does not.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Live keys and live objects</h3>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>The live site uses Stripe live keys,</strong> and the preview or staging site uses test keys. Never mix them.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Products and prices exist in live mode.</strong> Stripe's <a href="https://docs.stripe.com/get-started/checklist/go-live">go-live checklist</a> points out that objects you create in a sandbox, such as products and coupons, are not usable in live mode. You need to recreate them.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>No API keys are written into the code.</strong> Stripe's checklist also suggests rotating your keys before launch in case they were saved somewhere during development.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Webhooks</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Stripe tells your app "this customer paid" or "this subscription was cancelled" through webhooks. Without them, a user can pay and never get access, or cancel and keep access forever.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>A live webhook endpoint is registered</strong> in your Stripe account, separate from the test one.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>The live endpoint uses the live signing secret,</strong> and your code verifies the signature on every event.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Your code handles duplicate and delayed events,</strong> and does not assume events arrive in order. Stripe lists all three in its go-live checklist.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>You tested the full flow:</strong> a successful card, a declined card, a cancelled subscription and a refund.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">3. Reliability</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Things will break. What matters is whether you find out before your users email you.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Error tracking and logging</h3>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Front-end errors are reported somewhere you can see them.</strong> An error tracking tool collects crashes from real users' browsers, with the page and the error message.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Server and function logs are switched on and kept.</strong> Vercel, Netlify, Replit and Supabase all have logs. Know where yours are before you need them.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Logs do not store sensitive data</strong> like passwords, full card details or private messages.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Backups</h3>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>You know what backups your plan includes.</strong> Database backups depend on your provider and plan. On Supabase, for example, Free plan projects cannot download backups, and the production checklist suggests Point-in-Time Recovery if you need to lose less data in a failure.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>You have tried a restore,</strong> or at least know the steps. A backup you have never restored is a hope, not a plan.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Files that users upload are covered too,</strong> not only the database.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Staging vs production</h3>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>You have a separate staging environment</strong> with its own database and test keys. New features go there first.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Changes reach production in a known way,</strong> for example by merging to a main branch, not by prompting directly on the live app.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Database changes are saved as migrations,</strong> so you can repeat them on production in the same order.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">4. Performance</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Most early apps do not need deep performance work. They do need to avoid the obvious traps.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Pages load in a reasonable time on a phone</strong> over a normal mobile connection. Test on a real device, not just your laptop.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Images are resized and compressed.</strong> AI tools often drop full-size images straight into the page.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Database queries have indexes</strong> on the columns you filter by, such as user_id. Supabase's Performance Advisor helps you find slow queries.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Lists are paginated.</strong> A page that loads every row in a table works with ten users and falls over with ten thousand.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>No duplicate components or libraries.</strong> After many prompts, the same thing often ships three times.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">5. SEO for public pages</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>This section only applies to pages you want people to find on Google: your landing page, pricing page, blog or public profiles. Your logged-in dashboard does not need SEO.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The main issue is rendering. Many vibe-coded apps are single-page React apps. The server sends an almost empty page, and JavaScript builds the content in the browser. Search engines can often process JavaScript, but it is slower and less reliable than plain HTML. Many link preview tools for social apps and chat apps do not run JavaScript at all, so a shared link can show a blank card.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Public pages send real content in the HTML,</strong> through server rendering or pre-rendering. A framework like Next.js can do this, or you can keep marketing pages on a separate site.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Each public page has its own title and meta description.</strong></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>You have a sitemap and a robots.txt,</strong> and private areas are not indexed.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Shared links show a proper preview image and title.</strong></li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">6. Legal basics</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>This is a developer's list, not legal advice. It covers what should exist. What it should say depends on where you and your users are, so ask a qualified person about the wording.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>A privacy policy</strong> that explains what data you collect, why, and which services you share it with, such as your database host, payment provider and analytics.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Terms of service,</strong> especially if you take payments or host user content.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Cookie consent</strong> if you use analytics or ad tracking cookies and have users in places that require it.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>A way for users to delete their account</strong> and their data.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">7. Ownership</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>This one is easy to skip and painful to fix later. If you do not control the accounts, you do not really own the app.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>The code is in a GitHub repository you own,</strong> not only inside the AI tool. Lovable, Bolt and v0 can all sync or export to GitHub.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>You are the owner of every service account:</strong> hosting, database, Stripe, email, domain registrar and analytics. Freelancers and agencies should be added as members, not owners.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>The domain is registered in your name,</strong> with auto-renew turned on.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>You have a list of every service the app uses,</strong> with who can log in to each one and where the bills go.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">8. Maintainability</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>You will want to change the app after launch. Maintainability decides whether that is a small job or a scary one.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Someone other than the AI can read the code.</strong> Folders make sense, names are clear, and there is not a 2,000-line file holding half the app.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>There is a short README</strong> that explains how to run the app locally and where the environment variables come from.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Key flows have tests.</strong> You do not need tests for everything. Start with sign-up, login, payment and the one action your app exists for.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Dead code and unused packages are removed.</strong></li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What to do when items fail</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Almost every vibe-coded app fails some of this list. That is normal. The point is to know which failures matter now and which can wait.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Fix security and payment items first.</strong> Open tables, exposed keys and broken webhooks can hurt users and cost money. Do not launch with these open.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Then ownership and backups.</strong> They are quick to fix and protect you from losing the whole project.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Then reliability.</strong> Error tracking and staging make every later fix safer.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Leave performance, SEO and maintainability for after launch</strong> unless they block your users or your marketing.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>For each failed item, decide who will fix it. Some you can do yourself in the dashboard, like turning on RLS or registering a live webhook. Others need someone who reads code. If you are not sure where you stand, <a href="/services/vibe-code-audit/">a vibe-coded app audit</a> gives you a clear list of what is wrong and what to fix first.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>If the list is long, or the app keeps breaking as you fix it, that is when a developer saves time. I <a href="/services/fix-ai-built-app/">fix and finish AI-built apps</a> and keep the parts that work. If the core of the app needs rethinking before you grow, <a href="/services/mvp-development/">MVP development</a> may be the better fit.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">FAQ</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">How do I make my vibe coded app production ready?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Work through the checklist in order of risk. Lock down your data and keys first, then make payments reliable, then set up backups, error tracking and a staging environment. After that, look at speed, SEO for public pages and code quality. Get a developer to check anything you are not sure about.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Is my vibe coded app production ready if it works in the preview?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Not necessarily. The preview proves the features work for you. It does not prove your data is private, that payments complete when webhooks are involved, or that you will know when something breaks. Those checks need to be done on the live setup.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Can I launch with some items still failing?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Yes, for some items. Slow pages or messy code can wait a little. Open database tables, secret keys in the browser and payments without working webhooks should not. Fix those before real users arrive.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">How long does it take to make an app production ready?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>It depends on how many items fail and which ones. Turning on RLS or registering a live webhook can take minutes. Untangling auth or payments that were built across many prompts takes longer. Going through the list first tells you which case you are in.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Want someone to check your app before launch?</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>If you want a second pair of eyes before real users and payments arrive, I can go through this list with you and tell you what needs fixing first. <a href="/book-a-call/">Book a call</a> and we can look at your app together.</p>
+<!-- /wp:paragraph -->
