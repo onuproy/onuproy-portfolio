@@ -1,0 +1,195 @@
+<!-- wp:paragraph -->
+<p>You want to add an AI chatbot to your website so visitors get quick answers about your products, prices, policies or docs. Getting a chatbot to reply is the easy part. The real work is getting it to answer only from your own content, admit when it does not know, and not leak anything it should not. This guide covers your options, what a good chatbot needs, and how a custom build works step by step.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Two ways to add an AI chatbot to your website</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Option 1: a hosted no-code widget</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Tools like Chatbase and Intercom Fin let you point the bot at your content and paste a script on your site. Chatbase, for example, can crawl your site, take PDFs and Q&amp;A pairs, and hand off to a person through a helpdesk.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The pricing models differ. Chatbase sells plans that come with a monthly allowance of message credits. Intercom charges Fin <a href="https://www.intercom.com/help/en/articles/8205718-fin-ai-agent-pricing">per successful outcome</a>, such as a resolved conversation. Check the vendor's current pricing page before you decide, because these plans change often.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Hosted widgets fit when your content is simple and you are fine with the vendor's design and data terms.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Option 2: a custom build on the OpenAI or Claude API</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Here a developer connects your site to a model through its API and adds retrieval: a step that finds the right parts of your content for each question and gives only those to the model. People call this RAG (retrieval-augmented generation).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>A custom build costs more up front. In return you control the prompt, the look, the data you send, the logging and how it connects to your forms, CRM or product database. You pay the AI provider per token (small pieces of text in and out). Both <a href="https://developers.openai.com/api/docs/pricing">OpenAI</a> and <a href="https://platform.claude.com/docs/en/about-claude/pricing">Anthropic</a> publish per-token rates that vary by model.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What a good website chatbot needs</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Whichever route you pick, check for these.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Answers only from your content.</strong> The bot should use your pages, docs and FAQ, not its general knowledge. Otherwise it may invent a return policy you never had.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Source links.</strong> Every answer should link to the page it came from. OpenAI's file search returns file citations, and Claude has a <a href="https://platform.claude.com/docs/en/build-with-claude/citations">Citations feature</a> that points to the exact passage used.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Saying "I don't know".</strong> When the content does not cover a question, the bot should say so plainly instead of guessing.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>A handoff to a human.</strong> Offer an email form, a booking link or live chat when the bot cannot help or the visitor asks for a person.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Logging.</strong> Keep questions and answers so you can see what people ask and where the bot fails. Tell users you log chats.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Rate limiting.</strong> Limit messages per visitor and per day. Without limits, one script sending message after message can push your API bill up fast.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>API keys on the server.</strong> The key must never ship in your site's JavaScript. The browser talks to your server, and your server talks to the AI provider. I cover this and similar mistakes in my post on <a href="/blog/vibe-coding-security-risks/">vibe coding security risks</a>.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Care with private data.</strong> Decide what you send to the provider. Do not feed it customer records or internal notes unless the bot truly needs them. OpenAI says API data is <a href="https://developers.openai.com/api/docs/guides/your-data">not used to train its models by default</a>, and Anthropic <a href="https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training">says the same</a> for its commercial API. How long each one keeps API data depends on the provider and your plan, so read their data terms and update your privacy policy.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Basic prompt injection defense.</strong> Visitors, or text inside your own content, can try to tell the bot to ignore its rules. OWASP lists <a href="https://genai.owasp.org/llm2026/llm012026-prompt-injection/">prompt injection</a> first in its <a href="https://genai.owasp.org/top-10-for-llm-applications-2026/">Top 10 for LLM Applications</a> and says there is no reliable way to prevent it fully. So give the bot no power it does not need. A FAQ bot should read content, not issue refunds or query your full database.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">How a custom build works, step by step</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Here is the usual outline.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Collect your content.</strong> Gather the pages, FAQ, product data, PDFs and help docs the bot should use. Remove old or conflicting pages first. Conflicting pages lead to conflicting answers.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Split and index it.</strong> Break content into short chunks, such as one FAQ answer or one section of a doc. Then either create embeddings (number versions of each chunk that make search by meaning possible) and store them in a vector database, or upload files to a provider tool like OpenAI's <a href="https://developers.openai.com/api/docs/guides/tools-file-search">file search</a>, which stores your files and runs the search for you. Anthropic does not offer its own embedding model and <a href="https://platform.claude.com/docs/en/build-with-claude/embeddings">points to Voyage AI</a> and other vendors, so a Claude build pairs the model with a separate embedding service or search tool.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Build retrieval.</strong> For each question, find the few most relevant chunks. Keyword search plus meaning-based search often works better than either alone. Keep the chunk's page URL so you can link to it.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Write the system prompt.</strong> This is the standing instruction to the model. Tell it to answer only from the provided content, link the source, say "I don't know" when the content is silent, offer the handoff, and keep answers short. Mark the retrieved content clearly as reference material, not instructions.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Build the chat widget.</strong> A small window with a message box, streaming replies, source links and a "talk to a person" button.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Test with real questions.</strong> Pull 30 to 50 questions from your inbox, support tickets or sales calls. Check each answer against your content. Add tricky ones: questions you cannot answer, questions in other languages, and attempts to make the bot ignore its rules.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Launch and monitor.</strong> Read the logs every week at first. Look for wrong answers, "I don't know" replies that point to missing content, and spend per day.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>If you are handing this to a developer, my guide on <a href="/blog/how-to-brief-a-web-developer/">how to brief a web developer</a> helps you write down the scope, content sources and handoff rules before work starts.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">WordPress vs React/Next.js</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">On WordPress</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>You have two paths. A plugin such as <a href="https://wordpress.org/plugins/ai-engine/">AI Engine</a> connects to OpenAI, Anthropic and other providers, and its Pro version can turn posts and PDFs into a knowledge base for the chatbot.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>For more control, a developer can build a small custom plugin. It adds a REST endpoint that holds the API key, does the retrieval, applies rate limits and logs chats. The front end is a light script that loads the widget. This also works well with WooCommerce, since the plugin can read product data straight from your store. If you want this done on your site, see my <a href="/services/wordpress-developer/">WordPress developer</a> service.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">On React or Next.js</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>In Next.js the usual setup is a route handler on the server that holds the key and calls the model, plus a client component for the chat window. The <a href="https://ai-sdk.dev/docs/ai-sdk-ui/chatbot">AI SDK</a> gives you a useChat hook and streaming helpers that work with OpenAI, Anthropic and other providers. Retrieval runs in the same server code. My <a href="/services/react-nextjs-developer/">React and Next.js developer</a> page covers this kind of work.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>If your site was built with an AI app builder and the chat feature already exists but breaks, start with my post on how to <a href="/blog/fix-ai-generated-app/">fix an AI-generated app</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">When you do not need a chatbot</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A chatbot is not always the right fix.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>You get few questions.</strong> If you answer five emails a week, a clear FAQ page and a contact form are cheaper and safer.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Your content is thin or out of date.</strong> The bot can only be as good as what you give it. Fix the content first.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Your answers need judgment.</strong> Legal, medical or pricing quotes that depend on each case should go to a person.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Visitors cannot find things.</strong> Sometimes the real problem is navigation or search. A better menu or a site search may solve it.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">FAQ</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">How much does it cost to add an AI chatbot to a website?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>It depends on the route. Hosted tools charge a monthly plan or a fee per outcome. A custom build has a one-time development cost plus API usage billed per token, and sometimes storage or search fees. Set a spending limit with the provider.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Can a chatbot answer only from my website content?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Yes, if it is set up for that. Retrieval gives the model only your content for each question, and the system prompt tells it to stay inside that content and say when it does not know.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Is it safe to send my website content to OpenAI or Claude?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Public pages are usually low risk. Be careful with private data like customer details. Both OpenAI and Anthropic say they do not train on API data by default. How long they keep it depends on the provider and plan, so read their data terms and send only what the bot needs.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Should I use ChatGPT or Claude for my website chatbot?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Both the OpenAI API (the models behind ChatGPT) and Claude work well for this. The bigger factors are your retrieval, your content and your prompt. A custom build can be written so you can switch providers later without rebuilding the widget.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Can I add a chatbot to WordPress without coding?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Yes. Plugins and hosted widgets let you add a chatbot with a script or a few settings. You still need to choose the content it uses, test its answers and check where your data goes.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Want help adding a chatbot to your site?</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>If you want a chatbot that answers from your own content, links its sources and hands off to you when it should, take a look at my <a href="/services/ai-integration/">AI integration service</a>. Or <a href="/book-a-call/">book a call</a> and we can talk through your site, your content and whether a chatbot is the right step.</p>
+<!-- /wp:paragraph -->

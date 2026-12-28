@@ -1,0 +1,14 @@
+{
+  "title": "How to Add an AI Chatbot to Your Website (That Answers From Your Content)",
+  "slug": "add-ai-chatbot-to-website",
+  "topic": "custom-development",
+  "excerpt": "Hosted widget or custom build on OpenAI or Claude? What a good website chatbot needs, how a custom build works, and when you do not need one.",
+  "cover": "blog/covers/add-ai-chatbot-to-website.jpg",
+  "cover_alt": "Blog cover: Add an AI chatbot to your website, with tags for your content, source links, human handoff and API keys",
+  "acf": {
+    "onup_focus_kw": "add ai chatbot to website",
+    "onup_seo_title": "How to Add an AI Chatbot to Your Website",
+    "onup_seo_desc": "How to add an AI chatbot to your website that answers from your own content: hosted vs custom options, must-have safety features and a step-by-step build.",
+    "onup_cta": "book"
+  }
+}
